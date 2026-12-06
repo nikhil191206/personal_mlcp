@@ -2,7 +2,7 @@
 
 The fact brain decides which sentences of an article become its key facts. It only selects. It never writes, rewrites or shortens a sentence with a model; the one change a stored sentence gets is the existing cut to 200 characters in `atlas/extract.py`.
 
-Status on 2026-12-05: the code, tests, made-up training data and labelling guide are in. The real model has not been trained yet, because the embedding model has to run on a laptop with internet access the first time. The results section below stays empty until Parth's evaluator has run on the hidden test split.
+Status on 2026-12-06: `fact_scorer_v1` is trained on the real labels (dataset `ds_06c76e3c_e9ee0f4a`) and evaluated on the held-out test split. It does not pass the team's check against the rules (decision D10), so `fact_brain` stays `rules` and the rules remain the default. Full numbers are in [brain_results.md](brain_results.md); the reading of them is under Results below.
 
 ## How it works
 
@@ -26,12 +26,12 @@ Mode `rules` (the default) runs today's code line for line. Mode `brain` needs t
 - **Splitting & leakage prevention:** `test` contains `origin == "real"` items only (`synthetic` and `decision` are always `train`). Real items are split deterministically (`seed=7`) by **whole `source_id`** so no source appears in both `train` and `test`, holding out at least 2 whole sources in `test` while targeting a 50/50 split stratified by `group`; fails clearly if fewer than 3 distinct sources exist.
 - **Sample weights:** `real = 3.0`, `decision = 2.0`, `synthetic = 1.0`.
 - **CLI usage:** `python -m atlas.brain.dataset --pool labelling/pool_real.json --synthetic data/brain/synthetic.json --out labelling/dataset.json [--include-decisions]` (reads/writes Volume paths via `atlas.storage` by default, or local path with `--local-out` during Decision D1 training because `atlas/brain/train.py` currently reads local `labelling/dataset.json`).
-- **Current Stage 4 handoff state:** All four annotator files (`nikhil`, `parth`, `ragini`, `sachi`) remain untouched under `labelling/labels/`, while approved working labels for training live under `labelling/final_labels/` (`0.0%` binary disagreement across `30` shared items, `100%` `bad_reason` agreement on `29` shared non-unsure `bad` items), producing `labelling/dataset.json` (`ds_06c76e3c_e9ee0f4a`, `743` train / `156` real-only holdout test across `4` whole sources; `0` UI decisions while Databricks auth is unconfigured). Real-data retraining and model evaluation have not run yet.
+- **Current Stage 4 handoff state:** All four annotator files (`nikhil`, `parth`, `ragini`, `sachi`) remain untouched under `labelling/labels/`, while approved working labels for training live under `labelling/final_labels/` (`0.0%` binary disagreement across `30` shared items, `100%` `bad_reason` agreement on `29` shared non-unsure `bad` items), producing `labelling/dataset.json` (`ds_06c76e3c_e9ee0f4a`, `743` train / `156` real-only holdout test across `4` whole sources; `0` UI decisions while Databricks auth is unconfigured). The model was retrained on this dataset on 2026-12-06; see Results.
 
 ### Evaluator (`atlas/brain/evaluate.py`, Parth)
 
 - **Purpose & inputs:** Scores or reads `PredictionsFile` (`labelling/predictions/fact_scorer_v1.json`) and/or `rules_baseline` (`baseline_predictions(pool)`) against the held-out real `test` partition of `labelling/dataset.json` (`test` items must all be `origin == "real"`). Missing model weights, invalid/empty predictions, or mismatched/missing IDs raise `EvaluatorError` (CLI exit code `2`).
-- **Required artefacts:** `labelling/dataset.json` (`ds_06c76e3c_e9ee0f4a`), `tools/label/pool.js` (for baseline), and once retrained by Sachi, `labelling/predictions/fact_scorer_v1.json` (or `atlas/brain/weights/fact_scorer_v1.joblib` + `fact_scorer_v1.json`). Currently `atlas/brain/weights/fact_scorer_v1.joblib` and `fact_scorer_v1.json` hold Day-1 `synthetic_v1` weights (`synthetic_only: true`), so real-data model evaluation in [docs/brain_results.md](brain_results.md) is **pending** Sachi's retrain.
+- **Required artefacts:** `labelling/dataset.json` (`ds_06c76e3c_e9ee0f4a`), `tools/label/pool.js` (for baseline), and once retrained by Sachi, `labelling/predictions/fact_scorer_v1.json` (or `atlas/brain/weights/fact_scorer_v1.joblib` + `fact_scorer_v1.json`). Since 2026-12-06, `atlas/brain/weights/fact_scorer_v1.joblib` and `fact_scorer_v1.json` hold the model retrained on `ds_06c76e3c_e9ee0f4a`, and [docs/brain_results.md](brain_results.md) holds its evaluation.
 - **Metrics & definitions (`good` = positive, `keep == True` = predicted positive):**
   - Mandatory: confusion counts (`tp`, `fp`, `tn`, `fn`), precision (`TP / (TP + FP)`), recall (`TP / (TP + FN)`), F1, accuracy, deterministic 95% bootstrap intervals (`1,000` resamples, `seed=7`) for precision and recall, per-`bad_reason` rejection recall, per-`source_id` precision/recall, and Decision D10 verdict comparison against `rules_baseline` (beats precision with recall within `0.05`).
   - Supplementary: per-class (`good`/`bad`) precision, recall, F1, support, macro F1, sample-weighted metrics (`weights_uniform=True` on real-only `test` where `weight=3.0`), low-positive-support warnings (`< 30` positives), and privacy-safe error IDs.
@@ -60,7 +60,7 @@ Mode `rules` (the default) runs today's code line for line. Mode `brain` needs t
 
 ## Training
 
-`python -m atlas.brain.train` reads the dataset, picks the regularisation strength C from 0.1 to 10 by 5-fold cross-validation grouped by source, then holds out a quarter of the train sources to pick the threshold: the smallest score at which precision is 0.90 or more. Probabilities are calibrated (sigmoid) when each class has at least 100 train examples. The final model is fitted on all of train. The test split is only scored, for the predictions file. Same data and seed give the same weights.
+`python -m atlas.brain.train` reads the dataset and picks the regularisation strength C from 0.1 to 10 by 5-fold cross-validation grouped by source. It then scores every train sentence with a model that never saw that sentence's source (out-of-fold scores) and reads the threshold on the real train sentences only: the smallest score at which precision is 0.90 or more. The made-up sentences are left out of that step because they are much easier than real ones and would push the threshold too low. If 0.90 cannot be reached, the threshold stays at 0.5 and the model card says `target_precision_reached: false`. Probabilities are calibrated (sigmoid) when each class has at least 100 train examples. The final model is fitted on all of train. The test split is only scored, for the predictions file. Same data and seed give the same weights.
 
 Outputs: `atlas/brain/weights/fact_scorer_v1.joblib`, the model card `fact_scorer_v1.json`, and `labelling/predictions/fact_scorer_v1.json` for Parth's evaluator.
 
@@ -70,7 +70,48 @@ Measured in the cloud sandbox with the hashing stand-in for the embedding: rules
 
 ## Results
 
-Pending the first real training run and Parth's evaluator. This section will hold precision and recall for the rules baseline and the model on the hidden test, recall of rejection per bad code, per-source numbers, five real mistakes, and the next step if precision 0.90 or recall 0.70 is missed.
+Model `fact_scorer_v1`, trained 2026-12-06 on `ds_06c76e3c_e9ee0f4a` at commit 604c29f, with the real all-MiniLM-L6-v2 embedding. Train had 743 sentences: 143 real (34 good, 109 bad, from 2 sources) and 600 made-up. C = 0.1, calibrated.
+
+### Validation (real train sentences, out of fold)
+
+Precision 0.54 and recall 0.59 on the 143 real train sentences, each scored by a model that had not seen its source. Precision 0.90 was never reached at any threshold, so the threshold stayed at 0.5.
+
+### Hidden test (156 real sentences from 4 sources, 6 good)
+
+Only 6 of the 156 test sentences are good, so every good-class number below has a very wide 95% bootstrap interval (1,000 resamples, seed 7) and should be read as a rough direction, not a measurement. The split was kept as built, with whole sources held out and no rebalancing.
+
+| | Rules baseline | fact_scorer_v1 |
+|---|---|---|
+| Kept / rejected | 70 / 86 | 10 / 146 |
+| TP / FP / TN / FN | 4 / 66 / 84 / 2 | 2 / 8 / 142 / 4 |
+| Precision (95% CI) | 0.06 (0.01 to 0.11) | 0.20 (0.00 to 0.50) |
+| Recall (95% CI) | 0.67 (0.20 to 1.00) | 0.33 (0.00 to 0.80) |
+| Bad sentences rejected | 0.56 | 0.95 |
+
+The model keeps far less junk than the rules: it rejects 142 of the 150 bad sentences where the rules reject 84. It also finds fewer of the good ones (2 of 6 against 4 of 6). D10 asks for better precision with recall no more than 0.05 lower, so the model fails it and the rules stay the default. Neither the rules nor the model is near the targets of precision 0.90 and recall 0.70.
+
+By bad code, every test sentence labelled `page_text`, `question`, `cut_off`, `how_to_advice` or `no_detail` is rejected. The hard rules catch 49 of the 56 in the first four codes before the model sees them; the 32 `no_detail` sentences are almost all rejected by the model itself (30 of 32). Its weak codes are `advertising` (8 of 11), `off_topic` (24 of 27) and `vague_reference` (22 of 24). By source, all 8 wrong keeps come from the DOE newsroom (5), Quincy (2) and Burckhardt (1).
+
+### Five real mistakes
+
+1. Kept, labelled advertising (r_0018, Quincy, score 0.69): "Quincy Compressor offers vacuum pump solutions for manufacturing, food and beverage processing, healthcare..." It has a named company and a list, which looks like a fact to the model; there is no event.
+2. Kept, labelled off-topic (r_0286, DOE, 0.73): a sentence about a joint FERC and NERC report on the power grid. Named organisations and a report read as news, but the topic is not compressors. The made-up off-topic examples are about bakeries and toy shops, so the model never learned that energy policy is off-topic for us.
+3. Kept, labelled advertising (r_0119, DOE, 0.81): a bullet about the Energy Secretary at a pipeline groundbreaking in April 2026. Same problem as 2.
+4. Rejected, labelled good (r_0082, Burckhardt, 0.46): "Burckhardt Compression has secured two orders for the Boaventura Energy Complex, a major Petrobras project in Brazil..." A clear fact that missed the threshold by 0.04.
+5. Rejected by the hard rules, labelled good (r_0213, Burckhardt): "The Board of Directors has appointed <PERSON> as President Systems Division..." The `<PERSON>` rule rejects it as `cut_off`, as the guide says it should, but the test label is good.
+
+Three of the six good test labels disagree with rulings in `docs/labelling_guide.md`: r_0213 has a `<PERSON>` placeholder (the guide says `cut_off`), r_0155 ("The orders mark an important milestone in the company's strategy...") is the guide's own example of `vague_reference`, and r_0061 ("Food processors rely on vacuum pumps...") is the same kind of general explainer that was ruled `no_detail` for r_0030. Each was labelled by one person. The model rejects all three. They are left as they are here, since changing test labels after seeing results is a team decision, but if the team confirms the guide's rulings the test set would have 3 good sentences, of which the model finds 2 and misses r_0082 by 0.04.
+
+### Next step
+
+The results point to the training data rather than the model type:
+
+- More real good sentences, from more sources. Train has 34 real good from only 2 sources. Labelling the `kept_by_rules` sentences from the sources that are not yet in train would help most.
+- Made-up off-topic examples that look like ours: energy policy, power grids, government programmes and pipelines, which is what the DOE newsroom produces. The current off-topic examples are shops and bakeries.
+- Click decisions from the Facts page (`--include-decisions`) once Databricks access is set up, since those are real sentences from every source.
+- A team decision on the three test labels above.
+
+Retrain and re-run the evaluator after any of these. The model only becomes the default if it passes D10.
 
 ## Known limits
 

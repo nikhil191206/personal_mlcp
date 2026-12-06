@@ -18,7 +18,9 @@ def _load_server(name: str = "web_api_server_facts_test"):
     return mod
 
 
-def test_real_repo_synthetic_weights_are_marked_pending_never_valid_real(monkeypatch):
+def test_real_repo_retrained_weights_valid_but_not_default(monkeypatch):
+    """The repo now holds fact_scorer_v1 retrained on ds_06c76e3c_e9ee0f4a: provenance checks out, but the evaluator's
+    D10 verdict is that it does not beat the rules, so it must not be marked as the default."""
     srv = _load_server("srv_facts_real_state")
     monkeypatch.setattr(srv.review, "load_fact_decisions", lambda: {"item_1": "approved"})
     client = TestClient(srv.app, base_url="http://127.0.0.1:8765")
@@ -30,13 +32,14 @@ def test_real_repo_synthetic_weights_are_marked_pending_never_valid_real(monkeyp
     brain = body["brain"]
     assert brain["weights_present"] is True
     assert brain["card_present"] is True
-    assert brain["trained_dataset_id"] == "synthetic_v1"
+    assert brain["trained_dataset_id"] == "ds_06c76e3c_e9ee0f4a"
     assert brain["expected_dataset_id"] == "ds_06c76e3c_e9ee0f4a"
-    assert brain["synthetic_only"] is True
-    assert brain["predictions_present"] is False
-    assert brain["provenance_valid"] is False
-    assert brain["evaluation_status"] == "pending"
-    assert "synthetic-only" in brain["status_message"]
+    assert brain["synthetic_only"] is False
+    assert brain["predictions_present"] is True
+    assert brain["provenance_valid"] is True
+    assert brain["evaluation_status"] == "failed"
+    assert brain["approved_as_default"] is False
+    assert "rules stay the default" in brain["status_message"]
 
 
 def test_provenance_validation_missing_malformed_mismatch_and_valid(tmp_path, monkeypatch):
