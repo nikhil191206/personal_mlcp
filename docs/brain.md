@@ -129,3 +129,20 @@ python -m pytest tests/test_brain_*.py tests/test_extract_brain.py tests/test_sy
 ```
 
 The second command is for the first day only. The third needs `labelling/dataset.json`. Add `--include-decisions` once clicks from the Facts page are in the dataset.
+
+## Results, second round (2026-12-06): a bigger, focused test set
+
+**Why.** The first test split came from a random pool and held only 6 good sentences, so no number meant much (model P 0.20 / R 0.33 vs rules 0.06 / 0.67). We built a second pool of 150 sentences from the held-out test sources only (`tools/label/build_focus_pool.py`): compressor and industry keywords, sentences already labelled excluded, chosen by a rule and a seed, never by a model score.
+
+**Who labelled it, and how that was checked.** Nikhil did not have time to label 150 sentences, so Claude (the AI assistant) labelled them blind, following `docs/labelling_guide.md` strictly (`labelling/focus_labels_claude/labels_claude.json`). To check this was safe, Claude first labelled 100 older sentences (25 sampled from the team's good, 75 from the team's bad, shuffled; ids in `labelling/calib_ids.json`) without looking at the team labels, then compared (`labelling/focus_labels_claude/calibration.py`): **91% agreement, kappa 0.74**. Of Claude's 18 good sentences the team agreed on 17; Claude missed 8 of the team's 25 good ones, so Claude is the stricter labeller (the misses are mostly "the company ...", "The Z range ..." sentences and the two `<PERSON>` sentences the team accepted against the guide). These 150 labels are therefore AI-assisted, not human, and the test set should be described that way. The 150 sentences are added to the test split (`tools/label/add_focus_to_dataset.py`); train is unchanged apart from the new synthetic examples.
+
+**Training change.** 14 energy and public-policy off-topic templates were added to `data/brain/make_synthetic.py` (grid, pipelines, DOE funding), because 5 of the 8 false keeps in round one were DOE sentences. The old dataset is kept as `labelling/dataset_v1.json`.
+
+**Result on the 306 real test sentences (13 good, 293 bad):**
+
+| | Precision | Recall | Accuracy |
+|---|---|---|---|
+| Rules | 0.056 (CI 0.01 to 0.11) | 0.31 (0.08 to 0.59) | 0.75 |
+| Model | 0.148 (0.06 to 0.25) | 0.62 (0.33 to 0.88) | 0.83 |
+
+The evaluator's D10 verdict is that the model beats the rules (higher precision, and recall is higher too). **The absolute targets (precision 0.90, recall 0.70) are not met**: the model still keeps 46 of 293 bad sentences. Only 13 test sentences are good, so every interval is wide. Full tables are in `docs/brain_results.md`.

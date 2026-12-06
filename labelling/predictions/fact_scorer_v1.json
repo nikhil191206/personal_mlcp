@@ -1,20 +1,18 @@
 {
  "model": "fact_scorer_v1",
  "threshold": 0.5,
- "dataset_id": "ds_06c76e3c_e9ee0f4a",
- "trained_at": "2026-12-06T11:32:24Z",
+ "dataset_id": "ds_06c76e3c_e9ee0f4a+focus_1994a044_8b5a6b46",
+ "trained_at": "2026-12-06T13:24:49Z",
  "items": [
   {
    "id": "r_0001",
-   "score": 0.333639,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.577891,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0002",
-   "score": 0.182566,
+   "score": 0.450883,
    "keep": false,
    "reasons": [
     "low_score"
@@ -22,7 +20,7 @@
   },
   {
    "id": "r_0003",
-   "score": 0.156364,
+   "score": 0.449145,
    "keep": false,
    "reasons": [
     "low_score"
@@ -30,15 +28,13 @@
   },
   {
    "id": "r_0004",
-   "score": 0.331367,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.522798,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0005",
-   "score": 0.211005,
+   "score": 0.449909,
    "keep": false,
    "reasons": [
     "low_score"
@@ -46,13 +42,13 @@
   },
   {
    "id": "r_0006",
-   "score": 0.856483,
+   "score": 0.633472,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0007",
-   "score": 0.138261,
+   "score": 0.418682,
    "keep": false,
    "reasons": [
     "low_score"
@@ -68,7 +64,7 @@
   },
   {
    "id": "r_0009",
-   "score": 0.017391,
+   "score": 0.331511,
    "keep": false,
    "reasons": [
     "low_score"
@@ -84,7 +80,7 @@
   },
   {
    "id": "r_0011",
-   "score": 0.033909,
+   "score": 0.343385,
    "keep": false,
    "reasons": [
     "low_score"
@@ -92,7 +88,7 @@
   },
   {
    "id": "r_0012",
-   "score": 0.211227,
+   "score": 0.407525,
    "keep": false,
    "reasons": [
     "low_score"
@@ -124,7 +120,7 @@
   },
   {
    "id": "r_0016",
-   "score": 0.144603,
+   "score": 0.384678,
    "keep": false,
    "reasons": [
     "low_score"
@@ -140,13 +136,13 @@
   },
   {
    "id": "r_0018",
-   "score": 0.691275,
+   "score": 0.560802,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0019",
-   "score": 0.056941,
+   "score": 0.365462,
    "keep": false,
    "reasons": [
     "low_score"
@@ -154,7 +150,7 @@
   },
   {
    "id": "r_0020",
-   "score": 0.025939,
+   "score": 0.338469,
    "keep": false,
    "reasons": [
     "low_score"
@@ -186,7 +182,7 @@
   },
   {
    "id": "r_0024",
-   "score": 0.203454,
+   "score": 0.466904,
    "keep": false,
    "reasons": [
     "low_score"
@@ -202,7 +198,7 @@
   },
   {
    "id": "r_0026",
-   "score": 0.215366,
+   "score": 0.432417,
    "keep": false,
    "reasons": [
     "low_score"
@@ -210,7 +206,7 @@
   },
   {
    "id": "r_0027",
-   "score": 0.048405,
+   "score": 0.347768,
    "keep": false,
    "reasons": [
     "low_score"
@@ -218,7 +214,7 @@
   },
   {
    "id": "r_0028",
-   "score": 0.183431,
+   "score": 0.445895,
    "keep": false,
    "reasons": [
     "low_score"
@@ -226,7 +222,7 @@
   },
   {
    "id": "r_0029",
-   "score": 0.082752,
+   "score": 0.396049,
    "keep": false,
    "reasons": [
     "low_score"
@@ -234,7 +230,7 @@
   },
   {
    "id": "r_0030",
-   "score": 0.152408,
+   "score": 0.417859,
    "keep": false,
    "reasons": [
     "low_score"
@@ -258,15 +254,13 @@
   },
   {
    "id": "r_0033",
-   "score": 0.316236,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.519563,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0034",
-   "score": 0.201584,
+   "score": 0.414681,
    "keep": false,
    "reasons": [
     "low_score"
@@ -274,15 +268,13 @@
   },
   {
    "id": "r_0035",
-   "score": 0.267871,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.523252,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0036",
-   "score": 0.018529,
+   "score": 0.337222,
    "keep": false,
    "reasons": [
     "low_score"
@@ -298,7 +290,7 @@
   },
   {
    "id": "r_0038",
-   "score": 0.180199,
+   "score": 0.400473,
    "keep": false,
    "reasons": [
     "low_score"
@@ -306,7 +298,7 @@
   },
   {
    "id": "r_0039",
-   "score": 0.740521,
+   "score": 0.595528,
    "keep": true,
    "reasons": []
   },
@@ -320,7 +312,7 @@
   },
   {
    "id": "r_0041",
-   "score": 0.022733,
+   "score": 0.335694,
    "keep": false,
    "reasons": [
     "low_score"
@@ -336,7 +328,7 @@
   },
   {
    "id": "r_0043",
-   "score": 0.085384,
+   "score": 0.376402,
    "keep": false,
    "reasons": [
     "low_score"
@@ -344,15 +336,13 @@
   },
   {
    "id": "r_0044",
-   "score": 0.394167,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.504743,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0045",
-   "score": 0.070164,
+   "score": 0.365165,
    "keep": false,
    "reasons": [
     "low_score"
@@ -376,7 +366,7 @@
   },
   {
    "id": "r_0048",
-   "score": 0.210636,
+   "score": 0.428308,
    "keep": false,
    "reasons": [
     "low_score"
@@ -392,7 +382,7 @@
   },
   {
    "id": "r_0050",
-   "score": 0.239947,
+   "score": 0.488677,
    "keep": false,
    "reasons": [
     "low_score"
@@ -408,7 +398,7 @@
   },
   {
    "id": "r_0052",
-   "score": 0.131456,
+   "score": 0.454748,
    "keep": false,
    "reasons": [
     "low_score"
@@ -424,15 +414,13 @@
   },
   {
    "id": "r_0054",
-   "score": 0.303881,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.542285,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0055",
-   "score": 0.246443,
+   "score": 0.414815,
    "keep": false,
    "reasons": [
     "low_score"
@@ -448,13 +436,15 @@
   },
   {
    "id": "r_0057",
-   "score": 0.531643,
-   "keep": true,
-   "reasons": []
+   "score": 0.427186,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
   },
   {
    "id": "r_0058",
-   "score": 0.7493,
+   "score": 0.634141,
    "keep": true,
    "reasons": []
   },
@@ -468,15 +458,13 @@
   },
   {
    "id": "r_0060",
-   "score": 0.497426,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.524712,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0061",
-   "score": 0.139312,
+   "score": 0.399471,
    "keep": false,
    "reasons": [
     "low_score"
@@ -484,11 +472,9 @@
   },
   {
    "id": "r_0062",
-   "score": 0.361675,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.522738,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0063",
@@ -508,19 +494,19 @@
   },
   {
    "id": "r_0065",
-   "score": 0.822485,
+   "score": 0.608323,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0066",
-   "score": 0.813564,
+   "score": 0.612738,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0067",
-   "score": 0.175025,
+   "score": 0.476531,
    "keep": false,
    "reasons": [
     "low_score"
@@ -536,7 +522,7 @@
   },
   {
    "id": "r_0069",
-   "score": 0.036535,
+   "score": 0.348452,
    "keep": false,
    "reasons": [
     "low_score"
@@ -560,9 +546,11 @@
   },
   {
    "id": "r_0072",
-   "score": 0.57358,
-   "keep": true,
-   "reasons": []
+   "score": 0.461016,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
   },
   {
    "id": "r_0073",
@@ -574,7 +562,7 @@
   },
   {
    "id": "r_0074",
-   "score": 0.023034,
+   "score": 0.338347,
    "keep": false,
    "reasons": [
     "low_score"
@@ -590,13 +578,13 @@
   },
   {
    "id": "r_0076",
-   "score": 0.610611,
+   "score": 0.544874,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0077",
-   "score": 0.054669,
+   "score": 0.36711,
    "keep": false,
    "reasons": [
     "low_score"
@@ -620,7 +608,7 @@
   },
   {
    "id": "r_0080",
-   "score": 0.13655,
+   "score": 0.406248,
    "keep": false,
    "reasons": [
     "low_score"
@@ -628,23 +616,19 @@
   },
   {
    "id": "r_0081",
-   "score": 0.487609,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.533069,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0082",
-   "score": 0.46398,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.562379,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0083",
-   "score": 0.045565,
+   "score": 0.34815,
    "keep": false,
    "reasons": [
     "low_score"
@@ -652,7 +636,7 @@
   },
   {
    "id": "r_0084",
-   "score": 0.378286,
+   "score": 0.467011,
    "keep": false,
    "reasons": [
     "low_score"
@@ -660,7 +644,7 @@
   },
   {
    "id": "r_0085",
-   "score": 0.044931,
+   "score": 0.342929,
    "keep": false,
    "reasons": [
     "low_score"
@@ -668,7 +652,7 @@
   },
   {
    "id": "r_0086",
-   "score": 0.168259,
+   "score": 0.416711,
    "keep": false,
    "reasons": [
     "low_score"
@@ -676,7 +660,7 @@
   },
   {
    "id": "r_0087",
-   "score": 0.141348,
+   "score": 0.375153,
    "keep": false,
    "reasons": [
     "low_score"
@@ -684,13 +668,13 @@
   },
   {
    "id": "r_0088",
-   "score": 0.828388,
+   "score": 0.614411,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0089",
-   "score": 0.178167,
+   "score": 0.420751,
    "keep": false,
    "reasons": [
     "low_score"
@@ -706,7 +690,7 @@
   },
   {
    "id": "r_0091",
-   "score": 0.152793,
+   "score": 0.442214,
    "keep": false,
    "reasons": [
     "low_score"
@@ -714,7 +698,7 @@
   },
   {
    "id": "r_0092",
-   "score": 0.21318,
+   "score": 0.435451,
    "keep": false,
    "reasons": [
     "low_score"
@@ -722,7 +706,7 @@
   },
   {
    "id": "r_0093",
-   "score": 0.141755,
+   "score": 0.395601,
    "keep": false,
    "reasons": [
     "low_score"
@@ -730,7 +714,7 @@
   },
   {
    "id": "r_0094",
-   "score": 0.330473,
+   "score": 0.446903,
    "keep": false,
    "reasons": [
     "low_score"
@@ -738,7 +722,7 @@
   },
   {
    "id": "r_0095",
-   "score": 0.076584,
+   "score": 0.363688,
    "keep": false,
    "reasons": [
     "low_score"
@@ -754,7 +738,7 @@
   },
   {
    "id": "r_0097",
-   "score": 0.213685,
+   "score": 0.456932,
    "keep": false,
    "reasons": [
     "low_score"
@@ -770,7 +754,7 @@
   },
   {
    "id": "r_0099",
-   "score": 0.091604,
+   "score": 0.407036,
    "keep": false,
    "reasons": [
     "low_score"
@@ -795,11 +779,9 @@
   },
   {
    "id": "r_0102",
-   "score": 0.280312,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.508284,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0103",
@@ -819,7 +801,7 @@
   },
   {
    "id": "r_0105",
-   "score": 0.220485,
+   "score": 0.38775,
    "keep": false,
    "reasons": [
     "low_score"
@@ -827,7 +809,7 @@
   },
   {
    "id": "r_0106",
-   "score": 0.10152,
+   "score": 0.389939,
    "keep": false,
    "reasons": [
     "low_score"
@@ -835,19 +817,19 @@
   },
   {
    "id": "r_0107",
-   "score": 0.694301,
+   "score": 0.569671,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0108",
-   "score": 0.685209,
+   "score": 0.59646,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0109",
-   "score": 0.024355,
+   "score": 0.334613,
    "keep": false,
    "reasons": [
     "low_score"
@@ -863,13 +845,13 @@
   },
   {
    "id": "r_0111",
-   "score": 0.576013,
+   "score": 0.529927,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0112",
-   "score": 0.076862,
+   "score": 0.382821,
    "keep": false,
    "reasons": [
     "low_score"
@@ -885,7 +867,7 @@
   },
   {
    "id": "r_0114",
-   "score": 0.168289,
+   "score": 0.427047,
    "keep": false,
    "reasons": [
     "low_score"
@@ -901,7 +883,7 @@
   },
   {
    "id": "r_0116",
-   "score": 0.196476,
+   "score": 0.412548,
    "keep": false,
    "reasons": [
     "low_score"
@@ -909,7 +891,7 @@
   },
   {
    "id": "r_0117",
-   "score": 0.171409,
+   "score": 0.422808,
    "keep": false,
    "reasons": [
     "low_score"
@@ -917,15 +899,13 @@
   },
   {
    "id": "r_0118",
-   "score": 0.244848,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.530779,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0119",
-   "score": 0.807027,
+   "score": 0.601096,
    "keep": true,
    "reasons": []
   },
@@ -939,7 +919,7 @@
   },
   {
    "id": "r_0121",
-   "score": 0.383734,
+   "score": 0.460057,
    "keep": false,
    "reasons": [
     "low_score"
@@ -947,7 +927,7 @@
   },
   {
    "id": "r_0122",
-   "score": 0.264305,
+   "score": 0.462695,
    "keep": false,
    "reasons": [
     "low_score"
@@ -955,13 +935,13 @@
   },
   {
    "id": "r_0123",
-   "score": 0.823835,
+   "score": 0.64343,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0124",
-   "score": 0.260211,
+   "score": 0.466661,
    "keep": false,
    "reasons": [
     "low_score"
@@ -969,7 +949,7 @@
   },
   {
    "id": "r_0125",
-   "score": 0.186219,
+   "score": 0.441286,
    "keep": false,
    "reasons": [
     "low_score"
@@ -993,7 +973,7 @@
   },
   {
    "id": "r_0128",
-   "score": 0.278861,
+   "score": 0.489955,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1009,7 +989,7 @@
   },
   {
    "id": "r_0130",
-   "score": 0.026476,
+   "score": 0.341289,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1017,7 +997,7 @@
   },
   {
    "id": "r_0132",
-   "score": 0.054274,
+   "score": 0.357709,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1025,7 +1005,7 @@
   },
   {
    "id": "r_0133",
-   "score": 0.043812,
+   "score": 0.343792,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1033,7 +1013,7 @@
   },
   {
    "id": "r_0134",
-   "score": 0.134894,
+   "score": 0.374981,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1041,7 +1021,7 @@
   },
   {
    "id": "r_0135",
-   "score": 0.015681,
+   "score": 0.333084,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1049,7 +1029,7 @@
   },
   {
    "id": "r_0136",
-   "score": 0.087553,
+   "score": 0.393859,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1057,7 +1037,7 @@
   },
   {
    "id": "r_0137",
-   "score": 0.060448,
+   "score": 0.359384,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1073,21 +1053,19 @@
   },
   {
    "id": "r_0139",
-   "score": 0.379671,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.500738,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0140",
-   "score": 0.639864,
+   "score": 0.56521,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0141",
-   "score": 0.039318,
+   "score": 0.334831,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1103,7 +1081,7 @@
   },
   {
    "id": "r_0143",
-   "score": 0.104944,
+   "score": 0.389306,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1111,7 +1089,7 @@
   },
   {
    "id": "r_0144",
-   "score": 0.126441,
+   "score": 0.387495,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1127,15 +1105,13 @@
   },
   {
    "id": "r_0146",
-   "score": 0.347679,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.528576,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0147",
-   "score": 0.195119,
+   "score": 0.45345,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1159,7 +1135,7 @@
   },
   {
    "id": "r_0150",
-   "score": 0.098078,
+   "score": 0.392805,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1183,13 +1159,13 @@
   },
   {
    "id": "r_0153",
-   "score": 0.755085,
+   "score": 0.618203,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0154",
-   "score": 0.056057,
+   "score": 0.348883,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1197,7 +1173,7 @@
   },
   {
    "id": "r_0155",
-   "score": 0.070933,
+   "score": 0.35214,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1213,7 +1189,7 @@
   },
   {
    "id": "r_0157",
-   "score": 0.062798,
+   "score": 0.362442,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1221,7 +1197,7 @@
   },
   {
    "id": "r_0158",
-   "score": 0.075428,
+   "score": 0.352337,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1229,7 +1205,7 @@
   },
   {
    "id": "r_0159",
-   "score": 0.192813,
+   "score": 0.441964,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1237,7 +1213,7 @@
   },
   {
    "id": "r_0160",
-   "score": 0.703099,
+   "score": 0.632895,
    "keep": true,
    "reasons": []
   },
@@ -1251,15 +1227,13 @@
   },
   {
    "id": "r_0162",
-   "score": 0.484479,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.521831,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0163",
-   "score": 0.246286,
+   "score": 0.391292,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1267,21 +1241,19 @@
   },
   {
    "id": "r_0164",
-   "score": 0.775983,
+   "score": 0.613773,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0165",
-   "score": 0.370891,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.517915,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0166",
-   "score": 0.214892,
+   "score": 0.473732,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1289,7 +1261,7 @@
   },
   {
    "id": "r_0167",
-   "score": 0.126163,
+   "score": 0.427071,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1297,7 +1269,7 @@
   },
   {
    "id": "r_0168",
-   "score": 0.054095,
+   "score": 0.35922,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1305,13 +1277,13 @@
   },
   {
    "id": "r_0169",
-   "score": 0.68384,
+   "score": 0.592039,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0170",
-   "score": 0.89531,
+   "score": 0.628899,
    "keep": true,
    "reasons": []
   },
@@ -1333,7 +1305,7 @@
   },
   {
    "id": "r_0173",
-   "score": 0.536595,
+   "score": 0.520538,
    "keep": true,
    "reasons": []
   },
@@ -1347,7 +1319,7 @@
   },
   {
    "id": "r_0175",
-   "score": 0.081397,
+   "score": 0.349374,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1355,7 +1327,7 @@
   },
   {
    "id": "r_0176",
-   "score": 0.226965,
+   "score": 0.371744,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1371,7 +1343,7 @@
   },
   {
    "id": "r_0178",
-   "score": 0.252333,
+   "score": 0.438334,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1395,13 +1367,13 @@
   },
   {
    "id": "r_0181",
-   "score": 0.623923,
+   "score": 0.5707,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0182",
-   "score": 0.096278,
+   "score": 0.431686,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1409,7 +1381,7 @@
   },
   {
    "id": "r_0183",
-   "score": 0.590869,
+   "score": 0.554831,
    "keep": true,
    "reasons": []
   },
@@ -1431,7 +1403,7 @@
   },
   {
    "id": "r_0186",
-   "score": 0.192665,
+   "score": 0.46764,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1439,7 +1411,7 @@
   },
   {
    "id": "r_0187",
-   "score": 0.192615,
+   "score": 0.449762,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1464,7 +1436,7 @@
   },
   {
    "id": "r_0190",
-   "score": 0.08357,
+   "score": 0.373542,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1488,7 +1460,7 @@
   },
   {
    "id": "r_0193",
-   "score": 0.106655,
+   "score": 0.363201,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1496,7 +1468,7 @@
   },
   {
    "id": "r_0194",
-   "score": 0.119339,
+   "score": 0.394476,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1504,7 +1476,7 @@
   },
   {
    "id": "r_0195",
-   "score": 0.112016,
+   "score": 0.435404,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1512,7 +1484,7 @@
   },
   {
    "id": "r_0196",
-   "score": 0.235136,
+   "score": 0.469283,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1520,7 +1492,7 @@
   },
   {
    "id": "r_0197",
-   "score": 0.171386,
+   "score": 0.409716,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1536,7 +1508,7 @@
   },
   {
    "id": "r_0199",
-   "score": 0.871923,
+   "score": 0.651254,
    "keep": true,
    "reasons": []
   },
@@ -1558,17 +1530,15 @@
   },
   {
    "id": "r_0202",
-   "score": 0.729846,
+   "score": 0.572116,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0203",
-   "score": 0.352268,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.577127,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0204",
@@ -1588,21 +1558,21 @@
   },
   {
    "id": "r_0206",
-   "score": 0.304404,
+   "score": 0.531703,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0207",
+   "score": 0.436858,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
-   "id": "r_0207",
-   "score": 0.529776,
-   "keep": true,
-   "reasons": []
-  },
-  {
    "id": "r_0208",
-   "score": 0.180347,
+   "score": 0.4009,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1610,13 +1580,13 @@
   },
   {
    "id": "r_0209",
-   "score": 0.806275,
+   "score": 0.624471,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0210",
-   "score": 0.063146,
+   "score": 0.361397,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1624,7 +1594,7 @@
   },
   {
    "id": "r_0211",
-   "score": 0.067278,
+   "score": 0.379459,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1632,7 +1602,7 @@
   },
   {
    "id": "r_0212",
-   "score": 0.077711,
+   "score": 0.373998,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1648,15 +1618,13 @@
   },
   {
    "id": "r_0214",
-   "score": 0.346925,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.560182,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0215",
-   "score": 0.285637,
+   "score": 0.437919,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1672,7 +1640,7 @@
   },
   {
    "id": "r_0217",
-   "score": 0.193363,
+   "score": 0.413452,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1680,7 +1648,7 @@
   },
   {
    "id": "r_0218",
-   "score": 0.157079,
+   "score": 0.411018,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1696,7 +1664,7 @@
   },
   {
    "id": "r_0220",
-   "score": 0.058543,
+   "score": 0.341756,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1704,7 +1672,7 @@
   },
   {
    "id": "r_0221",
-   "score": 0.015373,
+   "score": 0.337327,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1712,7 +1680,7 @@
   },
   {
    "id": "r_0222",
-   "score": 0.165197,
+   "score": 0.478208,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1720,7 +1688,7 @@
   },
   {
    "id": "r_0223",
-   "score": 0.068845,
+   "score": 0.357014,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1761,7 +1729,7 @@
   },
   {
    "id": "r_0228",
-   "score": 0.062763,
+   "score": 0.365018,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1769,19 +1737,19 @@
   },
   {
    "id": "r_0229",
-   "score": 0.625858,
+   "score": 0.547857,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0230",
-   "score": 0.703378,
+   "score": 0.580343,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0231",
-   "score": 0.663672,
+   "score": 0.573947,
    "keep": true,
    "reasons": []
   },
@@ -1795,7 +1763,7 @@
   },
   {
    "id": "r_0233",
-   "score": 0.090498,
+   "score": 0.364977,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1803,7 +1771,7 @@
   },
   {
    "id": "r_0234",
-   "score": 0.157607,
+   "score": 0.42183,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1819,11 +1787,9 @@
   },
   {
    "id": "r_0236",
-   "score": 0.459375,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.553517,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0237",
@@ -1835,7 +1801,7 @@
   },
   {
    "id": "r_0238",
-   "score": 0.323155,
+   "score": 0.430965,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1851,13 +1817,13 @@
   },
   {
    "id": "r_0240",
-   "score": 0.660055,
+   "score": 0.567622,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0241",
-   "score": 0.056361,
+   "score": 0.356866,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1865,7 +1831,7 @@
   },
   {
    "id": "r_0242",
-   "score": 0.207589,
+   "score": 0.455854,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1873,7 +1839,7 @@
   },
   {
    "id": "r_0243",
-   "score": 0.5295,
+   "score": 0.547081,
    "keep": true,
    "reasons": []
   },
@@ -1903,7 +1869,7 @@
   },
   {
    "id": "r_0247",
-   "score": 0.066788,
+   "score": 0.363126,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1919,19 +1885,19 @@
   },
   {
    "id": "r_0249",
-   "score": 0.654004,
+   "score": 0.560183,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0250",
-   "score": 0.74988,
+   "score": 0.62678,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0251",
-   "score": 0.041801,
+   "score": 0.353225,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1947,13 +1913,13 @@
   },
   {
    "id": "r_0253",
-   "score": 0.876166,
+   "score": 0.638773,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0254",
-   "score": 0.041816,
+   "score": 0.343768,
    "keep": false,
    "reasons": [
     "low_score"
@@ -1961,7 +1927,7 @@
   },
   {
    "id": "r_0255",
-   "score": 0.5219,
+   "score": 0.509888,
    "keep": true,
    "reasons": []
   },
@@ -1991,7 +1957,7 @@
   },
   {
    "id": "r_0259",
-   "score": 0.149747,
+   "score": 0.43302,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2007,7 +1973,7 @@
   },
   {
    "id": "r_0261",
-   "score": 0.264456,
+   "score": 0.385767,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2023,7 +1989,7 @@
   },
   {
    "id": "r_0263",
-   "score": 0.212272,
+   "score": 0.477448,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2039,7 +2005,7 @@
   },
   {
    "id": "r_0265",
-   "score": 0.578992,
+   "score": 0.504184,
    "keep": true,
    "reasons": []
   },
@@ -2069,7 +2035,7 @@
   },
   {
    "id": "r_0269",
-   "score": 0.160359,
+   "score": 0.394234,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2085,15 +2051,13 @@
   },
   {
    "id": "r_0271",
-   "score": 0.277249,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.511282,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0272",
-   "score": 0.12057,
+   "score": 0.437846,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2101,13 +2065,13 @@
   },
   {
    "id": "r_0273",
-   "score": 0.610098,
+   "score": 0.539982,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0274",
-   "score": 0.085191,
+   "score": 0.393496,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2123,7 +2087,7 @@
   },
   {
    "id": "r_0276",
-   "score": 0.07279,
+   "score": 0.388952,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2131,7 +2095,7 @@
   },
   {
    "id": "r_0277",
-   "score": 0.074002,
+   "score": 0.354317,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2147,7 +2111,7 @@
   },
   {
    "id": "r_0279",
-   "score": 0.104494,
+   "score": 0.407737,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2171,7 +2135,7 @@
   },
   {
    "id": "r_0282",
-   "score": 0.108021,
+   "score": 0.373606,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2179,7 +2143,7 @@
   },
   {
    "id": "r_0283",
-   "score": 0.227617,
+   "score": 0.488223,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2203,29 +2167,25 @@
   },
   {
    "id": "r_0286",
-   "score": 0.73056,
+   "score": 0.573591,
    "keep": true,
    "reasons": []
   },
   {
    "id": "r_0287",
-   "score": 0.261471,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.504094,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0288",
-   "score": 0.472438,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.588981,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "r_0289",
-   "score": 0.840398,
+   "score": 0.641153,
    "keep": true,
    "reasons": []
   },
@@ -2247,7 +2207,7 @@
   },
   {
    "id": "r_0292",
-   "score": 0.785041,
+   "score": 0.63654,
    "keep": true,
    "reasons": []
   },
@@ -2261,7 +2221,7 @@
   },
   {
    "id": "r_0294",
-   "score": 0.147852,
+   "score": 0.383253,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2269,7 +2229,7 @@
   },
   {
    "id": "r_0295",
-   "score": 0.128717,
+   "score": 0.393052,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2293,7 +2253,7 @@
   },
   {
    "id": "r_0298",
-   "score": 0.236426,
+   "score": 0.477367,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2317,10 +2277,10 @@
   },
   {
    "id": "syn_b_001",
-   "score": 0.156954,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
@@ -2328,12 +2288,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_003",
-   "score": 0.267817,
+   "score": 0.35787,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2344,7 +2304,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "vague_reference"
    ]
   },
   {
@@ -2352,31 +2312,31 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "page_text"
    ]
   },
   {
    "id": "syn_b_006",
-   "score": 0.259059,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_007",
-   "score": 0.097199,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
    "id": "syn_b_008",
-   "score": 0.223137,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
@@ -2384,12 +2344,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_010",
-   "score": 0.15273,
+   "score": 0.430671,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2400,7 +2360,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "how_to_advice"
    ]
   },
   {
@@ -2408,12 +2368,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "question"
    ]
   },
   {
    "id": "syn_b_013",
-   "score": 0.060274,
+   "score": 0.417218,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2421,7 +2381,7 @@
   },
   {
    "id": "syn_b_014",
-   "score": 0.017268,
+   "score": 0.462257,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2432,15 +2392,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_016",
-   "score": 0.049171,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "how_to_advice"
    ]
   },
   {
@@ -2448,6 +2408,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
+    "page_text",
     "how_to_advice"
    ]
   },
@@ -2456,7 +2417,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "question"
    ]
   },
   {
@@ -2464,20 +2425,20 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "question"
    ]
   },
   {
    "id": "syn_b_020",
-   "score": 0.193959,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_021",
-   "score": 0.053801,
+   "score": 0.384797,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2488,7 +2449,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "page_text"
    ]
   },
   {
@@ -2496,7 +2457,9 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "page_text",
+    "how_to_advice",
+    "vague_reference"
    ]
   },
   {
@@ -2504,7 +2467,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "question"
    ]
   },
   {
@@ -2517,10 +2480,10 @@
   },
   {
    "id": "syn_b_026",
-   "score": 0.0,
+   "score": 0.35859,
    "keep": false,
    "reasons": [
-    "page_text"
+    "low_score"
    ]
   },
   {
@@ -2528,8 +2491,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question",
-    "how_to_advice"
+    "cut_off"
    ]
   },
   {
@@ -2537,7 +2499,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "cut_off"
    ]
   },
   {
@@ -2545,7 +2507,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "how_to_advice"
    ]
   },
   {
@@ -2553,13 +2515,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question",
-    "how_to_advice"
+    "advertising"
    ]
   },
   {
    "id": "syn_b_031",
-   "score": 0.123142,
+   "score": 0.346163,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2575,7 +2536,7 @@
   },
   {
    "id": "syn_b_033",
-   "score": 0.043823,
+   "score": 0.421742,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2583,78 +2544,6 @@
   },
   {
    "id": "syn_b_034",
-   "score": 0.14045,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_035",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "vague_reference"
-   ]
-  },
-  {
-   "id": "syn_b_036",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "question"
-   ]
-  },
-  {
-   "id": "syn_b_037",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_038",
-   "score": 0.32807,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_039",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_040",
-   "score": 0.34461,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_041",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "advertising"
-   ]
-  },
-  {
-   "id": "syn_b_042",
-   "score": 0.067949,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_043",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -2663,11 +2552,84 @@
    ]
   },
   {
-   "id": "syn_b_044",
+   "id": "syn_b_035",
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_036",
+   "score": 0.384203,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_037",
+   "score": 0.332334,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_038",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_039",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_040",
+   "score": 0.415644,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_041",
+   "score": 0.467224,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_042",
+   "score": 0.366802,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_043",
+   "score": 0.426641,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_044",
+   "score": 0.403531,
+   "keep": false,
+   "reasons": [
+    "low_score"
    ]
   },
   {
@@ -2675,36 +2637,36 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
-   ]
-  },
-  {
-   "id": "syn_b_046",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
     "how_to_advice"
    ]
   },
   {
-   "id": "syn_b_047",
-   "score": 0.0,
+   "id": "syn_b_046",
+   "score": 0.358673,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_047",
+   "score": 0.328021,
+   "keep": false,
+   "reasons": [
+    "low_score"
    ]
   },
   {
    "id": "syn_b_048",
-   "score": 0.0,
+   "score": 0.46192,
    "keep": false,
    "reasons": [
-    "advertising"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_049",
-   "score": 0.210314,
+   "score": 0.360825,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2712,7 +2674,7 @@
   },
   {
    "id": "syn_b_050",
-   "score": 0.212676,
+   "score": 0.377488,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2720,18 +2682,18 @@
   },
   {
    "id": "syn_b_051",
-   "score": 0.0,
+   "score": 0.450082,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_052",
-   "score": 0.346137,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "advertising"
    ]
   },
   {
@@ -2739,7 +2701,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "advertising"
    ]
   },
   {
@@ -2747,35 +2709,11 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "question"
    ]
   },
   {
    "id": "syn_b_055",
-   "score": 0.281801,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_056",
-   "score": 0.284343,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_057",
-   "score": 0.155976,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_058",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -2783,7 +2721,15 @@
    ]
   },
   {
-   "id": "syn_b_059",
+   "id": "syn_b_056",
+   "score": 0.43985,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_057",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -2791,11 +2737,27 @@
    ]
   },
   {
-   "id": "syn_b_060",
-   "score": 0.02331,
+   "id": "syn_b_058",
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_059",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_060",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
    ]
   },
   {
@@ -2803,20 +2765,21 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "how_to_advice",
+    "advertising"
    ]
   },
   {
    "id": "syn_b_062",
-   "score": 0.0,
+   "score": 0.383551,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_063",
-   "score": 0.02745,
+   "score": 0.444664,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2827,36 +2790,36 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "question"
    ]
   },
   {
    "id": "syn_b_065",
-   "score": 0.0,
+   "score": 0.335005,
    "keep": false,
    "reasons": [
-    "advertising"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_066",
-   "score": 0.0,
+   "score": 0.486585,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_067",
-   "score": 0.0,
+   "score": 0.464446,
    "keep": false,
    "reasons": [
-    "page_text"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_068",
-   "score": 0.089204,
+   "score": 0.356123,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2867,12 +2830,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_070",
-   "score": 0.023555,
+   "score": 0.385631,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2880,7 +2843,7 @@
   },
   {
    "id": "syn_b_071",
-   "score": 0.214396,
+   "score": 0.453397,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2891,7 +2854,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "advertising"
    ]
   },
   {
@@ -2899,8 +2862,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text",
-    "how_to_advice"
+    "cut_off"
    ]
   },
   {
@@ -2908,7 +2870,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "page_text"
    ]
   },
   {
@@ -2916,7 +2878,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "how_to_advice"
    ]
   },
   {
@@ -2932,12 +2894,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_078",
-   "score": 0.074037,
+   "score": 0.344787,
    "keep": false,
    "reasons": [
     "low_score"
@@ -2945,22 +2907,6 @@
   },
   {
    "id": "syn_b_079",
-   "score": 0.274065,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_080",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "question"
-   ]
-  },
-  {
-   "id": "syn_b_081",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -2968,24 +2914,40 @@
    ]
   },
   {
-   "id": "syn_b_082",
-   "score": 0.01309,
+   "id": "syn_b_080",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_081",
+   "score": 0.330236,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
-   "id": "syn_b_083",
+   "id": "syn_b_082",
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_083",
+   "score": 0.423245,
+   "keep": false,
+   "reasons": [
+    "low_score"
    ]
   },
   {
    "id": "syn_b_084",
-   "score": 0.292968,
+   "score": 0.346745,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3001,18 +2963,18 @@
   },
   {
    "id": "syn_b_086",
-   "score": 0.269079,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "question"
    ]
   },
   {
    "id": "syn_b_087",
-   "score": 0.0,
+   "score": 0.440704,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
@@ -3020,7 +2982,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "question"
    ]
   },
   {
@@ -3028,7 +2990,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "vague_reference"
    ]
   },
   {
@@ -3036,12 +2998,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "page_text"
    ]
   },
   {
    "id": "syn_b_091",
-   "score": 0.235651,
+   "score": 0.382819,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3049,15 +3011,15 @@
   },
   {
    "id": "syn_b_092",
-   "score": 0.0,
+   "score": 0.377773,
    "keep": false,
    "reasons": [
-    "page_text"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_093",
-   "score": 0.086421,
+   "score": 0.370308,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3065,7 +3027,7 @@
   },
   {
    "id": "syn_b_094",
-   "score": 0.373726,
+   "score": 0.44083,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3076,7 +3038,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "advertising"
    ]
   },
   {
@@ -3092,16 +3054,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text",
     "how_to_advice"
    ]
   },
   {
    "id": "syn_b_098",
-   "score": 0.132617,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "question"
    ]
   },
   {
@@ -3109,28 +3070,28 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "advertising"
    ]
   },
   {
    "id": "syn_b_100",
-   "score": 0.03391,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
    "id": "syn_b_101",
-   "score": 0.014293,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
    "id": "syn_b_102",
-   "score": 0.110997,
+   "score": 0.403615,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3138,10 +3099,10 @@
   },
   {
    "id": "syn_b_103",
-   "score": 0.31282,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "page_text"
    ]
   },
   {
@@ -3154,26 +3115,26 @@
   },
   {
    "id": "syn_b_105",
-   "score": 0.0,
+   "score": 0.413792,
    "keep": false,
    "reasons": [
-    "question"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_106",
-   "score": 0.0,
+   "score": 0.340646,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_107",
-   "score": 0.018461,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "advertising"
    ]
   },
   {
@@ -3181,15 +3142,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "question"
    ]
   },
   {
    "id": "syn_b_109",
-   "score": 0.221895,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "page_text"
    ]
   },
   {
@@ -3197,15 +3158,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_111",
-   "score": 0.0,
+   "score": 0.374654,
    "keep": false,
    "reasons": [
-    "question"
+    "low_score"
    ]
   },
   {
@@ -3213,23 +3174,23 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_113",
-   "score": 0.239159,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "question"
    ]
   },
   {
    "id": "syn_b_114",
-   "score": 0.0,
+   "score": 0.401765,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "low_score"
    ]
   },
   {
@@ -3237,24 +3198,23 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text",
-    "how_to_advice"
+    "question"
    ]
   },
   {
    "id": "syn_b_116",
-   "score": 0.087133,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "advertising"
    ]
   },
   {
    "id": "syn_b_117",
-   "score": 0.023351,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "page_text"
    ]
   },
   {
@@ -3262,15 +3222,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "question"
    ]
   },
   {
    "id": "syn_b_119",
-   "score": 0.0,
+   "score": 0.383308,
    "keep": false,
    "reasons": [
-    "question"
+    "low_score"
    ]
   },
   {
@@ -3278,31 +3238,31 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
-   ]
-  },
-  {
-   "id": "syn_b_121",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_122",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
     "vague_reference"
    ]
   },
   {
-   "id": "syn_b_123",
-   "score": 0.014287,
+   "id": "syn_b_121",
+   "score": 0.403581,
    "keep": false,
    "reasons": [
     "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_122",
+   "score": 0.458794,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_123",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
    ]
   },
   {
@@ -3310,19 +3270,44 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "question"
    ]
   },
   {
    "id": "syn_b_125",
-   "score": 0.080061,
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_126",
+   "score": 0.365437,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
-   "id": "syn_b_126",
+   "id": "syn_b_127",
+   "score": 0.403672,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_128",
+   "score": 0.436522,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_129",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3331,59 +3316,35 @@
    ]
   },
   {
-   "id": "syn_b_127",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_128",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_129",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "page_text"
-   ]
-  },
-  {
    "id": "syn_b_130",
-   "score": 0.0,
+   "score": 0.352244,
    "keep": false,
    "reasons": [
-    "page_text"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_131",
-   "score": 0.0,
+   "score": 0.35833,
    "keep": false,
    "reasons": [
-    "advertising"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_132",
-   "score": 0.0,
+   "score": 0.434407,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_133",
-   "score": 0.066444,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "page_text"
    ]
   },
   {
@@ -3391,15 +3352,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "page_text"
    ]
   },
   {
    "id": "syn_b_135",
-   "score": 0.3406,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "page_text"
    ]
   },
   {
@@ -3407,11 +3368,19 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "advertising"
    ]
   },
   {
    "id": "syn_b_137",
+   "score": 0.334288,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_138",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3419,31 +3388,7 @@
    ]
   },
   {
-   "id": "syn_b_138",
-   "score": 0.065971,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
    "id": "syn_b_139",
-   "score": 0.319487,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_140",
-   "score": 0.021242,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_141",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3451,16 +3396,33 @@
    ]
   },
   {
-   "id": "syn_b_142",
-   "score": 0.049988,
+   "id": "syn_b_140",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_141",
+   "score": 0.479703,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
+   "id": "syn_b_142",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
    "id": "syn_b_143",
-   "score": 0.044964,
+   "score": 0.329659,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3471,31 +3433,31 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_145",
-   "score": 0.128016,
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_146",
+   "score": 0.362108,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
-   "id": "syn_b_146",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "vague_reference"
-   ]
-  },
-  {
    "id": "syn_b_147",
-   "score": 0.0,
+   "score": 0.482449,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "low_score"
    ]
   },
   {
@@ -3503,7 +3465,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "page_text"
    ]
   },
   {
@@ -3511,8 +3473,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question",
-    "how_to_advice"
+    "page_text"
    ]
   },
   {
@@ -3520,7 +3481,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "vague_reference"
    ]
   },
   {
@@ -3549,7 +3510,7 @@
   },
   {
    "id": "syn_b_154",
-   "score": 0.278023,
+   "score": 0.380878,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3557,38 +3518,12 @@
   },
   {
    "id": "syn_b_155",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "page_text"
-   ]
+   "score": 0.50209,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "syn_b_156",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_157",
-   "score": 0.151472,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_158",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "vague_reference"
-   ]
-  },
-  {
-   "id": "syn_b_159",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3596,39 +3531,7 @@
    ]
   },
   {
-   "id": "syn_b_160",
-   "score": 0.305658,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_161",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "vague_reference"
-   ]
-  },
-  {
-   "id": "syn_b_162",
-   "score": 0.22819,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_163",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_164",
+   "id": "syn_b_157",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3636,19 +3539,76 @@
    ]
   },
   {
-   "id": "syn_b_165",
-   "score": 0.320418,
+   "id": "syn_b_158",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_159",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_160",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_161",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_162",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_163",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_164",
+   "score": 0.399693,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
-   "id": "syn_b_166",
+   "id": "syn_b_165",
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_166",
+   "score": 0.470332,
+   "keep": false,
+   "reasons": [
+    "low_score"
    ]
   },
   {
@@ -3656,7 +3616,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "vague_reference"
    ]
   },
   {
@@ -3664,20 +3624,20 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_169",
-   "score": 0.0,
+   "score": 0.353723,
    "keep": false,
    "reasons": [
-    "question"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_170",
-   "score": 0.137299,
+   "score": 0.440338,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3685,7 +3645,7 @@
   },
   {
    "id": "syn_b_171",
-   "score": 0.11934,
+   "score": 0.416204,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3696,27 +3656,11 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_173",
-   "score": 0.048404,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_174",
-   "score": 0.103719,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_175",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3724,11 +3668,27 @@
    ]
   },
   {
-   "id": "syn_b_176",
-   "score": 0.217663,
+   "id": "syn_b_174",
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_175",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_176",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
    ]
   },
   {
@@ -3741,95 +3701,6 @@
   },
   {
    "id": "syn_b_178",
-   "score": 0.022522,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_179",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice",
-    "advertising"
-   ]
-  },
-  {
-   "id": "syn_b_180",
-   "score": 0.249223,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_181",
-   "score": 0.175818,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_182",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_183",
-   "score": 0.026672,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_184",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "page_text"
-   ]
-  },
-  {
-   "id": "syn_b_185",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_186",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_187",
-   "score": 0.11697,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_188",
-   "score": 0.076318,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_189",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3837,7 +3708,55 @@
    ]
   },
   {
-   "id": "syn_b_190",
+   "id": "syn_b_179",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_180",
+   "score": 0.36981,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_181",
+   "score": 0.478869,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_182",
+   "score": 0.333093,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_183",
+   "score": 0.332345,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_184",
+   "score": 0.426846,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_185",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -3845,8 +3764,48 @@
    ]
   },
   {
+   "id": "syn_b_186",
+   "score": 0.413739,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_187",
+   "score": 0.390806,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_188",
+   "score": 0.329305,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_189",
+   "score": 0.469039,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_190",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
    "id": "syn_b_191",
-   "score": 0.369394,
+   "score": 0.335376,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3857,12 +3816,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_193",
-   "score": 0.164329,
+   "score": 0.345407,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3870,18 +3829,18 @@
   },
   {
    "id": "syn_b_194",
-   "score": 0.02413,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_195",
-   "score": 0.057534,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
@@ -3889,32 +3848,31 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text",
     "how_to_advice"
    ]
   },
   {
    "id": "syn_b_197",
-   "score": 0.258877,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "question"
    ]
   },
   {
    "id": "syn_b_198",
-   "score": 0.153255,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_199",
-   "score": 0.067577,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "vague_reference"
    ]
   },
   {
@@ -3922,7 +3880,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "page_text"
    ]
   },
   {
@@ -3930,28 +3888,28 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "cut_off"
    ]
   },
   {
    "id": "syn_b_202",
-   "score": 0.0,
+   "score": 0.335137,
    "keep": false,
    "reasons": [
-    "advertising"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_203",
-   "score": 0.0,
+   "score": 0.46958,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_204",
-   "score": 0.045483,
+   "score": 0.469945,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3959,15 +3917,15 @@
   },
   {
    "id": "syn_b_205",
-   "score": 0.0,
+   "score": 0.394749,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_206",
-   "score": 0.046061,
+   "score": 0.374648,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3975,7 +3933,7 @@
   },
   {
    "id": "syn_b_207",
-   "score": 0.082228,
+   "score": 0.332777,
    "keep": false,
    "reasons": [
     "low_score"
@@ -3986,7 +3944,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "how_to_advice"
    ]
   },
   {
@@ -3994,7 +3952,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "advertising"
+    "cut_off"
    ]
   },
   {
@@ -4002,7 +3960,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "how_to_advice"
    ]
   },
   {
@@ -4010,15 +3968,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "advertising"
    ]
   },
   {
    "id": "syn_b_212",
-   "score": 0.051417,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "how_to_advice"
    ]
   },
   {
@@ -4031,7 +3989,7 @@
   },
   {
    "id": "syn_b_214",
-   "score": 0.112997,
+   "score": 0.345494,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4039,7 +3997,7 @@
   },
   {
    "id": "syn_b_215",
-   "score": 0.136035,
+   "score": 0.379954,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4047,26 +4005,26 @@
   },
   {
    "id": "syn_b_216",
-   "score": 0.266549,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "question"
    ]
   },
   {
    "id": "syn_b_217",
-   "score": 0.333266,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "advertising"
    ]
   },
   {
    "id": "syn_b_218",
-   "score": 0.0,
+   "score": 0.46772,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
@@ -4074,28 +4032,29 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "page_text",
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_220",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "vague_reference"
-   ]
-  },
-  {
-   "id": "syn_b_221",
-   "score": 0.141861,
+   "score": 0.421785,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
+   "id": "syn_b_221",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
    "id": "syn_b_222",
-   "score": 0.338533,
+   "score": 0.369981,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4106,8 +4065,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question",
-    "how_to_advice"
+    "cut_off"
    ]
   },
   {
@@ -4120,15 +4078,15 @@
   },
   {
    "id": "syn_b_225",
-   "score": 0.0,
+   "score": 0.417591,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_226",
-   "score": 0.052069,
+   "score": 0.328178,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4136,26 +4094,26 @@
   },
   {
    "id": "syn_b_227",
-   "score": 0.0,
+   "score": 0.337076,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_228",
-   "score": 0.0,
+   "score": 0.477763,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_229",
-   "score": 0.058351,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
@@ -4163,55 +4121,56 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_231",
-   "score": 0.236293,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_232",
-   "score": 0.092645,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_233",
-   "score": 0.133408,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_234",
-   "score": 0.0,
+   "score": 0.484058,
    "keep": false,
    "reasons": [
-    "question"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_235",
-   "score": 0.202993,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "question",
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_236",
-   "score": 0.039335,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "vague_reference"
    ]
   },
   {
@@ -4219,15 +4178,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "question"
    ]
   },
   {
    "id": "syn_b_238",
-   "score": 0.158246,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "page_text"
    ]
   },
   {
@@ -4235,15 +4194,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "page_text"
    ]
   },
   {
    "id": "syn_b_240",
-   "score": 0.028463,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
@@ -4251,23 +4210,23 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "cut_off"
    ]
   },
   {
    "id": "syn_b_242",
-   "score": 0.06474,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "question"
    ]
   },
   {
    "id": "syn_b_243",
-   "score": 0.0,
+   "score": 0.365302,
    "keep": false,
    "reasons": [
-    "page_text"
+    "low_score"
    ]
   },
   {
@@ -4275,15 +4234,15 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "page_text"
    ]
   },
   {
    "id": "syn_b_245",
-   "score": 0.0,
+   "score": 0.397802,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
@@ -4291,25 +4250,23 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text",
-    "how_to_advice",
-    "vague_reference"
+    "question"
    ]
   },
   {
    "id": "syn_b_247",
-   "score": 0.0,
+   "score": 0.435589,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_248",
-   "score": 0.0,
+   "score": 0.328991,
    "keep": false,
    "reasons": [
-    "question"
+    "low_score"
    ]
   },
   {
@@ -4317,11 +4274,19 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "vague_reference"
    ]
   },
   {
    "id": "syn_b_250",
+   "score": 0.393055,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_251",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -4329,39 +4294,7 @@
    ]
   },
   {
-   "id": "syn_b_251",
-   "score": 0.354634,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
    "id": "syn_b_252",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_253",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_254",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_255",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -4369,11 +4302,36 @@
    ]
   },
   {
-   "id": "syn_b_256",
+   "id": "syn_b_253",
    "score": 0.0,
    "keep": false,
    "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_254",
+   "score": 0.368543,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_255",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
     "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_256",
+   "score": 0.346386,
+   "keep": false,
+   "reasons": [
+    "low_score"
    ]
   },
   {
@@ -4381,20 +4339,20 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "question"
    ]
   },
   {
    "id": "syn_b_258",
-   "score": 0.0,
+   "score": 0.430122,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_259",
-   "score": 0.226177,
+   "score": 0.362491,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4402,10 +4360,10 @@
   },
   {
    "id": "syn_b_260",
-   "score": 0.0,
+   "score": 0.329228,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
@@ -4413,7 +4371,6 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question",
     "how_to_advice"
    ]
   },
@@ -4422,12 +4379,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "cut_off"
    ]
   },
   {
    "id": "syn_b_263",
-   "score": 0.070808,
+   "score": 0.341661,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4435,34 +4392,34 @@
   },
   {
    "id": "syn_b_264",
-   "score": 0.186981,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_265",
-   "score": 0.196079,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_266",
-   "score": 0.153911,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
    "id": "syn_b_267",
-   "score": 0.0,
+   "score": 0.452627,
    "keep": false,
    "reasons": [
-    "question"
+    "low_score"
    ]
   },
   {
@@ -4470,91 +4427,11 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "cut_off"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_269",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_270",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "page_text"
-   ]
-  },
-  {
-   "id": "syn_b_271",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "question"
-   ]
-  },
-  {
-   "id": "syn_b_272",
-   "score": 0.178519,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_273",
-   "score": 0.308069,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_274",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "cut_off"
-   ]
-  },
-  {
-   "id": "syn_b_275",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_276",
-   "score": 0.0,
-   "keep": false,
-   "reasons": [
-    "how_to_advice"
-   ]
-  },
-  {
-   "id": "syn_b_277",
-   "score": 0.103992,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_278",
-   "score": 0.199389,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
-  },
-  {
-   "id": "syn_b_279",
    "score": 0.0,
    "keep": false,
    "reasons": [
@@ -4563,35 +4440,115 @@
    ]
   },
   {
+   "id": "syn_b_270",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_271",
+   "score": 0.457803,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_272",
+   "score": 0.366395,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_273",
+   "score": 0.425256,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_274",
+   "score": 0.44754,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_275",
+   "score": 0.489623,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_276",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_277",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_278",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_279",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
    "id": "syn_b_280",
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "question"
    ]
   },
   {
    "id": "syn_b_281",
-   "score": 0.0,
+   "score": 0.415765,
    "keep": false,
    "reasons": [
-    "advertising"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_282",
-   "score": 0.0,
+   "score": 0.486042,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_283",
-   "score": 0.212415,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "cut_off"
    ]
   },
   {
@@ -4607,12 +4564,12 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_286",
-   "score": 0.071064,
+   "score": 0.336181,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4620,7 +4577,7 @@
   },
   {
    "id": "syn_b_287",
-   "score": 0.042755,
+   "score": 0.384876,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4631,15 +4588,16 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "question",
+    "how_to_advice"
    ]
   },
   {
    "id": "syn_b_289",
-   "score": 0.0,
+   "score": 0.334126,
    "keep": false,
    "reasons": [
-    "vague_reference"
+    "low_score"
    ]
   },
   {
@@ -4647,7 +4605,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "page_text"
+    "how_to_advice"
    ]
   },
   {
@@ -4655,7 +4613,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "advertising"
    ]
   },
   {
@@ -4668,7 +4626,7 @@
   },
   {
    "id": "syn_b_293",
-   "score": 0.042316,
+   "score": 0.445464,
    "keep": false,
    "reasons": [
     "low_score"
@@ -4679,7 +4637,7 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "question"
+    "how_to_advice"
    ]
   },
   {
@@ -4692,34 +4650,34 @@
   },
   {
    "id": "syn_b_296",
-   "score": 0.0,
+   "score": 0.379832,
    "keep": false,
    "reasons": [
-    "advertising"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_297",
-   "score": 0.0,
+   "score": 0.349892,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "low_score"
    ]
   },
   {
    "id": "syn_b_298",
-   "score": 0.082713,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "page_text"
    ]
   },
   {
    "id": "syn_b_299",
-   "score": 0.222032,
+   "score": 0.0,
    "keep": false,
    "reasons": [
-    "low_score"
+    "vague_reference"
    ]
   },
   {
@@ -4727,1818 +4685,2953 @@
    "score": 0.0,
    "keep": false,
    "reasons": [
-    "how_to_advice"
+    "page_text"
    ]
   },
   {
    "id": "syn_g_001",
-   "score": 0.828265,
+   "score": 0.658465,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_002",
-   "score": 0.801814,
+   "score": 0.666428,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_003",
-   "score": 0.692626,
+   "score": 0.630349,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_004",
-   "score": 0.809837,
+   "score": 0.587168,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_005",
-   "score": 0.723414,
+   "score": 0.585274,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_006",
-   "score": 0.74941,
+   "score": 0.61989,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_007",
-   "score": 0.73578,
+   "score": 0.611857,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_008",
-   "score": 0.804098,
+   "score": 0.585731,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_009",
-   "score": 0.902899,
+   "score": 0.632519,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_010",
-   "score": 0.475339,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.59865,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "syn_g_011",
-   "score": 0.568499,
+   "score": 0.599613,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_012",
-   "score": 0.756069,
+   "score": 0.626776,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_013",
-   "score": 0.737526,
+   "score": 0.628718,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_014",
-   "score": 0.656173,
+   "score": 0.623296,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_015",
-   "score": 0.748437,
+   "score": 0.636885,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_016",
-   "score": 0.846938,
+   "score": 0.612828,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_017",
-   "score": 0.655049,
+   "score": 0.604121,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_018",
-   "score": 0.837513,
+   "score": 0.613896,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_019",
-   "score": 0.729701,
+   "score": 0.633843,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_020",
-   "score": 0.83965,
+   "score": 0.639707,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_021",
-   "score": 0.713748,
+   "score": 0.632455,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_022",
-   "score": 0.566922,
+   "score": 0.613153,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_023",
-   "score": 0.64265,
+   "score": 0.589882,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_024",
-   "score": 0.726918,
+   "score": 0.600256,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_025",
-   "score": 0.760866,
+   "score": 0.585486,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_026",
-   "score": 0.829945,
+   "score": 0.626727,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_027",
-   "score": 0.708585,
+   "score": 0.622824,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_028",
-   "score": 0.816671,
+   "score": 0.629457,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_029",
-   "score": 0.76415,
+   "score": 0.614866,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_030",
-   "score": 0.772458,
+   "score": 0.60348,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_031",
-   "score": 0.842101,
+   "score": 0.630346,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_032",
-   "score": 0.780116,
+   "score": 0.600467,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_033",
-   "score": 0.835903,
+   "score": 0.552735,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_034",
-   "score": 0.860936,
+   "score": 0.619495,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_035",
-   "score": 0.675144,
+   "score": 0.646228,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_036",
-   "score": 0.466949,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.612862,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "syn_g_037",
-   "score": 0.810637,
+   "score": 0.544434,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_038",
-   "score": 0.783312,
+   "score": 0.636151,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_039",
-   "score": 0.64241,
+   "score": 0.612859,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_040",
-   "score": 0.704062,
+   "score": 0.602261,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_041",
-   "score": 0.712429,
+   "score": 0.64334,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_042",
-   "score": 0.640434,
+   "score": 0.543284,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_043",
-   "score": 0.836784,
+   "score": 0.603951,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_044",
-   "score": 0.712708,
+   "score": 0.60903,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_045",
-   "score": 0.763711,
+   "score": 0.601153,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_046",
-   "score": 0.881037,
+   "score": 0.619524,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_047",
-   "score": 0.723773,
+   "score": 0.523246,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_048",
-   "score": 0.746211,
+   "score": 0.606275,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_049",
-   "score": 0.795585,
+   "score": 0.611377,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_050",
-   "score": 0.801539,
+   "score": 0.617668,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_051",
-   "score": 0.64271,
+   "score": 0.578486,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_052",
-   "score": 0.773319,
+   "score": 0.674948,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_053",
-   "score": 0.751942,
+   "score": 0.641035,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_054",
-   "score": 0.741942,
+   "score": 0.589582,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_055",
-   "score": 0.593161,
+   "score": 0.66061,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_056",
-   "score": 0.647675,
+   "score": 0.605031,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_057",
-   "score": 0.833503,
+   "score": 0.632146,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_058",
-   "score": 0.729261,
+   "score": 0.586709,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_059",
-   "score": 0.539154,
+   "score": 0.630636,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_060",
-   "score": 0.715668,
+   "score": 0.614693,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_061",
-   "score": 0.592356,
+   "score": 0.622131,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_062",
-   "score": 0.867766,
+   "score": 0.603254,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_063",
-   "score": 0.707539,
+   "score": 0.630982,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_064",
-   "score": 0.808052,
+   "score": 0.610751,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_065",
-   "score": 0.807641,
+   "score": 0.596879,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_066",
-   "score": 0.722341,
+   "score": 0.585191,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_067",
-   "score": 0.805269,
+   "score": 0.615722,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_068",
-   "score": 0.721222,
-   "keep": true,
-   "reasons": []
+   "score": 0.487112,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
   },
   {
    "id": "syn_g_069",
-   "score": 0.721105,
+   "score": 0.609849,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_070",
-   "score": 0.790291,
+   "score": 0.601674,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_071",
-   "score": 0.755529,
+   "score": 0.620124,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_072",
-   "score": 0.845965,
+   "score": 0.632725,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_073",
-   "score": 0.836599,
+   "score": 0.63059,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_074",
-   "score": 0.750614,
+   "score": 0.592738,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_075",
-   "score": 0.611526,
+   "score": 0.671089,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_076",
-   "score": 0.847694,
+   "score": 0.593685,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_077",
-   "score": 0.668301,
+   "score": 0.651841,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_078",
-   "score": 0.879529,
+   "score": 0.571028,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_079",
-   "score": 0.807193,
+   "score": 0.628277,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_080",
-   "score": 0.811735,
+   "score": 0.636555,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_081",
-   "score": 0.720989,
+   "score": 0.637833,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_082",
-   "score": 0.668747,
+   "score": 0.644096,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_083",
-   "score": 0.546235,
+   "score": 0.5743,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_084",
-   "score": 0.741866,
+   "score": 0.607568,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_085",
-   "score": 0.646588,
+   "score": 0.632833,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_086",
-   "score": 0.778583,
+   "score": 0.58039,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_087",
-   "score": 0.78244,
+   "score": 0.576339,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_088",
-   "score": 0.533513,
+   "score": 0.597926,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_089",
-   "score": 0.76902,
+   "score": 0.614641,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_090",
-   "score": 0.762522,
+   "score": 0.585705,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_091",
-   "score": 0.656164,
+   "score": 0.616335,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_092",
-   "score": 0.642902,
+   "score": 0.640795,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_093",
-   "score": 0.787825,
+   "score": 0.621805,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_094",
-   "score": 0.877419,
+   "score": 0.583003,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_095",
-   "score": 0.691813,
+   "score": 0.614759,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_096",
-   "score": 0.82709,
+   "score": 0.615042,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_097",
-   "score": 0.64138,
+   "score": 0.603825,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_098",
-   "score": 0.7781,
+   "score": 0.629101,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_099",
-   "score": 0.70867,
+   "score": 0.605949,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_100",
-   "score": 0.786633,
+   "score": 0.645111,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_101",
-   "score": 0.697913,
+   "score": 0.584554,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_102",
-   "score": 0.525353,
+   "score": 0.585807,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_103",
-   "score": 0.803151,
+   "score": 0.595054,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_104",
-   "score": 0.735525,
+   "score": 0.61939,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_105",
-   "score": 0.833692,
+   "score": 0.625582,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_106",
-   "score": 0.579368,
+   "score": 0.584297,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_107",
-   "score": 0.722104,
+   "score": 0.583824,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_108",
-   "score": 0.691228,
+   "score": 0.625963,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_109",
-   "score": 0.767381,
+   "score": 0.581909,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_110",
-   "score": 0.607399,
+   "score": 0.637095,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_111",
-   "score": 0.703667,
+   "score": 0.584638,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_112",
-   "score": 0.804303,
+   "score": 0.588524,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_113",
-   "score": 0.857221,
+   "score": 0.624801,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_114",
-   "score": 0.830735,
+   "score": 0.522872,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_115",
-   "score": 0.505645,
+   "score": 0.602935,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_116",
-   "score": 0.77077,
+   "score": 0.600176,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_117",
-   "score": 0.858252,
+   "score": 0.587681,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_118",
-   "score": 0.806352,
+   "score": 0.583836,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_119",
-   "score": 0.692486,
+   "score": 0.602702,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_120",
-   "score": 0.799925,
+   "score": 0.629379,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_121",
-   "score": 0.695133,
+   "score": 0.624767,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_122",
-   "score": 0.84141,
+   "score": 0.627108,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_123",
-   "score": 0.731559,
+   "score": 0.610519,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_124",
-   "score": 0.846955,
+   "score": 0.644032,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_125",
-   "score": 0.706522,
+   "score": 0.588924,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_126",
-   "score": 0.659102,
+   "score": 0.601954,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_127",
-   "score": 0.511357,
+   "score": 0.636672,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_128",
-   "score": 0.687277,
+   "score": 0.599985,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_129",
-   "score": 0.817339,
+   "score": 0.607272,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_130",
-   "score": 0.708512,
+   "score": 0.611724,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_131",
-   "score": 0.803125,
+   "score": 0.614104,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_132",
-   "score": 0.666557,
+   "score": 0.635682,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_133",
-   "score": 0.786185,
+   "score": 0.641176,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_134",
-   "score": 0.805258,
+   "score": 0.59715,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_135",
-   "score": 0.832245,
+   "score": 0.612612,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_136",
-   "score": 0.830657,
+   "score": 0.594283,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_137",
-   "score": 0.680923,
+   "score": 0.645966,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_138",
-   "score": 0.6921,
+   "score": 0.592755,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_139",
-   "score": 0.42348,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.621406,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "syn_g_140",
-   "score": 0.773249,
+   "score": 0.623627,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_141",
-   "score": 0.540545,
+   "score": 0.562303,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_142",
-   "score": 0.837975,
+   "score": 0.636714,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_143",
-   "score": 0.649965,
+   "score": 0.590456,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_144",
-   "score": 0.715205,
+   "score": 0.628707,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_145",
-   "score": 0.786878,
+   "score": 0.610952,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_146",
-   "score": 0.727299,
+   "score": 0.614612,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_147",
-   "score": 0.630976,
+   "score": 0.57512,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_148",
-   "score": 0.765271,
+   "score": 0.638554,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_149",
-   "score": 0.763723,
+   "score": 0.581404,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_150",
-   "score": 0.902209,
+   "score": 0.606375,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_151",
-   "score": 0.826397,
+   "score": 0.609103,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_152",
-   "score": 0.779866,
+   "score": 0.613332,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_153",
-   "score": 0.802933,
+   "score": 0.55637,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_154",
-   "score": 0.62615,
+   "score": 0.618876,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_155",
-   "score": 0.86736,
+   "score": 0.607779,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_156",
-   "score": 0.652382,
+   "score": 0.660532,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_157",
-   "score": 0.693424,
+   "score": 0.632695,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_158",
-   "score": 0.685206,
+   "score": 0.599466,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_159",
-   "score": 0.88754,
+   "score": 0.638502,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_160",
-   "score": 0.718585,
+   "score": 0.59704,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_161",
-   "score": 0.834433,
+   "score": 0.646561,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_162",
-   "score": 0.678084,
+   "score": 0.592629,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_163",
-   "score": 0.814962,
+   "score": 0.594426,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_164",
-   "score": 0.699877,
+   "score": 0.60794,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_165",
-   "score": 0.685755,
+   "score": 0.588555,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_166",
-   "score": 0.837894,
+   "score": 0.662778,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_167",
-   "score": 0.684553,
+   "score": 0.627109,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_168",
-   "score": 0.681206,
+   "score": 0.597874,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_169",
-   "score": 0.736839,
+   "score": 0.616466,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_170",
-   "score": 0.812343,
+   "score": 0.603377,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_171",
-   "score": 0.64959,
+   "score": 0.596782,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_172",
-   "score": 0.697722,
+   "score": 0.652177,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_173",
-   "score": 0.68112,
+   "score": 0.597851,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_174",
-   "score": 0.651034,
+   "score": 0.618435,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_175",
-   "score": 0.681892,
+   "score": 0.631451,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_176",
-   "score": 0.836292,
+   "score": 0.623682,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_177",
-   "score": 0.748513,
+   "score": 0.594531,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_178",
-   "score": 0.745214,
+   "score": 0.610039,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_179",
-   "score": 0.761039,
+   "score": 0.609489,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_180",
-   "score": 0.796322,
+   "score": 0.590071,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_181",
-   "score": 0.786205,
+   "score": 0.608458,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_182",
-   "score": 0.87907,
+   "score": 0.627947,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_183",
-   "score": 0.728011,
+   "score": 0.61572,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_184",
-   "score": 0.855877,
+   "score": 0.584959,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_185",
-   "score": 0.843166,
+   "score": 0.627806,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_186",
-   "score": 0.850384,
+   "score": 0.610333,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_187",
-   "score": 0.857372,
+   "score": 0.628541,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_188",
-   "score": 0.7257,
+   "score": 0.663201,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_189",
-   "score": 0.869337,
+   "score": 0.62294,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_190",
-   "score": 0.729226,
+   "score": 0.645487,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_191",
-   "score": 0.711902,
+   "score": 0.581615,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_192",
-   "score": 0.749654,
+   "score": 0.620873,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_193",
-   "score": 0.751426,
+   "score": 0.628272,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_194",
-   "score": 0.822741,
+   "score": 0.63145,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_195",
-   "score": 0.593862,
+   "score": 0.613056,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_196",
-   "score": 0.725627,
+   "score": 0.641952,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_197",
-   "score": 0.685449,
+   "score": 0.608424,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_198",
-   "score": 0.784449,
+   "score": 0.636841,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_199",
-   "score": 0.645603,
+   "score": 0.578081,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_200",
-   "score": 0.700412,
+   "score": 0.615156,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_201",
-   "score": 0.680897,
+   "score": 0.612922,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_202",
-   "score": 0.921469,
+   "score": 0.62841,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_203",
-   "score": 0.738648,
+   "score": 0.607331,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_204",
-   "score": 0.700931,
+   "score": 0.611266,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_205",
-   "score": 0.82432,
+   "score": 0.567517,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_206",
-   "score": 0.604017,
+   "score": 0.61732,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_207",
-   "score": 0.6597,
+   "score": 0.60045,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_208",
-   "score": 0.668536,
+   "score": 0.595865,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_209",
-   "score": 0.763014,
+   "score": 0.607074,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_210",
-   "score": 0.827332,
+   "score": 0.675845,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_211",
-   "score": 0.833142,
+   "score": 0.629355,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_212",
-   "score": 0.496865,
-   "keep": false,
-   "reasons": [
-    "low_score"
-   ]
+   "score": 0.603857,
+   "keep": true,
+   "reasons": []
   },
   {
    "id": "syn_g_213",
-   "score": 0.872023,
+   "score": 0.637209,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_214",
-   "score": 0.699801,
+   "score": 0.541887,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_215",
-   "score": 0.862449,
+   "score": 0.59634,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_216",
-   "score": 0.721012,
+   "score": 0.609115,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_217",
-   "score": 0.756903,
+   "score": 0.616263,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_218",
-   "score": 0.833747,
+   "score": 0.641144,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_219",
-   "score": 0.697967,
+   "score": 0.634863,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_220",
-   "score": 0.589738,
+   "score": 0.522956,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_221",
-   "score": 0.746451,
+   "score": 0.642349,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_222",
-   "score": 0.631428,
+   "score": 0.619888,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_223",
-   "score": 0.562446,
+   "score": 0.605381,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_224",
-   "score": 0.881359,
+   "score": 0.641895,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_225",
-   "score": 0.860092,
+   "score": 0.610342,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_226",
-   "score": 0.680819,
+   "score": 0.622425,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_227",
-   "score": 0.737218,
+   "score": 0.619419,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_228",
-   "score": 0.735234,
+   "score": 0.596554,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_229",
-   "score": 0.618023,
+   "score": 0.596875,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_230",
-   "score": 0.729393,
+   "score": 0.607325,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_231",
-   "score": 0.77281,
+   "score": 0.583812,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_232",
-   "score": 0.483985,
+   "score": 0.666348,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_233",
+   "score": 0.657735,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_234",
+   "score": 0.60042,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_235",
+   "score": 0.610713,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_236",
+   "score": 0.62034,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_237",
+   "score": 0.599193,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_238",
+   "score": 0.617339,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_239",
+   "score": 0.610672,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_240",
+   "score": 0.483291,
    "keep": false,
    "reasons": [
     "low_score"
    ]
   },
   {
-   "id": "syn_g_233",
-   "score": 0.739297,
-   "keep": true,
-   "reasons": []
-  },
-  {
-   "id": "syn_g_234",
-   "score": 0.587914,
-   "keep": true,
-   "reasons": []
-  },
-  {
-   "id": "syn_g_235",
-   "score": 0.825257,
-   "keep": true,
-   "reasons": []
-  },
-  {
-   "id": "syn_g_236",
-   "score": 0.719163,
-   "keep": true,
-   "reasons": []
-  },
-  {
-   "id": "syn_g_237",
-   "score": 0.780062,
-   "keep": true,
-   "reasons": []
-  },
-  {
-   "id": "syn_g_238",
-   "score": 0.759972,
-   "keep": true,
-   "reasons": []
-  },
-  {
-   "id": "syn_g_239",
-   "score": 0.578879,
-   "keep": true,
-   "reasons": []
-  },
-  {
-   "id": "syn_g_240",
-   "score": 0.750426,
-   "keep": true,
-   "reasons": []
-  },
-  {
    "id": "syn_g_241",
-   "score": 0.68641,
+   "score": 0.5582,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_242",
-   "score": 0.631986,
+   "score": 0.522496,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_243",
-   "score": 0.602973,
+   "score": 0.587901,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_244",
-   "score": 0.819279,
+   "score": 0.606567,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_245",
-   "score": 0.752184,
+   "score": 0.623473,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_246",
-   "score": 0.821492,
+   "score": 0.61002,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_247",
-   "score": 0.808239,
+   "score": 0.52235,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_248",
-   "score": 0.651309,
+   "score": 0.609468,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_249",
-   "score": 0.571533,
+   "score": 0.590518,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_250",
-   "score": 0.57967,
+   "score": 0.600395,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_251",
-   "score": 0.806994,
+   "score": 0.537702,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_252",
-   "score": 0.770164,
+   "score": 0.606503,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_253",
-   "score": 0.760559,
+   "score": 0.62842,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_254",
-   "score": 0.730679,
+   "score": 0.623948,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_255",
-   "score": 0.708208,
+   "score": 0.646171,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_256",
-   "score": 0.859473,
+   "score": 0.591558,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_257",
-   "score": 0.6955,
+   "score": 0.623772,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_258",
-   "score": 0.864592,
+   "score": 0.598446,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_259",
-   "score": 0.810362,
+   "score": 0.587481,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_260",
-   "score": 0.693082,
+   "score": 0.636602,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_261",
-   "score": 0.665081,
+   "score": 0.65436,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_262",
-   "score": 0.852451,
+   "score": 0.651424,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_263",
-   "score": 0.579631,
+   "score": 0.606278,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_264",
-   "score": 0.63207,
+   "score": 0.596688,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_265",
-   "score": 0.7843,
+   "score": 0.640606,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_266",
-   "score": 0.803983,
+   "score": 0.533254,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_267",
-   "score": 0.61446,
+   "score": 0.554016,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_268",
-   "score": 0.822264,
+   "score": 0.616922,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_269",
-   "score": 0.846829,
+   "score": 0.618539,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_270",
-   "score": 0.731263,
+   "score": 0.583843,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_271",
-   "score": 0.840842,
+   "score": 0.658871,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_272",
-   "score": 0.747237,
+   "score": 0.629276,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_273",
-   "score": 0.744169,
+   "score": 0.593387,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_274",
-   "score": 0.829736,
+   "score": 0.639163,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_275",
-   "score": 0.660562,
+   "score": 0.615172,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_276",
-   "score": 0.91214,
+   "score": 0.587338,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_277",
-   "score": 0.82141,
+   "score": 0.644244,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_278",
-   "score": 0.615725,
+   "score": 0.578798,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_279",
-   "score": 0.833298,
+   "score": 0.666986,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_280",
-   "score": 0.565679,
+   "score": 0.643211,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_281",
-   "score": 0.818919,
+   "score": 0.598313,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_282",
-   "score": 0.815205,
+   "score": 0.616691,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_283",
-   "score": 0.678235,
+   "score": 0.520922,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_284",
-   "score": 0.506771,
+   "score": 0.627102,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_285",
-   "score": 0.797692,
+   "score": 0.623207,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_286",
-   "score": 0.733652,
+   "score": 0.597823,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_287",
-   "score": 0.612315,
-   "keep": true,
-   "reasons": []
+   "score": 0.481669,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
   },
   {
    "id": "syn_g_288",
-   "score": 0.74907,
+   "score": 0.613933,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_289",
-   "score": 0.740981,
+   "score": 0.613745,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_290",
-   "score": 0.705773,
+   "score": 0.566207,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_291",
-   "score": 0.816965,
+   "score": 0.624539,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_292",
-   "score": 0.859471,
+   "score": 0.60281,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_293",
-   "score": 0.751488,
+   "score": 0.595418,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_294",
-   "score": 0.70409,
+   "score": 0.619155,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_295",
-   "score": 0.715811,
+   "score": 0.644495,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_296",
-   "score": 0.838683,
+   "score": 0.59278,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_297",
-   "score": 0.767637,
+   "score": 0.607362,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_298",
-   "score": 0.774421,
+   "score": 0.619852,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_299",
-   "score": 0.735945,
+   "score": 0.646315,
    "keep": true,
    "reasons": []
   },
   {
    "id": "syn_g_300",
-   "score": 0.742758,
+   "score": 0.621806,
    "keep": true,
    "reasons": []
+  },
+  {
+   "id": "f_0001",
+   "score": 0.546512,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0002",
+   "score": 0.441554,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0003",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0004",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "f_0005",
+   "score": 0.392943,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0006",
+   "score": 0.437345,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0007",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0008",
+   "score": 0.34127,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0009",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0010",
+   "score": 0.339223,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0011",
+   "score": 0.482433,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0012",
+   "score": 0.467313,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0013",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0014",
+   "score": 0.481842,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0015",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0016",
+   "score": 0.517274,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0017",
+   "score": 0.362075,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0018",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0019",
+   "score": 0.581977,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0020",
+   "score": 0.370572,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0021",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0022",
+   "score": 0.566868,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0023",
+   "score": 0.339551,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0024",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0025",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0026",
+   "score": 0.448297,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0027",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0028",
+   "score": 0.466491,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0029",
+   "score": 0.447722,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0030",
+   "score": 0.439873,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0031",
+   "score": 0.424734,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0032",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0033",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0034",
+   "score": 0.388963,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0035",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off",
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0036",
+   "score": 0.502025,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0037",
+   "score": 0.549685,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0038",
+   "score": 0.449251,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0039",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0040",
+   "score": 0.577952,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0041",
+   "score": 0.367561,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0042",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0043",
+   "score": 0.360498,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0044",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0045",
+   "score": 0.377462,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0046",
+   "score": 0.51897,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0047",
+   "score": 0.336455,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0048",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice",
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0049",
+   "score": 0.500459,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0050",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0051",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0052",
+   "score": 0.441766,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0053",
+   "score": 0.510367,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0054",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0055",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0056",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0057",
+   "score": 0.400148,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0058",
+   "score": 0.594701,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0059",
+   "score": 0.394365,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0060",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0061",
+   "score": 0.373795,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0062",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0063",
+   "score": 0.395799,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0064",
+   "score": 0.579217,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0065",
+   "score": 0.551355,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0066",
+   "score": 0.433916,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0067",
+   "score": 0.361578,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0068",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0069",
+   "score": 0.520597,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0070",
+   "score": 0.387751,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0071",
+   "score": 0.613036,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0072",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0073",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0074",
+   "score": 0.502567,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0075",
+   "score": 0.374867,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0076",
+   "score": 0.345919,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0077",
+   "score": 0.572793,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0078",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "f_0079",
+   "score": 0.347886,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0080",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "f_0081",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0082",
+   "score": 0.585219,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0083",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0084",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0085",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0086",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0087",
+   "score": 0.529887,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0088",
+   "score": 0.533787,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0089",
+   "score": 0.447668,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0090",
+   "score": 0.429951,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0091",
+   "score": 0.413539,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0092",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0093",
+   "score": 0.592068,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0094",
+   "score": 0.346981,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0095",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0096",
+   "score": 0.463138,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0097",
+   "score": 0.616202,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0098",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0099",
+   "score": 0.443719,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0100",
+   "score": 0.371161,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0101",
+   "score": 0.349977,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0102",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0103",
+   "score": 0.355265,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0104",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0105",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0106",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0107",
+   "score": 0.360491,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0108",
+   "score": 0.367146,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0109",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0110",
+   "score": 0.460861,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0111",
+   "score": 0.435794,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0112",
+   "score": 0.611681,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0113",
+   "score": 0.417221,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0114",
+   "score": 0.514591,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0115",
+   "score": 0.538672,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0116",
+   "score": 0.505042,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0117",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0118",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0119",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "f_0120",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0121",
+   "score": 0.36116,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0122",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0123",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0124",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "f_0125",
+   "score": 0.381502,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0126",
+   "score": 0.388178,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0127",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0128",
+   "score": 0.36673,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0129",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0130",
+   "score": 0.539202,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0131",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "f_0132",
+   "score": 0.552162,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0133",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "f_0134",
+   "score": 0.397733,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0135",
+   "score": 0.399351,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0136",
+   "score": 0.525778,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0137",
+   "score": 0.482472,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0138",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "f_0139",
+   "score": 0.351261,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0140",
+   "score": 0.590565,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0141",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "f_0142",
+   "score": 0.448774,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0143",
+   "score": 0.603334,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0144",
+   "score": 0.430474,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0145",
+   "score": 0.51333,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0146",
+   "score": 0.369691,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0147",
+   "score": 0.399261,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0148",
+   "score": 0.420878,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "f_0149",
+   "score": 0.563024,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "f_0150",
+   "score": 0.452776,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
   }
  ]
 }
