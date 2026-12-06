@@ -1,16 +1,18 @@
 {
   "model": "fact_scorer_v1",
-  "dataset_id": "synthetic_v1",
-  "synthetic_only": true,
+  "dataset_id": "ds_06c76e3c_e9ee0f4a",
+  "synthetic_only": false,
   "include_decisions": false,
   "counts_per_origin": {
+    "real_train": 143,
+    "real_test": 156,
     "synthetic_train": 600
   },
   "train_used": {
-    "n": 600,
-    "good": 300,
-    "bad": 300,
-    "sources": 17
+    "n": 743,
+    "good": 334,
+    "bad": 409,
+    "sources": 19
   },
   "embedding": {
     "name": "sentence-transformers/all-MiniLM-L6-v2",
@@ -43,31 +45,31 @@
   "classifier": {
     "type": "LogisticRegression",
     "class_weight": "balanced",
-    "C": 10.0,
+    "C": 0.1,
     "calibrated": true,
     "cv": "GroupKFold(5) by source on train",
     "cv_average_precision": {
-      "0.1": 0.85209817750507,
-      "0.3": 0.85927429504306,
-      "1.0": 0.8659739159301132,
-      "3.0": 0.8663619019587399,
-      "10.0": 0.8684199873287604
+      "0.1": 0.7691348828627055,
+      "0.3": 0.7650254141302597,
+      "1.0": 0.7596031109961909,
+      "3.0": 0.7529087121899768,
+      "10.0": 0.753032670665727
     }
   },
-  "threshold": 0.2839,
+  "threshold": 0.5,
   "target_precision": 0.9,
-  "target_precision_reached": true,
+  "target_precision_reached": false,
   "validation": {
-    "how": "25% of train sources held out",
-    "precision": 0.9009,
-    "recall": 1.0,
-    "f1": 0.9479,
-    "kept": 111,
-    "n": 175
+    "how": "out-of-fold scores on real train sentences, folds grouped by source",
+    "precision": 0.5405,
+    "recall": 0.5882,
+    "f1": 0.5634,
+    "kept": 37,
+    "n": 143
   },
   "test_split_used_for": "predictions file only",
-  "trained_at": "2026-12-05T14:19:18Z",
-  "git_commit": "cfd5e00",
+  "trained_at": "2026-12-06T11:32:24Z",
+  "git_commit": "604c29f",
   "seeds": {
     "train": 7,
     "validation_split": 7,

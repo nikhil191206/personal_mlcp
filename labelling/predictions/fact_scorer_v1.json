@@ -1,0 +1,6544 @@
+{
+ "model": "fact_scorer_v1",
+ "threshold": 0.5,
+ "dataset_id": "ds_06c76e3c_e9ee0f4a",
+ "trained_at": "2026-12-06T11:32:24Z",
+ "items": [
+  {
+   "id": "r_0001",
+   "score": 0.333639,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0002",
+   "score": 0.182566,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0003",
+   "score": 0.156364,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0004",
+   "score": 0.331367,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0005",
+   "score": 0.211005,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0006",
+   "score": 0.856483,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0007",
+   "score": 0.138261,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0008",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0009",
+   "score": 0.017391,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0010",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0011",
+   "score": 0.033909,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0012",
+   "score": 0.211227,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0013",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0014",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0015",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "r_0016",
+   "score": 0.144603,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0017",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0018",
+   "score": 0.691275,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0019",
+   "score": 0.056941,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0020",
+   "score": 0.025939,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0021",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0022",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0023",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0024",
+   "score": 0.203454,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0025",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0026",
+   "score": 0.215366,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0027",
+   "score": 0.048405,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0028",
+   "score": 0.183431,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0029",
+   "score": 0.082752,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0030",
+   "score": 0.152408,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0031",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0032",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0033",
+   "score": 0.316236,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0034",
+   "score": 0.201584,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0035",
+   "score": 0.267871,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0036",
+   "score": 0.018529,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0037",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0038",
+   "score": 0.180199,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0039",
+   "score": 0.740521,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0040",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0041",
+   "score": 0.022733,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0042",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0043",
+   "score": 0.085384,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0044",
+   "score": 0.394167,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0045",
+   "score": 0.070164,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0046",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0047",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0048",
+   "score": 0.210636,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0049",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0050",
+   "score": 0.239947,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0051",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0052",
+   "score": 0.131456,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0053",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0054",
+   "score": 0.303881,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0055",
+   "score": 0.246443,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0056",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "r_0057",
+   "score": 0.531643,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0058",
+   "score": 0.7493,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0059",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0060",
+   "score": 0.497426,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0061",
+   "score": 0.139312,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0062",
+   "score": 0.361675,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0063",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "r_0064",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0065",
+   "score": 0.822485,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0066",
+   "score": 0.813564,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0067",
+   "score": 0.175025,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0068",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "r_0069",
+   "score": 0.036535,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0070",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0071",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0072",
+   "score": 0.57358,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0073",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0074",
+   "score": 0.023034,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0075",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0076",
+   "score": 0.610611,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0077",
+   "score": 0.054669,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0078",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "r_0079",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0080",
+   "score": 0.13655,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0081",
+   "score": 0.487609,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0082",
+   "score": 0.46398,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0083",
+   "score": 0.045565,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0084",
+   "score": 0.378286,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0085",
+   "score": 0.044931,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0086",
+   "score": 0.168259,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0087",
+   "score": 0.141348,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0088",
+   "score": 0.828388,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0089",
+   "score": 0.178167,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0090",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0091",
+   "score": 0.152793,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0092",
+   "score": 0.21318,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0093",
+   "score": 0.141755,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0094",
+   "score": 0.330473,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0095",
+   "score": 0.076584,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0096",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0097",
+   "score": 0.213685,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0098",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0099",
+   "score": 0.091604,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0100",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off",
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0101",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "r_0102",
+   "score": 0.280312,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0103",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0104",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0105",
+   "score": 0.220485,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0106",
+   "score": 0.10152,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0107",
+   "score": 0.694301,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0108",
+   "score": 0.685209,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0109",
+   "score": 0.024355,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0110",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0111",
+   "score": 0.576013,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0112",
+   "score": 0.076862,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0113",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "r_0114",
+   "score": 0.168289,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0115",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0116",
+   "score": 0.196476,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0117",
+   "score": 0.171409,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0118",
+   "score": 0.244848,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0119",
+   "score": 0.807027,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0120",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0121",
+   "score": 0.383734,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0122",
+   "score": 0.264305,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0123",
+   "score": 0.823835,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0124",
+   "score": 0.260211,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0125",
+   "score": 0.186219,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0126",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0127",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "r_0128",
+   "score": 0.278861,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0129",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0130",
+   "score": 0.026476,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0132",
+   "score": 0.054274,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0133",
+   "score": 0.043812,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0134",
+   "score": 0.134894,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0135",
+   "score": 0.015681,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0136",
+   "score": 0.087553,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0137",
+   "score": 0.060448,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0138",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0139",
+   "score": 0.379671,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0140",
+   "score": 0.639864,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0141",
+   "score": 0.039318,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0142",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0143",
+   "score": 0.104944,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0144",
+   "score": 0.126441,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0145",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "r_0146",
+   "score": 0.347679,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0147",
+   "score": 0.195119,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0148",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0149",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0150",
+   "score": 0.098078,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0151",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0152",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0153",
+   "score": 0.755085,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0154",
+   "score": 0.056057,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0155",
+   "score": 0.070933,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0156",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0157",
+   "score": 0.062798,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0158",
+   "score": 0.075428,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0159",
+   "score": 0.192813,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0160",
+   "score": 0.703099,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0161",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0162",
+   "score": 0.484479,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0163",
+   "score": 0.246286,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0164",
+   "score": 0.775983,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0165",
+   "score": 0.370891,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0166",
+   "score": 0.214892,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0167",
+   "score": 0.126163,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0168",
+   "score": 0.054095,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0169",
+   "score": 0.68384,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0170",
+   "score": 0.89531,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0171",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0172",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0173",
+   "score": 0.536595,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0174",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0175",
+   "score": 0.081397,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0176",
+   "score": 0.226965,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0177",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0178",
+   "score": 0.252333,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0179",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0180",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0181",
+   "score": 0.623923,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0182",
+   "score": 0.096278,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0183",
+   "score": 0.590869,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0184",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0185",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0186",
+   "score": 0.192665,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0187",
+   "score": 0.192615,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0188",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0189",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0190",
+   "score": 0.08357,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0191",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0192",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0193",
+   "score": 0.106655,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0194",
+   "score": 0.119339,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0195",
+   "score": 0.112016,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0196",
+   "score": 0.235136,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0197",
+   "score": 0.171386,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0198",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0199",
+   "score": 0.871923,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0200",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0201",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "r_0202",
+   "score": 0.729846,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0203",
+   "score": 0.352268,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0204",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0205",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0206",
+   "score": 0.304404,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0207",
+   "score": 0.529776,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0208",
+   "score": 0.180347,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0209",
+   "score": 0.806275,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0210",
+   "score": 0.063146,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0211",
+   "score": 0.067278,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0212",
+   "score": 0.077711,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0213",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0214",
+   "score": 0.346925,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0215",
+   "score": 0.285637,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0216",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0217",
+   "score": 0.193363,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0218",
+   "score": 0.157079,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0219",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0220",
+   "score": 0.058543,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0221",
+   "score": 0.015373,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0222",
+   "score": 0.165197,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0223",
+   "score": 0.068845,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0224",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0225",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0226",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0227",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice",
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0228",
+   "score": 0.062763,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0229",
+   "score": 0.625858,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0230",
+   "score": 0.703378,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0231",
+   "score": 0.663672,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0232",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0233",
+   "score": 0.090498,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0234",
+   "score": 0.157607,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0235",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0236",
+   "score": 0.459375,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0237",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0238",
+   "score": 0.323155,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0239",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0240",
+   "score": 0.660055,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0241",
+   "score": 0.056361,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0242",
+   "score": 0.207589,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0243",
+   "score": 0.5295,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0244",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0245",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0246",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0247",
+   "score": 0.066788,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0248",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0249",
+   "score": 0.654004,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0250",
+   "score": 0.74988,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0251",
+   "score": 0.041801,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0252",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0253",
+   "score": 0.876166,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0254",
+   "score": 0.041816,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0255",
+   "score": 0.5219,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0256",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0257",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0258",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0259",
+   "score": 0.149747,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0260",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0261",
+   "score": 0.264456,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0262",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0263",
+   "score": 0.212272,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0264",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0265",
+   "score": 0.578992,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0266",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0267",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0268",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0269",
+   "score": 0.160359,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0270",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0271",
+   "score": 0.277249,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0272",
+   "score": 0.12057,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0273",
+   "score": 0.610098,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0274",
+   "score": 0.085191,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0275",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0276",
+   "score": 0.07279,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0277",
+   "score": 0.074002,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0278",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0279",
+   "score": 0.104494,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0280",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "r_0281",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0282",
+   "score": 0.108021,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0283",
+   "score": 0.227617,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0284",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0285",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0286",
+   "score": 0.73056,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0287",
+   "score": 0.261471,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0288",
+   "score": 0.472438,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0289",
+   "score": 0.840398,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0290",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0291",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0292",
+   "score": 0.785041,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "r_0293",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "r_0294",
+   "score": 0.147852,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0295",
+   "score": 0.128717,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0296",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0297",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "r_0298",
+   "score": 0.236426,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "r_0299",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "r_0300",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_001",
+   "score": 0.156954,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_002",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_003",
+   "score": 0.267817,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_004",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_005",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_006",
+   "score": 0.259059,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_007",
+   "score": 0.097199,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_008",
+   "score": 0.223137,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_009",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_010",
+   "score": 0.15273,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_011",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_012",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_013",
+   "score": 0.060274,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_014",
+   "score": 0.017268,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_015",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_016",
+   "score": 0.049171,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_017",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_018",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_019",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_020",
+   "score": 0.193959,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_021",
+   "score": 0.053801,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_022",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_023",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_024",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_025",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_026",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_027",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_028",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_029",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_030",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_031",
+   "score": 0.123142,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_032",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_033",
+   "score": 0.043823,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_034",
+   "score": 0.14045,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_035",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_036",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_037",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_038",
+   "score": 0.32807,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_039",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_040",
+   "score": 0.34461,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_041",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_042",
+   "score": 0.067949,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_043",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_044",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_045",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_046",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_047",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_048",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_049",
+   "score": 0.210314,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_050",
+   "score": 0.212676,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_051",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_052",
+   "score": 0.346137,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_053",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_054",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_055",
+   "score": 0.281801,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_056",
+   "score": 0.284343,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_057",
+   "score": 0.155976,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_058",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_059",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_060",
+   "score": 0.02331,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_061",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_062",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_063",
+   "score": 0.02745,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_064",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_065",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_066",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_067",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_068",
+   "score": 0.089204,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_069",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_070",
+   "score": 0.023555,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_071",
+   "score": 0.214396,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_072",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_073",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_074",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_075",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_076",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_077",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_078",
+   "score": 0.074037,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_079",
+   "score": 0.274065,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_080",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_081",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_082",
+   "score": 0.01309,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_083",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_084",
+   "score": 0.292968,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_085",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_086",
+   "score": 0.269079,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_087",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_088",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_089",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_090",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_091",
+   "score": 0.235651,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_092",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_093",
+   "score": 0.086421,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_094",
+   "score": 0.373726,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_095",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_096",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_097",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_098",
+   "score": 0.132617,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_099",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_100",
+   "score": 0.03391,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_101",
+   "score": 0.014293,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_102",
+   "score": 0.110997,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_103",
+   "score": 0.31282,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_104",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_105",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_106",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_107",
+   "score": 0.018461,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_108",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_109",
+   "score": 0.221895,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_110",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_111",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_112",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_113",
+   "score": 0.239159,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_114",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_115",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_116",
+   "score": 0.087133,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_117",
+   "score": 0.023351,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_118",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_119",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_120",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_121",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_122",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_123",
+   "score": 0.014287,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_124",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_125",
+   "score": 0.080061,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_126",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_127",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_128",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_129",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_130",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_131",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_132",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_133",
+   "score": 0.066444,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_134",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_135",
+   "score": 0.3406,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_136",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_137",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_138",
+   "score": 0.065971,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_139",
+   "score": 0.319487,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_140",
+   "score": 0.021242,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_141",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_142",
+   "score": 0.049988,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_143",
+   "score": 0.044964,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_144",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_145",
+   "score": 0.128016,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_146",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_147",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_148",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_149",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_150",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_151",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_152",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_153",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_154",
+   "score": 0.278023,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_155",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_156",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_157",
+   "score": 0.151472,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_158",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_159",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_160",
+   "score": 0.305658,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_161",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_162",
+   "score": 0.22819,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_163",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_164",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_165",
+   "score": 0.320418,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_166",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_167",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_168",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_169",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_170",
+   "score": 0.137299,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_171",
+   "score": 0.11934,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_172",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_173",
+   "score": 0.048404,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_174",
+   "score": 0.103719,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_175",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_176",
+   "score": 0.217663,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_177",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_178",
+   "score": 0.022522,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_179",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice",
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_180",
+   "score": 0.249223,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_181",
+   "score": 0.175818,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_182",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_183",
+   "score": 0.026672,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_184",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_185",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_186",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_187",
+   "score": 0.11697,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_188",
+   "score": 0.076318,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_189",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_190",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_191",
+   "score": 0.369394,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_192",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_193",
+   "score": 0.164329,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_194",
+   "score": 0.02413,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_195",
+   "score": 0.057534,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_196",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_197",
+   "score": 0.258877,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_198",
+   "score": 0.153255,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_199",
+   "score": 0.067577,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_200",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_201",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_202",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_203",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_204",
+   "score": 0.045483,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_205",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_206",
+   "score": 0.046061,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_207",
+   "score": 0.082228,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_208",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_209",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_210",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_211",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_212",
+   "score": 0.051417,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_213",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_214",
+   "score": 0.112997,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_215",
+   "score": 0.136035,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_216",
+   "score": 0.266549,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_217",
+   "score": 0.333266,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_218",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_219",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_220",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_221",
+   "score": 0.141861,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_222",
+   "score": 0.338533,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_223",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_224",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_225",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_226",
+   "score": 0.052069,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_227",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_228",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_229",
+   "score": 0.058351,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_230",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_231",
+   "score": 0.236293,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_232",
+   "score": 0.092645,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_233",
+   "score": 0.133408,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_234",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_235",
+   "score": 0.202993,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_236",
+   "score": 0.039335,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_237",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_238",
+   "score": 0.158246,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_239",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_240",
+   "score": 0.028463,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_241",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_242",
+   "score": 0.06474,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_243",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_244",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_245",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_246",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text",
+    "how_to_advice",
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_247",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_248",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_249",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_250",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_251",
+   "score": 0.354634,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_252",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_253",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_254",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_255",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_256",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_257",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_258",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_259",
+   "score": 0.226177,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_260",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_261",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_262",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_263",
+   "score": 0.070808,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_264",
+   "score": 0.186981,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_265",
+   "score": 0.196079,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_266",
+   "score": 0.153911,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_267",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_268",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_269",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_270",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_271",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_272",
+   "score": 0.178519,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_273",
+   "score": 0.308069,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_274",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "cut_off"
+   ]
+  },
+  {
+   "id": "syn_b_275",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_276",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_277",
+   "score": 0.103992,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_278",
+   "score": 0.199389,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_279",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question",
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_280",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_281",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_282",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_283",
+   "score": 0.212415,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_284",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_285",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_286",
+   "score": 0.071064,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_287",
+   "score": 0.042755,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_288",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_289",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "vague_reference"
+   ]
+  },
+  {
+   "id": "syn_b_290",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "page_text"
+   ]
+  },
+  {
+   "id": "syn_b_291",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_292",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_293",
+   "score": 0.042316,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_294",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_295",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "question"
+   ]
+  },
+  {
+   "id": "syn_b_296",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "advertising"
+   ]
+  },
+  {
+   "id": "syn_b_297",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_b_298",
+   "score": 0.082713,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_299",
+   "score": 0.222032,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_b_300",
+   "score": 0.0,
+   "keep": false,
+   "reasons": [
+    "how_to_advice"
+   ]
+  },
+  {
+   "id": "syn_g_001",
+   "score": 0.828265,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_002",
+   "score": 0.801814,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_003",
+   "score": 0.692626,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_004",
+   "score": 0.809837,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_005",
+   "score": 0.723414,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_006",
+   "score": 0.74941,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_007",
+   "score": 0.73578,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_008",
+   "score": 0.804098,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_009",
+   "score": 0.902899,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_010",
+   "score": 0.475339,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_g_011",
+   "score": 0.568499,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_012",
+   "score": 0.756069,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_013",
+   "score": 0.737526,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_014",
+   "score": 0.656173,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_015",
+   "score": 0.748437,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_016",
+   "score": 0.846938,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_017",
+   "score": 0.655049,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_018",
+   "score": 0.837513,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_019",
+   "score": 0.729701,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_020",
+   "score": 0.83965,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_021",
+   "score": 0.713748,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_022",
+   "score": 0.566922,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_023",
+   "score": 0.64265,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_024",
+   "score": 0.726918,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_025",
+   "score": 0.760866,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_026",
+   "score": 0.829945,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_027",
+   "score": 0.708585,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_028",
+   "score": 0.816671,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_029",
+   "score": 0.76415,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_030",
+   "score": 0.772458,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_031",
+   "score": 0.842101,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_032",
+   "score": 0.780116,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_033",
+   "score": 0.835903,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_034",
+   "score": 0.860936,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_035",
+   "score": 0.675144,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_036",
+   "score": 0.466949,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_g_037",
+   "score": 0.810637,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_038",
+   "score": 0.783312,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_039",
+   "score": 0.64241,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_040",
+   "score": 0.704062,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_041",
+   "score": 0.712429,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_042",
+   "score": 0.640434,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_043",
+   "score": 0.836784,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_044",
+   "score": 0.712708,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_045",
+   "score": 0.763711,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_046",
+   "score": 0.881037,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_047",
+   "score": 0.723773,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_048",
+   "score": 0.746211,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_049",
+   "score": 0.795585,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_050",
+   "score": 0.801539,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_051",
+   "score": 0.64271,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_052",
+   "score": 0.773319,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_053",
+   "score": 0.751942,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_054",
+   "score": 0.741942,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_055",
+   "score": 0.593161,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_056",
+   "score": 0.647675,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_057",
+   "score": 0.833503,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_058",
+   "score": 0.729261,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_059",
+   "score": 0.539154,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_060",
+   "score": 0.715668,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_061",
+   "score": 0.592356,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_062",
+   "score": 0.867766,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_063",
+   "score": 0.707539,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_064",
+   "score": 0.808052,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_065",
+   "score": 0.807641,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_066",
+   "score": 0.722341,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_067",
+   "score": 0.805269,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_068",
+   "score": 0.721222,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_069",
+   "score": 0.721105,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_070",
+   "score": 0.790291,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_071",
+   "score": 0.755529,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_072",
+   "score": 0.845965,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_073",
+   "score": 0.836599,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_074",
+   "score": 0.750614,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_075",
+   "score": 0.611526,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_076",
+   "score": 0.847694,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_077",
+   "score": 0.668301,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_078",
+   "score": 0.879529,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_079",
+   "score": 0.807193,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_080",
+   "score": 0.811735,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_081",
+   "score": 0.720989,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_082",
+   "score": 0.668747,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_083",
+   "score": 0.546235,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_084",
+   "score": 0.741866,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_085",
+   "score": 0.646588,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_086",
+   "score": 0.778583,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_087",
+   "score": 0.78244,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_088",
+   "score": 0.533513,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_089",
+   "score": 0.76902,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_090",
+   "score": 0.762522,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_091",
+   "score": 0.656164,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_092",
+   "score": 0.642902,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_093",
+   "score": 0.787825,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_094",
+   "score": 0.877419,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_095",
+   "score": 0.691813,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_096",
+   "score": 0.82709,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_097",
+   "score": 0.64138,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_098",
+   "score": 0.7781,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_099",
+   "score": 0.70867,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_100",
+   "score": 0.786633,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_101",
+   "score": 0.697913,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_102",
+   "score": 0.525353,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_103",
+   "score": 0.803151,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_104",
+   "score": 0.735525,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_105",
+   "score": 0.833692,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_106",
+   "score": 0.579368,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_107",
+   "score": 0.722104,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_108",
+   "score": 0.691228,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_109",
+   "score": 0.767381,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_110",
+   "score": 0.607399,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_111",
+   "score": 0.703667,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_112",
+   "score": 0.804303,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_113",
+   "score": 0.857221,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_114",
+   "score": 0.830735,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_115",
+   "score": 0.505645,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_116",
+   "score": 0.77077,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_117",
+   "score": 0.858252,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_118",
+   "score": 0.806352,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_119",
+   "score": 0.692486,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_120",
+   "score": 0.799925,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_121",
+   "score": 0.695133,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_122",
+   "score": 0.84141,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_123",
+   "score": 0.731559,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_124",
+   "score": 0.846955,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_125",
+   "score": 0.706522,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_126",
+   "score": 0.659102,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_127",
+   "score": 0.511357,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_128",
+   "score": 0.687277,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_129",
+   "score": 0.817339,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_130",
+   "score": 0.708512,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_131",
+   "score": 0.803125,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_132",
+   "score": 0.666557,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_133",
+   "score": 0.786185,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_134",
+   "score": 0.805258,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_135",
+   "score": 0.832245,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_136",
+   "score": 0.830657,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_137",
+   "score": 0.680923,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_138",
+   "score": 0.6921,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_139",
+   "score": 0.42348,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_g_140",
+   "score": 0.773249,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_141",
+   "score": 0.540545,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_142",
+   "score": 0.837975,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_143",
+   "score": 0.649965,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_144",
+   "score": 0.715205,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_145",
+   "score": 0.786878,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_146",
+   "score": 0.727299,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_147",
+   "score": 0.630976,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_148",
+   "score": 0.765271,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_149",
+   "score": 0.763723,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_150",
+   "score": 0.902209,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_151",
+   "score": 0.826397,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_152",
+   "score": 0.779866,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_153",
+   "score": 0.802933,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_154",
+   "score": 0.62615,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_155",
+   "score": 0.86736,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_156",
+   "score": 0.652382,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_157",
+   "score": 0.693424,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_158",
+   "score": 0.685206,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_159",
+   "score": 0.88754,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_160",
+   "score": 0.718585,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_161",
+   "score": 0.834433,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_162",
+   "score": 0.678084,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_163",
+   "score": 0.814962,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_164",
+   "score": 0.699877,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_165",
+   "score": 0.685755,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_166",
+   "score": 0.837894,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_167",
+   "score": 0.684553,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_168",
+   "score": 0.681206,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_169",
+   "score": 0.736839,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_170",
+   "score": 0.812343,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_171",
+   "score": 0.64959,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_172",
+   "score": 0.697722,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_173",
+   "score": 0.68112,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_174",
+   "score": 0.651034,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_175",
+   "score": 0.681892,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_176",
+   "score": 0.836292,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_177",
+   "score": 0.748513,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_178",
+   "score": 0.745214,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_179",
+   "score": 0.761039,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_180",
+   "score": 0.796322,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_181",
+   "score": 0.786205,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_182",
+   "score": 0.87907,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_183",
+   "score": 0.728011,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_184",
+   "score": 0.855877,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_185",
+   "score": 0.843166,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_186",
+   "score": 0.850384,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_187",
+   "score": 0.857372,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_188",
+   "score": 0.7257,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_189",
+   "score": 0.869337,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_190",
+   "score": 0.729226,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_191",
+   "score": 0.711902,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_192",
+   "score": 0.749654,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_193",
+   "score": 0.751426,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_194",
+   "score": 0.822741,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_195",
+   "score": 0.593862,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_196",
+   "score": 0.725627,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_197",
+   "score": 0.685449,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_198",
+   "score": 0.784449,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_199",
+   "score": 0.645603,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_200",
+   "score": 0.700412,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_201",
+   "score": 0.680897,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_202",
+   "score": 0.921469,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_203",
+   "score": 0.738648,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_204",
+   "score": 0.700931,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_205",
+   "score": 0.82432,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_206",
+   "score": 0.604017,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_207",
+   "score": 0.6597,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_208",
+   "score": 0.668536,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_209",
+   "score": 0.763014,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_210",
+   "score": 0.827332,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_211",
+   "score": 0.833142,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_212",
+   "score": 0.496865,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_g_213",
+   "score": 0.872023,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_214",
+   "score": 0.699801,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_215",
+   "score": 0.862449,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_216",
+   "score": 0.721012,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_217",
+   "score": 0.756903,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_218",
+   "score": 0.833747,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_219",
+   "score": 0.697967,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_220",
+   "score": 0.589738,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_221",
+   "score": 0.746451,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_222",
+   "score": 0.631428,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_223",
+   "score": 0.562446,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_224",
+   "score": 0.881359,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_225",
+   "score": 0.860092,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_226",
+   "score": 0.680819,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_227",
+   "score": 0.737218,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_228",
+   "score": 0.735234,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_229",
+   "score": 0.618023,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_230",
+   "score": 0.729393,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_231",
+   "score": 0.77281,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_232",
+   "score": 0.483985,
+   "keep": false,
+   "reasons": [
+    "low_score"
+   ]
+  },
+  {
+   "id": "syn_g_233",
+   "score": 0.739297,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_234",
+   "score": 0.587914,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_235",
+   "score": 0.825257,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_236",
+   "score": 0.719163,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_237",
+   "score": 0.780062,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_238",
+   "score": 0.759972,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_239",
+   "score": 0.578879,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_240",
+   "score": 0.750426,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_241",
+   "score": 0.68641,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_242",
+   "score": 0.631986,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_243",
+   "score": 0.602973,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_244",
+   "score": 0.819279,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_245",
+   "score": 0.752184,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_246",
+   "score": 0.821492,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_247",
+   "score": 0.808239,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_248",
+   "score": 0.651309,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_249",
+   "score": 0.571533,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_250",
+   "score": 0.57967,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_251",
+   "score": 0.806994,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_252",
+   "score": 0.770164,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_253",
+   "score": 0.760559,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_254",
+   "score": 0.730679,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_255",
+   "score": 0.708208,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_256",
+   "score": 0.859473,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_257",
+   "score": 0.6955,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_258",
+   "score": 0.864592,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_259",
+   "score": 0.810362,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_260",
+   "score": 0.693082,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_261",
+   "score": 0.665081,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_262",
+   "score": 0.852451,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_263",
+   "score": 0.579631,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_264",
+   "score": 0.63207,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_265",
+   "score": 0.7843,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_266",
+   "score": 0.803983,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_267",
+   "score": 0.61446,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_268",
+   "score": 0.822264,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_269",
+   "score": 0.846829,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_270",
+   "score": 0.731263,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_271",
+   "score": 0.840842,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_272",
+   "score": 0.747237,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_273",
+   "score": 0.744169,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_274",
+   "score": 0.829736,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_275",
+   "score": 0.660562,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_276",
+   "score": 0.91214,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_277",
+   "score": 0.82141,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_278",
+   "score": 0.615725,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_279",
+   "score": 0.833298,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_280",
+   "score": 0.565679,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_281",
+   "score": 0.818919,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_282",
+   "score": 0.815205,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_283",
+   "score": 0.678235,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_284",
+   "score": 0.506771,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_285",
+   "score": 0.797692,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_286",
+   "score": 0.733652,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_287",
+   "score": 0.612315,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_288",
+   "score": 0.74907,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_289",
+   "score": 0.740981,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_290",
+   "score": 0.705773,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_291",
+   "score": 0.816965,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_292",
+   "score": 0.859471,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_293",
+   "score": 0.751488,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_294",
+   "score": 0.70409,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_295",
+   "score": 0.715811,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_296",
+   "score": 0.838683,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_297",
+   "score": 0.767637,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_298",
+   "score": 0.774421,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_299",
+   "score": 0.735945,
+   "keep": true,
+   "reasons": []
+  },
+  {
+   "id": "syn_g_300",
+   "score": 0.742758,
+   "keep": true,
+   "reasons": []
+  }
+ ]
+}
