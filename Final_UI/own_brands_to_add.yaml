@@ -1,0 +1,44 @@
+# PROPOSAL for Nikhil: Atlas Copco's own Compressor Technique brands, to add to personal_mlcp/config/own_brands.yaml.
+#
+# Source: atlascopcogroup.com/en, Brands page, filter "Compressor Technique" (39 brands, copied by Ragini on 7 Dec 2026).
+# Already in own_brands.yaml: Atlas Copco, Quincy Compressor, Chicago Pneumatic (and CompAir, Leroi, not on that page).
+# Why it matters: a brand missing from this list is shown as a competitor if its news is found. Matching is whole-name and
+# case-insensitive, so a short common word (Pressure, Reno, Mark, Trident, Class 1) only matches the exact company name found.
+# Please check these against config/aliases.yaml before committing, and keep CompAir and Leroi "to be confirmed".
+own_brands:
+  - SUTO
+  - ABC Compressor
+  - DANMIL
+  - MSS
+  - Kyungwon
+  - Trident
+  - Metalplan
+  - Worthington Creyssensac
+  - Walker Filtration
+  - Since Gas
+  - Schneider Airsystems
+  - SCB
+  - Reno
+  - Puska Aire Comprimido
+  - Pressure
+  - Pneumatech
+  - OXYMAT
+  - nano purification solutions
+  - MEDGAS-Technik
+  - Mauguière
+  - Mark Compressors
+  - Liutech
+  - Linghein
+  - Geveke
+  - Ekomak
+  - Creemers Compressors
+  - Class 1 Inc.
+  - Bolaite
+  - Balma
+  - ALUP Compressors
+  - AIRnet
+  - AGRE
+  - ABAC Air Compressors
+  - FIAC
+  - BeaconMedaes
+  - Ceccato
