@@ -31,7 +31,7 @@ def test_real_repo_synthetic_weights_are_marked_pending_never_valid_real(monkeyp
     assert brain["weights_present"] is True
     assert brain["card_present"] is True
     assert brain["trained_dataset_id"] == "synthetic_v1"
-    assert brain["expected_dataset_id"] == "ds_06c76e3c_fad46e45"
+    assert brain["expected_dataset_id"] == "ds_06c76e3c_e9ee0f4a"
     assert brain["synthetic_only"] is True
     assert brain["predictions_present"] is False
     assert brain["provenance_valid"] is False

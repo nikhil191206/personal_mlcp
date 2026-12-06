@@ -1,8 +1,8 @@
 # Fact Brain Evaluation Results
 
-- **Dataset ID:** `ds_06c76e3c_fad46e45`
+- **Dataset ID:** `ds_06c76e3c_e9ee0f4a`
 - **Split evaluated:** `test` (`n=156`: `6` good, `150` bad; origins: `{'real': 156}`)
-- **Evaluated at:** `2026-12-06T06:05:09Z`
+- **Evaluated at:** `2026-12-06T11:10:09Z`
 - **Model status:** **PENDING** — No real-data predictions or weights supplied; awaiting Sachi's retraining run on labelling/dataset.json.
 
 ## Class Support & Dataset Warnings

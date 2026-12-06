@@ -46,7 +46,7 @@
 - [ ] Verify synthetic-only / unavailable state (before Sachi's real-data retrain):
   - [ ] `GET /api/facts` returns `brain.provenance_valid: false`, `brain.evaluation_status: "pending"`, `brain.approved_as_default: false`.
   - [ ] Facts page shows honest pending/withheld banner (`"Model scores withheld: local weights (synthetic_v1) are synthetic-only..."`) and **never** renders synthetic scores as real-data model results.
-- [ ] Verify real-data brain-mode output (after Sachi retrains on `ds_06c76e3c_fad46e45`, generates `labelling/predictions/fact_scorer_v1.json`, and updates `docs/brain_results.md`):
+- [ ] Verify real-data brain-mode output (after Sachi retrains on `ds_06c76e3c_e9ee0f4a`, generates `labelling/predictions/fact_scorer_v1.json`, and updates `docs/brain_results.md`):
   - [ ] If evaluator passed (`evaluation_status: "passed"`): valid model scores (`ScoreBar` probability + `threshold`) and `"selected by a scoring model"` badge appear on `fact_model` items.
   - [ ] If evaluator failed (`evaluation_status: "failed"`): warning banner states model did not beat rules baseline and rules stay default (`approved_as_default: false`), rather than treating provenance validity as model approval.
   - [ ] Click `"Show rejected candidates"` toggle -> displays `kept === false` candidates cleanly:
@@ -72,7 +72,7 @@
 
 - [ ] Inspect run output envelope (`output/poc_<run_id>.json`) from a `fact_brain = "brain"` run (using offline/saved fixtures or permitted test run).
 - [ ] Confirm `Item.fact_model == "fact_scorer_v1"` and `Item.fact_candidates` (`score`, `kept`, `reasons`, `text <= 200` chars with `<PERSON>` names scrubbed).
-- [ ] Confirm `atlas/brain/weights/fact_scorer_v1.json` matches `labelling/dataset.json` (`dataset_id: "ds_06c76e3c_fad46e45"`, `synthetic_only: false`).
+- [ ] Confirm `atlas/brain/weights/fact_scorer_v1.json` matches `labelling/dataset.json` (`dataset_id: "ds_06c76e3c_e9ee0f4a"`, `synthetic_only: false`).
 - [ ] Run evaluator & inspect [docs/brain_results.md](../../docs/brain_results.md):
   ```powershell
   .\.venv\Scripts\python.exe -m atlas.brain.evaluate `
