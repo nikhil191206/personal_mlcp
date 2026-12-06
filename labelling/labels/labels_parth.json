@@ -1,0 +1,590 @@
+{
+  "labeller": "parth",
+  "pool_id": "pool_06c76e3c",
+  "guide_version": 1,
+  "exported_at": "2026-12-05T13:43:45.702Z",
+  "labels": [
+    {
+      "id": "r_0178",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:34:05.095Z"
+    },
+    {
+      "id": "r_0222",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:34:20.010Z"
+    },
+    {
+      "id": "r_0110",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:34:33.673Z"
+    },
+    {
+      "id": "r_0001",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:34:40.877Z"
+    },
+    {
+      "id": "r_0014",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:34:46.424Z"
+    },
+    {
+      "id": "r_0186",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:34:55.689Z"
+    },
+    {
+      "id": "r_0226",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:34:58.355Z"
+    },
+    {
+      "id": "r_0158",
+      "label": "bad",
+      "bad_reason": "how_to_advice",
+      "labelled_at": "2026-12-05T13:35:03.851Z"
+    },
+    {
+      "id": "r_0246",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:35:09.270Z"
+    },
+    {
+      "id": "r_0009",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:35:16.218Z"
+    },
+    {
+      "id": "r_0198",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:35:32.334Z"
+    },
+    {
+      "id": "r_0017",
+      "label": "bad",
+      "bad_reason": "cut_off",
+      "labelled_at": "2026-12-05T13:35:39.714Z"
+    },
+    {
+      "id": "r_0190",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:35:47.461Z"
+    },
+    {
+      "id": "r_0106",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:35:51.878Z"
+    },
+    {
+      "id": "r_0004",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:35:58.280Z"
+    },
+    {
+      "id": "r_0214",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:36:04.092Z"
+    },
+    {
+      "id": "r_0242",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:36:09.736Z"
+    },
+    {
+      "id": "r_0062",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:36:19.696Z"
+    },
+    {
+      "id": "r_0026",
+      "label": "bad",
+      "bad_reason": "off_topic",
+      "labelled_at": "2026-12-05T13:36:31.808Z"
+    },
+    {
+      "id": "r_0074",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:36:36.748Z"
+    },
+    {
+      "id": "r_0008",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:36:55.356Z"
+    },
+    {
+      "id": "r_0282",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:37:01.773Z"
+    },
+    {
+      "id": "r_0034",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:37:05.876Z"
+    },
+    {
+      "id": "r_0007",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:37:11.387Z"
+    },
+    {
+      "id": "r_0250",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:37:19.272Z"
+    },
+    {
+      "id": "r_0298",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:37:23.450Z"
+    },
+    {
+      "id": "r_0013",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:37:30.135Z"
+    },
+    {
+      "id": "r_0138",
+      "label": "bad",
+      "bad_reason": "cut_off",
+      "labelled_at": "2026-12-05T13:37:38.492Z"
+    },
+    {
+      "id": "r_0070",
+      "label": "bad",
+      "bad_reason": "off_topic",
+      "labelled_at": "2026-12-05T13:37:50.505Z"
+    },
+    {
+      "id": "r_0024",
+      "label": "bad",
+      "bad_reason": "how_to_advice",
+      "labelled_at": "2026-12-05T13:37:54.792Z"
+    },
+    {
+      "id": "r_0210",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:37:57.046Z"
+    },
+    {
+      "id": "r_0170",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:38:01.683Z"
+    },
+    {
+      "id": "r_0005",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:38:05.490Z"
+    },
+    {
+      "id": "r_0182",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:38:08.299Z"
+    },
+    {
+      "id": "r_0150",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:38:10.911Z"
+    },
+    {
+      "id": "r_0012",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:38:15.174Z"
+    },
+    {
+      "id": "r_0021",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:38:17.254Z"
+    },
+    {
+      "id": "r_0010",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:38:21.512Z"
+    },
+    {
+      "id": "r_0202",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:38:25.264Z"
+    },
+    {
+      "id": "r_0126",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:38:27.313Z"
+    },
+    {
+      "id": "r_0023",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:40:16.279Z"
+    },
+    {
+      "id": "r_0020",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:40:18.771Z"
+    },
+    {
+      "id": "r_0016",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:40:21.611Z"
+    },
+    {
+      "id": "r_0018",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:40:23.300Z"
+    },
+    {
+      "id": "r_0094",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:40:28.427Z"
+    },
+    {
+      "id": "r_0054",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:40:31.519Z"
+    },
+    {
+      "id": "r_0066",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:40:34.477Z"
+    },
+    {
+      "id": "r_0166",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:40:35.516Z"
+    },
+    {
+      "id": "r_0274",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:40:39.792Z"
+    },
+    {
+      "id": "r_0278",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:40:42.324Z"
+    },
+    {
+      "id": "r_0086",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:40:44.139Z"
+    },
+    {
+      "id": "r_0234",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:40:45.912Z"
+    },
+    {
+      "id": "r_0102",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:40:48.611Z"
+    },
+    {
+      "id": "r_0042",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:40:50.375Z"
+    },
+    {
+      "id": "r_0270",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:40:52.419Z"
+    },
+    {
+      "id": "r_0286",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:40:56.242Z"
+    },
+    {
+      "id": "r_0030",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:40:58.700Z"
+    },
+    {
+      "id": "r_0134",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:06.781Z"
+    },
+    {
+      "id": "r_0262",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:09.282Z"
+    },
+    {
+      "id": "r_0254",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:11.971Z"
+    },
+    {
+      "id": "r_0146",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:41:14.702Z"
+    },
+    {
+      "id": "r_0230",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:41:17.206Z"
+    },
+    {
+      "id": "r_0025",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:19.429Z"
+    },
+    {
+      "id": "r_0122",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:20.368Z"
+    },
+    {
+      "id": "r_0290",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:23.477Z"
+    },
+    {
+      "id": "r_0154",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:25.768Z"
+    },
+    {
+      "id": "r_0162",
+      "label": "bad",
+      "bad_reason": "how_to_advice",
+      "labelled_at": "2026-12-05T13:41:29.185Z"
+    },
+    {
+      "id": "r_0218",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:31.129Z"
+    },
+    {
+      "id": "r_0142",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:33.562Z"
+    },
+    {
+      "id": "r_0058",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:41:37.417Z"
+    },
+    {
+      "id": "r_0174",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:39.089Z"
+    },
+    {
+      "id": "r_0258",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:41:41.508Z"
+    },
+    {
+      "id": "r_0011",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:41:43.621Z"
+    },
+    {
+      "id": "r_0266",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:41:44.487Z"
+    },
+    {
+      "id": "r_0015",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:46.108Z"
+    },
+    {
+      "id": "r_0022",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:48.169Z"
+    },
+    {
+      "id": "r_0130",
+      "label": "bad",
+      "bad_reason": "how_to_advice",
+      "labelled_at": "2026-12-05T13:41:51.426Z"
+    },
+    {
+      "id": "r_0090",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:41:52.587Z"
+    },
+    {
+      "id": "r_0206",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:41:54.584Z"
+    },
+    {
+      "id": "r_0038",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:41:57.684Z"
+    },
+    {
+      "id": "r_0027",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:42:00.754Z"
+    },
+    {
+      "id": "r_0114",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:03.758Z"
+    },
+    {
+      "id": "r_0194",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:07.800Z"
+    },
+    {
+      "id": "r_0046",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:11.406Z"
+    },
+    {
+      "id": "r_0019",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:42:14.680Z"
+    },
+    {
+      "id": "r_0050",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:16.254Z"
+    },
+    {
+      "id": "r_0029",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:17.873Z"
+    },
+    {
+      "id": "r_0078",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:42:21.672Z"
+    },
+    {
+      "id": "r_0118",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:27.135Z"
+    },
+    {
+      "id": "r_0002",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:29.420Z"
+    },
+    {
+      "id": "r_0028",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:42:31.843Z"
+    },
+    {
+      "id": "r_0294",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:42:33.436Z"
+    },
+    {
+      "id": "r_0006",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:42:34.439Z"
+    },
+    {
+      "id": "r_0098",
+      "label": "bad",
+      "bad_reason": "no_detail",
+      "labelled_at": "2026-12-05T13:42:36.054Z"
+    },
+    {
+      "id": "r_0238",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:38.629Z"
+    },
+    {
+      "id": "r_0082",
+      "label": "good",
+      "bad_reason": null,
+      "labelled_at": "2026-12-05T13:42:39.853Z"
+    },
+    {
+      "id": "r_0003",
+      "label": "bad",
+      "bad_reason": "question",
+      "labelled_at": "2026-12-05T13:42:42.002Z"
+    }
+  ]
+}

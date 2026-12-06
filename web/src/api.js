@@ -34,4 +34,6 @@ export const api = {
   report: async (runId, fmt) => (await request(`/api/reports/${runId}/${fmt}`, { method: "POST" })).blob(),
   companies: (runId) => request(`/api/companies/${runId}`),
   companyReport: async (runId, id, fmt) => (await request(`/api/companies/${runId}/${id}/report/${fmt}`, { method: "POST" })).blob(),
+  blocked: (runId) => request(runId ? `/api/blocked/${runId}` : "/api/blocked"),
+  reviewBlocked: (storyId, status, by) => post("/api/blocked/review", { story_id: storyId, status, by }),
 };

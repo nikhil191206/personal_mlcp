@@ -15,6 +15,8 @@ const Sources = lazy(() => import("./pages/Sources.jsx"));
 const Filters = lazy(() => import("./pages/Filters.jsx"));
 const Report = lazy(() => import("./pages/Report.jsx"));
 const Companies = lazy(() => import("./pages/Companies.jsx"));
+const Blocked = lazy(() => import("./pages/Blocked.jsx"));
+const FindSources = lazy(() => import("./pages/FindSources.jsx"));
 
 const ScoutContext = createContext(null);
 export const useScout = () => useContext(ScoutContext);
@@ -29,6 +31,8 @@ const GROUPS = [
   { label: "Review", pages: [
     { path: "/facts", label: "Facts", icon: IconFacts, Page: Facts },
     { path: "/sources", label: "Sources", icon: IconSources, Page: Sources },
+    { path: "/blocked", label: "Blocked", icon: IconCompanies, Page: Blocked },
+    { path: "/find-sources", label: "Find more sources", icon: IconSearch, Page: FindSources },
   ] },
   { label: "Output", pages: [
     { path: "/report", label: "Report", icon: IconReport, Page: Report },

@@ -8,6 +8,7 @@ Set ATLAS_REPO if the repo is not at ../personal_mlcp.
 from __future__ import annotations
 
 import base64
+import json
 import os
 import re
 import secrets
@@ -42,10 +43,155 @@ from atlas.models import EventType, OutputEnvelope, ScoutSettings  # noqa: E402
 from atlas.report.brief import brief_path, write_brief  # noqa: E402
 from atlas.scout import settings_store  # noqa: E402
 from atlas.models import CompanyIndex  # noqa: E402
+from web.api.routes_blocked import routes as blocked_routes  # noqa: E402
+from web.api.routes_search import routes as search_routes  # noqa: E402
 
 RUN_FILE = re.compile(r"^poc_([0-9]{8}T[0-9]{6}Z)\.json$")
 MIME = {"pdf": "application/pdf",
         "pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation"}
+BRAIN_WEIGHTS = REPO / "atlas" / "brain" / "weights" / "fact_scorer_v1.joblib"
+BRAIN_CARD = REPO / "atlas" / "brain" / "weights" / "fact_scorer_v1.json"
+DATASET_PATH = REPO / "labelling" / "dataset.json"
+PREDICTIONS_PATH = REPO / "labelling" / "predictions" / "fact_scorer_v1.json"
+EVAL_DOC_PATH = REPO / "docs" / "brain_results.md"
+
+
+def _read_json_safe(path: Path) -> tuple[bool, dict]:
+    if not path.is_file():
+        return False, {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return isinstance(data, dict), data if isinstance(data, dict) else {}
+    except Exception:
+        return False, {}
+
+
+def _predictions_match(
+    preds: dict,
+    card: dict,
+    ds: dict,
+) -> tuple[bool, Optional[str]]:
+    """Best-effort check linking PredictionsFile to weights card and dataset (within current PredictionsFile schema)."""
+    pred_items = preds.get("items")
+    if not isinstance(pred_items, list) or not pred_items:
+        return False, "Predictions file is empty or malformed."
+    if preds.get("model") != card.get("model"):
+        return False, f"Predictions model {preds.get('model')!r} does not match weights model {card.get('model')!r}."
+    card_thresh = card.get("threshold")
+    pred_thresh = preds.get("threshold")
+    try:
+        if card_thresh is None or pred_thresh is None or abs(float(pred_thresh) - float(card_thresh)) > 1e-4:
+            return False, f"Predictions threshold {pred_thresh!r} does not match model card threshold {card_thresh!r}."
+    except (TypeError, ValueError):
+        return False, "Invalid threshold value in predictions or model card."
+    pred_ids = {p.get("id") for p in pred_items if isinstance(p, dict) and p.get("id")}
+    test_ids = {
+        it.get("id")
+        for it in (ds.get("items") or [])
+        if isinstance(it, dict) and it.get("split") == "test" and it.get("id")
+    }
+    missing = test_ids - pred_ids
+    if not test_ids or missing:
+        return False, f"Predictions file does not cover held-out dataset test items ({len(missing)} missing)."
+    return True, None
+
+
+def _evaluation_from_doc(expected_dataset_id: Optional[str]) -> tuple[str, bool, Optional[str]]:
+    """Inspect docs/brain_results.md strictly for the expected dataset; returns (evaluation_status, approved_as_default, note)."""
+    if not expected_dataset_id or not EVAL_DOC_PATH.is_file():
+        return "pending", False, None
+    try:
+        text = EVAL_DOC_PATH.read_text(encoding="utf-8")
+    except Exception:
+        return "pending", False, None
+    if f"**Dataset ID:** `{expected_dataset_id}`" not in text:
+        return "pending", False, "Evaluation report does not match the active dataset ID."
+    if "**Model status:** **PENDING**" in text:
+        return "pending", False, None
+    pass_phrase = "the model beats the rules on precision with recall within 0.05, so it becomes the default"
+    fail_phrase = "the model does not, so the rules stay the default"
+    if pass_phrase in text:
+        return "passed", True, None
+    if fail_phrase in text:
+        return "failed", False, None
+    return "pending", False, None
+
+
+def _brain_provenance() -> dict[str, Any]:
+    """Inspect local model card, predictions, dataset, and evaluation report without conflating provenance and evaluation."""
+    weights_present = BRAIN_WEIGHTS.is_file()
+    card_present, card = _read_json_safe(BRAIN_CARD)
+    ds_present, ds = _read_json_safe(DATASET_PATH)
+    predictions_present, preds = _read_json_safe(PREDICTIONS_PATH)
+
+    expected_dataset_id = ds.get("dataset_id") if ds_present else None
+    trained_dataset_id = card.get("dataset_id") if card_present else None
+    synthetic_only = card.get("synthetic_only") if card_present else None
+    threshold = card.get("threshold") if card_present else None
+
+    preds_match = False
+    preds_mismatch_reason: Optional[str] = None
+    if predictions_present and card_present and ds_present:
+        preds_match, preds_mismatch_reason = _predictions_match(preds, card, ds)
+
+    provenance_valid = bool(
+        weights_present
+        and card_present
+        and synthetic_only is False
+        and expected_dataset_id
+        and trained_dataset_id == expected_dataset_id
+        and predictions_present
+        and preds_match
+    )
+
+    evaluation_status, approved_as_default, eval_note = _evaluation_from_doc(expected_dataset_id)
+    if not provenance_valid:
+        evaluation_status = "pending"
+        approved_as_default = False
+
+    if not weights_present or not card_present:
+        status_message = "Scoring model weights or model card are unavailable; facts currently rely on the rules baseline."
+    elif synthetic_only is True:
+        status_message = (
+            f"Model scores withheld: local weights ({trained_dataset_id or 'synthetic'}) are synthetic-only; "
+            f"awaiting Sachi's real-data retraining on {expected_dataset_id or 'labelling/dataset.json'}."
+        )
+    elif expected_dataset_id and trained_dataset_id != expected_dataset_id:
+        status_message = (
+            f"Model dataset mismatch: weights were trained on {trained_dataset_id or 'unknown'}, "
+            f"expected {expected_dataset_id}."
+        )
+    elif not predictions_present:
+        status_message = "Real-data predictions and evaluation are pending (labelling/predictions/fact_scorer_v1.json not found)."
+    elif not preds_match:
+        status_message = f"Predictions artefact stale or mismatched: {preds_mismatch_reason}"
+    elif evaluation_status == "pending":
+        status_message = (
+            f"Real-data provenance verified ({expected_dataset_id}), but held-out test evaluation in docs/brain_results.md is pending; rules stay the default."
+        )
+    elif evaluation_status == "failed":
+        status_message = (
+            f"Real-data provenance verified ({expected_dataset_id}), but the model did not beat the rules baseline; rules stay the default."
+        )
+    else:
+        status_message = f"Real-data scoring model verified and passed evaluation against {expected_dataset_id}."
+
+    return {
+        "model": card.get("model", "fact_scorer_v1") if card_present else "fact_scorer_v1",
+        "weights_present": weights_present,
+        "card_present": card_present,
+        "trained_dataset_id": trained_dataset_id,
+        "expected_dataset_id": expected_dataset_id,
+        "synthetic_only": synthetic_only,
+        "threshold": threshold,
+        "predictions_present": predictions_present,
+        "predictions_match_weights": preds_match,
+        "provenance_valid": provenance_valid,
+        "evaluation_status": evaluation_status,
+        "approved_as_default": approved_as_default,
+        "predictions_schema_gap": "PredictionsFile omits dataset_id and trained_at; matching verifies model, threshold, and test IDs.",
+        "status_message": eval_note or status_message if (evaluation_status == "pending" and eval_note and provenance_valid) else status_message,
+    }
 
 _lock = threading.Lock()
 _state: dict[str, typing.Any] = {"watcher": None, "pending": False}
@@ -147,7 +293,7 @@ async def settings_post(request: Request) -> JSONResponse:
 
 async def facts_get(_: Request) -> JSONResponse:
     try:
-        return JSONResponse({"decisions": review.load_fact_decisions()})
+        return JSONResponse({"decisions": review.load_fact_decisions(), "brain": _brain_provenance()})
     except Exception as exc:
         return error("The saved decisions could not be read.", exc)
 
@@ -371,6 +517,8 @@ routes = [
     Route("/api/reports/{run_id}/{fmt}", report, methods=["POST"]),
     Route("/api/companies/{run_id}", companies),
     Route("/api/companies/{run_id}/{company_id}/report/{fmt}", company_report, methods=["POST"]),
+    *blocked_routes,
+    *search_routes,
 ]
 if SERVE:
     if not (DIST / "index.html").is_file():
