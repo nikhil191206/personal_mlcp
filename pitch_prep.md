@@ -251,7 +251,7 @@ We built a standalone labelling page (`tools/label/index.html`): open it, pick y
 - Team label agreement on the first shared 30: 76%. AI vs team blind check: 91%, kappa 0.74.
 - Search: 2 credits per 10 results; 40 per run; 900 per month.
 - Embedding model: all-MiniLM-L6-v2, 384 numbers per sentence, max 128 tokens.
-- Latest full run: see the final-run section below.
+- Latest full run (20261206T160112Z): 14 sources, 7 refused, 48 items, 46 stories, 0 errors (part 13).
 
 ---
 
@@ -275,6 +275,14 @@ We built a standalone labelling page (`tools/label/index.html`): open it, pick y
 
 ---
 
-## Part 13: Final-run section (filled after the last run)
+## Part 13: The final run (run id 20261206T160112Z, no path prefix, rules as default)
 
-See the end of this file for the run id and its numbers once the final run finishes.
+- **14 sources checked; 7 refused** by the compliance gate (CAGI, PR Newswire, Plant Services, Plant Engineering, Ingersoll Rand, Business Wire, Sundyne) because of blocked status, robots.txt or terms that forbid automation. The refusals are findings, not errors. **0 errors.**
+- **48 items kept, 46 stories** (1 story seen in 2 or more sources), from 17 sources including fallbacks. Examples of pages read: Compressed Air Best Practices (17 of 20 passed the filter), Quincy, Sullair, FS-Elliott, Burckhardt, DOE.
+- **Switching:** because Ingersoll Rand's own site refused us, the run followed the company and found coverage from another allowed source (Compressed Air Best Practices).
+- **Blocked-website pipeline:** Ingersoll Rand gave **3 official SEC-filing stories** (7 filings found); Sundyne has no US stock ticker on file, so no filings and "No coverage found". **Search was switched off in this run, so 0 credits were spent.** (When it is switched on, it adds news coverage and headlines; say that honestly if asked why Ingersoll Rand shows only filings.)
+- **Brain:** off, so facts were chosen by the rules.
+- The run's own check "local data check" flagged the two `.md` files created in the repo while the run was going; no scraped data was written to the laptop.
+- 30 URLs were refused during collection (all logged with the reason).
+
+To refresh: `python -m atlas.run` (a few minutes, 3 s between pages).
