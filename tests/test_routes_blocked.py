@@ -3,6 +3,7 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
+import pytest
 
 from starlette.applications import Starlette
 from starlette.testclient import TestClient
@@ -230,7 +231,8 @@ def test_blocked_routes_registered_behind_server_guard_and_handle_errors(monkeyp
 
 def test_spa_dist_serves_blocked_and_find_sources_routes(monkeypatch):
     dist_index = ROOT / "web" / "dist" / "index.html"
-    assert dist_index.is_file(), "Run `npm run build` inside web/ first"
+    if not dist_index.is_file():
+        pytest.skip("web/dist is built with `npm run build` inside web/; skipped on a fresh clone")
     monkeypatch.setenv("SCOUT_SERVE", "1")
     monkeypatch.setenv("SCOUT_PASSWORD", "test-pass")
     spec = importlib.util.spec_from_file_location("web_api_server_spa_test", ROOT / "web" / "api" / "server.py")

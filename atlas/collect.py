@@ -50,11 +50,17 @@ def _http_get(client: httpx.Client, url: str, user_agent: str) -> _Response:
 
 
 def _decode(body: bytes, content_type: str) -> str:
-    match = re.search(r"charset=([\w-]+)", content_type)
-    for enc in ([match.group(1)] if match else []) + ["utf-8"]:
+    """Text of a page. Order: the charset the server declared, the one the HTML declares, strict UTF-8, then Windows-1252
+    (what most pages without a declaration really are). Bytes are never silently replaced, so an apostrophe does not
+    become a replacement character in a fact."""
+    declared = re.search(r"charset=([\w-]+)", content_type or "")
+    meta = re.search(rb"<meta[^>]+charset=[\"']?([\w-]+)", body[:4096], re.I)
+    tries = [declared.group(1)] if declared else []
+    tries += [meta.group(1).decode("ascii", "ignore")] if meta else []
+    for enc in tries + ["utf-8", "cp1252"]:
         try:
-            return body.decode(enc, errors="replace")
-        except LookupError:
+            return body.decode(enc)
+        except (LookupError, UnicodeDecodeError):
             continue
     return body.decode("utf-8", errors="replace")
 

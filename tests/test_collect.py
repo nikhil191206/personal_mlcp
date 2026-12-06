@@ -235,3 +235,12 @@ def test_no_files_written(tmp_path, monkeypatch):
                           "/news/three": article()})
     collect_source(src, gate)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_decode_never_leaves_replacement_characters():
+    from atlas import collect
+    page = "FS-Elliott\u2019s new compressor".encode("cp1252")          # no charset declared, not valid UTF-8
+    assert collect._decode(page, "text/html") == "FS-Elliott\u2019s new compressor"
+    assert collect._decode("caf\u00e9".encode("utf-8"), "text/html") == "caf\u00e9"
+    declared = b'<meta charset="iso-8859-1">caf\xe9'
+    assert collect._decode(declared, "text/html").endswith("caf\u00e9")

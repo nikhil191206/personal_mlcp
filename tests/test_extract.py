@@ -611,3 +611,11 @@ def test_numbered_episodes_are_not_launches():
     from atlas.extract import classify_event
     assert classify_event("Lifecycle Optimization for Centrifugal Air Compressors, Episode 1: Measuring Energy",
                           "FS-Elliott introduces a new video series.") == "other"
+
+
+def test_person_name_tokens_never_include_company_words():
+    """'Tom Gardner' must not turn every 'Gardner Denver' into '<PERSON> Denver'."""
+    from atlas import extract
+    tokens = extract.person_name_tokens("Tom Gardner joined Gardner Denver. Mike Halloran said so.")
+    assert "Gardner" not in tokens
+    assert extract.redact_names("Gardner Denver opened a plant", tokens) == "Gardner Denver opened a plant"

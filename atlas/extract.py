@@ -239,11 +239,16 @@ def person_name_tokens(*texts: Optional[str]) -> set[str]:
     tokens: set[str] = set()
     if not joined:
         return tokens
+    # words that belong to a company or place name ("Gardner" in Gardner Denver) must never become a name token,
+    # or every later mention of the company would turn into "<PERSON> Denver"
+    brand_words = {w.lower() for name in _allow_list() for w in re.findall(r"[A-Za-z][A-Za-z'-]+", name)}
     for hit in analyzer.analyze(text=joined, language="en", entities=["PERSON"], allow_list=_allow_list()):
         parts = re.findall(r"[A-Za-z][A-Za-z'’-]+", joined[hit.start:hit.end])
         if len(parts) < 2 or not _looks_like_full_name(joined[hit.start:hit.end]):
             continue
         for part in parts:
+            if part.lower() in brand_words:
+                continue
             if len(part) >= 3 and not re.search(rf"(?<!\w){re.escape(part.lower())}(?!\w)", joined):
                 tokens.add(part)
     return tokens
