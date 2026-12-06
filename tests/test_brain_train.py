@@ -53,7 +53,11 @@ def test_test_items_never_fitted_and_predictions_cover_everything(tmp_path):
     assert test_ids and not test_ids & set(T.FIT_IDS)
     assert "r_unsure" not in T.FIT_IDS
     pred = json.loads((tmp_path / "pred" / "fact_scorer_v1.json").read_text())
-    assert pred["model"] == "fact_scorer_v1"
+    assert pred["model"] == "fact_scorer_v1" and pred["dataset_id"] == "ds_test" and pred["trained_at"]
+    card = json.loads((tmp_path / "w" / "fact_scorer_v1.json").read_text())
+    assert "real train sentences" in card["validation"]["how"]           # threshold read on real sentences only
+    from atlas.models import PredictionsFile
+    PredictionsFile.model_validate(pred)
     assert {p["id"] for p in pred["items"]} == {it["id"] for it in data}
     for p in pred["items"]:
         assert 0.0 <= p["score"] <= 1.0 and isinstance(p["keep"], bool)

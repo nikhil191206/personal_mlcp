@@ -12,7 +12,7 @@ Writes
     labelling/predictions/fact_scorer_v1.json   scores for every dataset item, train and test (not in --synthetic-only)
 
 The test split is never fitted, tuned or used to pick the threshold: every choice is made on the train split, by
-cross-validation grouped by source and a validation part cut from train by source. Same data and seed give the same
+cross-validation grouped by source; the threshold is read on out-of-fold scores of the real train sentences. Same data and seed give the same
 weights.
 """
 from __future__ import annotations
@@ -36,7 +36,6 @@ PREDICTIONS_DIR = ROOT / "labelling" / "predictions"
 SEED = 7
 C_GRID = (0.1, 0.3, 1.0, 3.0, 10.0)
 TARGET_PRECISION = 0.90
-VALIDATION_SHARE = 0.25
 CALIBRATE_MIN_PER_CLASS = 100
 
 FIT_IDS: list[str] = []          # ids of every item the last train() call fitted on (the tests check no test id is here)
@@ -159,7 +158,7 @@ def train(dataset: Optional[Path] = None, synthetic_only: bool = False, include_
           out: Path = DEFAULT_OUT, seed: int = SEED, predictions_dir: Optional[Path] = PREDICTIONS_DIR) -> dict:
     """Train, choose settings and threshold on train only, save weights and card. Returns the model card."""
     import joblib
-    from sklearn.model_selection import GroupKFold, GroupShuffleSplit
+    from sklearn.model_selection import GroupKFold
     from sklearn.metrics import average_precision_score
     from atlas.brain import embed as E
     from atlas.brain.features import FEATURE_NAMES
@@ -197,24 +196,28 @@ def train(dataset: Optional[Path] = None, synthetic_only: bool = False, include_
         cv_scores[C] = float(np.mean(folds)) if folds else 0.0
     best_C = max(C_GRID, key=lambda C: (round(cv_scores[C], 6), -C))
 
-    # 2. threshold on a validation part cut from train by source
-    gss = GroupShuffleSplit(n_splits=1, test_size=VALIDATION_SHARE, random_state=seed)
-    fit_idx, val_idx = next(gss.split(X, y, groups))
-    s, c = _fit(X[fit_idx], y[fit_idx], w[fit_idx], best_C, seed)
-    val_texts = [texts[i] for i in val_idx]
-    val_ctx = [ctxs[i] for i in val_idx]
-    val_scores = _rule_zeroed(_proba(s, c, X[val_idx]), val_texts, val_ctx)
-    threshold, reached = pick_threshold(y[val_idx], val_scores)
-    val_metrics = _metrics(y[val_idx], (val_scores >= threshold).astype(int))
-
-    # 3. refit on all of train; calibrate when there is enough data
+    # 2. threshold from out-of-fold scores: each train item is scored by a model that never saw its source.
+    #    When the train split holds real sentences, the threshold is read on those only, because the made-up
+    #    sentences are much easier and would give a threshold that is too low for real pages.
     per_class = min(int(y.sum()), int((1 - y).sum()))
     calibrated = per_class >= CALIBRATE_MIN_PER_CLASS and n_groups >= 3
-    if calibrated:                                   # the threshold must be read on the same (calibrated) scale
-        s2, c2 = _fit(X[fit_idx], y[fit_idx], w[fit_idx], best_C, seed, calibrate_groups=groups[fit_idx])
-        val_scores = _rule_zeroed(_proba(s2, c2, X[val_idx]), val_texts, val_ctx)
-        threshold, reached = pick_threshold(y[val_idx], val_scores)
-        val_metrics = _metrics(y[val_idx], (val_scores >= threshold).astype(int))
+    oof = np.zeros(len(y))
+    for a, b in cv.split(X, y, groups):
+        if len(set(y[a])) < 2:
+            raise DatasetError("a cross-validation fold has only one class; add sources or labels")
+        cal = groups[a] if calibrated and len(set(groups[a])) >= 3 else None
+        s, c = _fit(X[a], y[a], w[a], best_C, seed, calibrate_groups=cal)
+        oof[b] = _proba(s, c, X[b])
+    oof = _rule_zeroed(oof, texts, ctxs)
+    real = np.array([it.get("origin") == "real" for it in train_items])
+    use_real = real.sum() >= 20 and len(set(y[real])) == 2
+    pick = real if use_real else np.ones(len(y), dtype=bool)
+    threshold, reached = pick_threshold(y[pick], oof[pick])
+    val_metrics = _metrics(y[pick], (oof[pick] >= threshold).astype(int))
+    val_how = ("out-of-fold scores on real train sentences, folds grouped by source" if use_real
+               else "out-of-fold scores on all train sentences, folds grouped by source")
+
+    # 3. refit on all of train
     scaler, clf = _fit(X, y, w, best_C, seed, calibrate_groups=groups if calibrated else None)
     FIT_IDS = [it["id"] for it in train_items]
 
@@ -242,7 +245,7 @@ def train(dataset: Optional[Path] = None, synthetic_only: bool = False, include_
         "threshold": threshold,
         "target_precision": TARGET_PRECISION,
         "target_precision_reached": reached,
-        "validation": {"how": f"{int(VALIDATION_SHARE * 100)}% of train sources held out", **val_metrics},
+        "validation": {"how": val_how, **val_metrics},
         "test_split_used_for": "predictions file only",
         "trained_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "git_commit": _git_commit(),
@@ -251,11 +254,13 @@ def train(dataset: Optional[Path] = None, synthetic_only: bool = False, include_
     (out / f"{MODEL_NAME}.json").write_text(json.dumps(card, indent=2) + "\n", encoding="utf-8")
 
     if predictions_dir is not None and not synthetic_only:
-        write_predictions(items, scaler, clf, threshold, Path(predictions_dir))
+        write_predictions(items, scaler, clf, threshold, Path(predictions_dir),
+                          extra={"dataset_id": dataset_id, "trained_at": card["trained_at"]})
     return card
 
 
-def write_predictions(items: list[dict], scaler, clf, threshold: float, folder: Path) -> Path:
+def write_predictions(items: list[dict], scaler, clf, threshold: float, folder: Path,
+                      extra: Optional[dict] = None) -> Path:
     """Scores every dataset item (train and test) the way the live brain does: rules first, then the model."""
     from atlas.brain.rules import hard_reject
     texts = [it["text"] for it in items]
@@ -271,7 +276,8 @@ def write_predictions(items: list[dict], scaler, clf, threshold: float, folder: 
             rows.append({"id": it["id"], "score": round(float(sc), 6), "keep": keep, "reasons": [] if keep else ["low_score"]})
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{MODEL_NAME}.json"
-    path.write_text(json.dumps({"model": MODEL_NAME, "threshold": threshold, "items": rows}, indent=1) + "\n",
+    body = {"model": MODEL_NAME, "threshold": threshold, **(extra or {}), "items": rows}   # extra: dataset_id, trained_at
+    path.write_text(json.dumps(body, indent=1) + "\n",
                     encoding="utf-8")
     return path
 
