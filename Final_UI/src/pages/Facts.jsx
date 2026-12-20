@@ -21,7 +21,6 @@ export default function Facts() {
   const saved = useAsync(() => api.facts(), []);
   const [changes, setChanges] = useState({});
   const [view, setView] = useState("all");
-  const [who, setWho] = useState("");
   const [showRejected, setShowRejected] = useState(false);
   const [msg, setMsg] = useState(null);
   useEffect(() => setChanges({}), [saved.data]);
@@ -45,8 +44,7 @@ export default function Facts() {
               {(env) => {
                 const decisions = { ...d.decisions, ...changes };
                 const items = (env?.items || []).filter((i) => !isClientItem(i) && i.key_facts?.length).sort(byNewest);
-                const names = [...new Set(items.map((i) => i.company).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-                const shown = items.filter((i) => (!who || i.company === who) && (view === "all" || (decisions[i.id] || "") === view)).slice(0, 60);
+                const shown = items.filter((i) => (view === "all" || (decisions[i.id] || "") === view)).slice(0, 60);
                 const n = Object.keys(changes).length;
                 return (
                   <>
@@ -61,16 +59,6 @@ export default function Facts() {
                       <span className="grow" />
                       <button className="btn" disabled={!n} onClick={save}>{n ? `Save ${n} change${n > 1 ? "s" : ""}` : "No changes"}</button>
                     </div>
-                    {names.length > 1 && (
-                      <div className="chips" aria-label="Filter by company">
-                        <button className={`chip ${who === "" ? "on" : ""}`} onClick={() => setWho("")}>All companies</button>
-                        {names.map((n) => (
-                          <button key={n} className={`chip ${who === n ? "on" : ""}`} onClick={() => setWho(who === n ? "" : n)}>
-                            <CompanyMark company={{ company_id: slugOf(n), name: n }} name={n} /> {n}
-                          </button>
-                        ))}
-                      </div>
-                    )}
                     {msg?.ok && <div className="banner ok">{msg.ok}</div>}
                     {msg?.error && <div className="banner error">{msg.error}</div>}
                     <div className="list">
