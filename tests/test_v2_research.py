@@ -48,3 +48,14 @@ def test_search_is_used_only_when_switched_on():
     p = Profile(channels={"stored_items": False, "sec_edgar": False, "news_mentions": False, "own_site": False, "search": True})
     on = collect(Job(company="ABC"), scout=fake_scout, registry=reg(), profile=p, search=search)
     assert calls and [d.url for d in on] == ["https://found.org/z"]
+
+
+def test_a_channel_that_gave_nothing_is_explained():
+    from atlas.v2.models import Document, Job
+    from atlas.v2.research import _empty_channels
+    job = Job(company="A")
+    ch = {"sec_edgar": True, "own_site": True, "news_mentions": False, "stored_items": False, "search": False}
+    notes = _empty_channels(job, ch, [Document(doc_id="x", url="https://sec.gov/f", channel="sec_edgar")], {})
+    assert notes == ["The company website was not listed: no website address was given and none was found."]
+    both = _empty_channels(job, ch, [], {"website": "https://a.example.com"})
+    assert both[0] == "No pages came from SEC filings." and "does not allow this website" in both[1]

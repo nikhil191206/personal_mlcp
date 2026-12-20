@@ -23,8 +23,13 @@ MAX_CHARS = 120_000    # text kept per page
 _SKIP = {"script", "style", "noscript", "nav", "footer", "header", "form", "svg"}
 
 
+BLOCKS = {"p", "div", "li", "ul", "ol", "tr", "table", "section", "article", "main", "aside", "h1", "h2", "h3", "h4", "h5",
+          "h6", "blockquote", "pre", "br", "dd", "dt", "figcaption"}
+
+
 def page_text(body: bytes) -> str:
-    """Visible text of an HTML page; empty when it is not HTML."""
+    """Visible text of an HTML page; empty when it is not HTML. Each block of the page (paragraph, heading, list item)
+    starts on its own line, so the extract step can tell where one sentence ends and the next block begins."""
     from atlas import htmlmeta
     doc = htmlmeta.parse(body)
     if doc is None:
@@ -32,7 +37,13 @@ def page_text(body: bytes) -> str:
     for el in list(doc.iter()):
         if isinstance(el.tag, str) and el.tag in _SKIP and el.getparent() is not None:
             el.getparent().remove(el)
-    return re.sub(r"\s+", " ", " ".join(doc.itertext())).strip()[:MAX_CHARS]
+    for el in doc.iter():
+        if isinstance(el.tag, str) and el.tag in BLOCKS:
+            el.text = "\n" + (el.text or "")
+            el.tail = "\n" + (el.tail or "")
+    lines = (re.sub(r"[ \t\r\f\v\xa0]+", " ", ln).strip() for ln in "".join(doc.itertext()).split("\n"))
+    return "\n".join(ln for ln in lines if ln)[:MAX_CHARS]
+
 
 
 WHY = {
