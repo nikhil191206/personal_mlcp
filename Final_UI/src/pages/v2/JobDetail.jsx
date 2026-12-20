@@ -3,7 +3,7 @@ import { Link as Go, useParams } from "react-router-dom";
 import { api } from "../../api.js";
 import { download, safeUrl, shortDate, useAsync } from "../../lib.js";
 import { Async, Hero, Link, Section, Tag } from "../../ui.jsx";
-import { BLOCKS, CP_TITLE, STEP_NAME, WAITING, WORKING, getBy, label, setBy, statusText, statusTone } from "./lib.js";
+import { BLOCKS, CP_TITLE, STEP_NAME, WAITING, WORKING, getBy, hoursWaiting, label, setBy, siteName, statusText, statusTone, waitText } from "./lib.js";
 
 const STEPS = [["plan", "Plan", "CP1"], ["research", "Research", "CP2"], ["assess", "Assess and review", "CP3"], ["report", "Report", "CP4"]];
 const lines = (t) => t.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -43,6 +43,8 @@ function Body({ job, reload }) {
     <>
       <Tracker job={job} />
       <p className="muted">{job.website && <>Website: <Link href={safeUrl(job.website)}>{job.website}</Link> · </>}{job.focus ? `Focus: ${job.focus}` : "No focus given"}</p>
+      {WAITING[job.status] && <p className="muted">{waitText(hoursWaiting(job))}{hoursWaiting(job) >= 12 ? " · a reminder is due. Nothing is approved by waiting." : ""}</p>}
+      {job.notices?.length > 0 && <div className="banner info"><strong>Please note:</strong><ul>{job.notices.map((n, i) => <li key={i}>{n}</li>)}</ul></div>}
       {WORKING.includes(job.status) && <div className="banner info">{STEP_NAME[job.step] || "Starting"}… This page updates by itself.</div>}
       {job.status === "FAILED" && <Failed job={job} reload={reload} />}
       {cp === "CP1" && <Cp1 job={job} reload={reload} />}
@@ -136,7 +138,8 @@ function Cp2({ job, reload }) {
         {job.documents.map((d) => (
           <article key={d.doc_id} className="row"><div className="row-main">
             <div className="meta"><strong>{d.title || d.url}</strong><Tag>{d.channel.replaceAll("_", " ")}</Tag><span className="muted">{shortDate(d.published_at)}</span></div>
-            <Link href={safeUrl(d.url)}>{d.url}</Link></div>
+            <Link href={safeUrl(d.url)}>{d.url}</Link>
+            <p className="muted">{job.data_points.filter((p) => p.source_url === d.url).length || "No"} fact(s) found on this page</p></div>
             <label className="field"><input type="checkbox" checked={dropDocs.includes(d.doc_id)} onChange={() => toggle(dropDocs, setDropDocs, d.doc_id)} /> Remove</label></article>
         ))}
         {job.documents.length === 0 && <p className="muted">Nothing was found.</p>}
@@ -169,15 +172,16 @@ function Cp3({ job, reload }) {
       <p className="help">Check each fact against its source. <strong>Confirm</strong> trusts that website next time. <strong>Reject</strong> blocks the website and removes its facts.</p>
       {a && <div className="banner info">Technology readiness (TRL): <strong>{a.trl ?? "not rated yet"}</strong>{a.trl_reason ? ` · ${a.trl_reason}` : ""}{a.is_draft ? " · draft" : ""}</div>}
       <div className="list">
-        {job.data_points.map((p) => (
+        {[...job.data_points].sort((x, y) => Number(y.conflict) - Number(x.conflict)).map((p) => (
           <article key={key(p)} className="row"><div className="row-main">
             <div className="meta"><strong>{label(p.field_id)}:</strong> {p.value}</div>
             <div className="meta"><Tag tone={p.confidence === "high" ? "green" : ""}>confidence: {p.confidence}</Tag><Tag>site: {p.domain_status}</Tag>{p.conflict && <Tag tone="red">conflict</Tag>}<Tag>{p.citation}</Tag><span className="muted">{shortDate(p.source_date)}</span></div>
             {p.quote && <p className="muted">“{p.quote}”</p>}
             <Link href={safeUrl(p.source_url)}>{p.source_url}</Link></div>
             <div className="v2-buttons">
-              <button className={`btn ${marks[key(p)] === "confirmed" ? "" : "btn-outline"}`} onClick={() => set(p, "confirmed")}>Confirm</button>
-              <button className={`btn ${marks[key(p)] === "rejected" ? "" : "btn-outline"}`} onClick={() => set(p, "rejected")}>Reject</button>
+              <button className={`btn ${marks[key(p)] === "confirmed" ? "" : "btn-outline"}`} title={`Trust ${siteName(p.source_url)} next time`} onClick={() => set(p, "confirmed")}>Confirm</button>
+              <button className={`btn ${marks[key(p)] === "rejected" ? "" : "btn-outline"}`} title={`Blocks every page on ${siteName(p.source_url)} for all future jobs`} onClick={() => set(p, "rejected")}>Reject</button>
+              {marks[key(p)] === "rejected" && <small className="muted">Blocks every page on {siteName(p.source_url)} for all future jobs.</small>}
             </div></article>
         ))}
         {job.data_points.length === 0 && <p className="muted">No facts are left to check.</p>}
@@ -194,7 +198,7 @@ function Preview({ job, values, onChange }) {
         <section key={name} className="card"><h3>{name}</h3>
           {fields.map((f) => (
             <label key={f} className="field v2-field"><span>{label(f)}</span>
-              {onChange ? <input className="input" value={values[f] ?? ""} onChange={(e) => onChange(f, e.target.value)} /> : <em>{values[f]}</em>}
+              {onChange ? <input className={`input ${values[f] === "to complete" ? "v2-empty" : ""}`} value={values[f] ?? ""} onChange={(e) => onChange(f, e.target.value)} /> : <em className={values[f] === "to complete" ? "v2-empty" : ""}>{values[f]}</em>}
             </label>
           ))}
         </section>

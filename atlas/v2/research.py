@@ -106,5 +106,6 @@ def collect(job: Job, feedback: Optional[str] = None, *, scout: Optional[Callabl
     docs = list(unique.values())
     if reader is None and scout is None:  # real run: read the pages (tests pass their own reader or none)
         from atlas.v2.reader import read_pages
-        reader = lambda d: read_pages(d, registry)  # noqa: E731
+        job.notices = []
+        reader = lambda d: read_pages(d, registry, notices=job.notices)  # noqa: E731
     return reader(docs) if reader else docs

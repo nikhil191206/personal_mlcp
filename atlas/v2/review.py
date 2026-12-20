@@ -32,6 +32,8 @@ DROP_WORDS = r"(?:drop|remove|ignore|exclude|distrust|block)"
 
 def normalise_value(value) -> str:
     text = " ".join(str(value or "").lower().split()).strip(" .")
+    if re.match(r"https?://", text):  # one website, however it is written: scheme, www and a last slash do not count
+        text = re.sub(r"^https?://(?:www\.)?", "", text).rstrip("/")
     if re.fullmatch(r"\d{1,3}(?:[,.]\d{3})+", text):
         text = text.replace(",", "").replace(".", "")
     return text

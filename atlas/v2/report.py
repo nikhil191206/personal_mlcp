@@ -105,7 +105,8 @@ def field_value(field: F.Field, points: list) -> tuple[str, Optional[str]]:
     return text, _get(mine[0], "source_url")
 
 
-def build_parts(points: list, assessment=None, previous=None, today: Optional[str] = None) -> dict:
+def build_parts(points: list, assessment=None, previous=None, today: Optional[str] = None,
+                website: Optional[str] = None) -> dict:
     """{values, logo_path, product_image_path, versions} for Report(**...)."""
     usable = _usable(points)
     answers = dict(_get(assessment, "answers", {}) or {}) if assessment is not None else {}
@@ -117,6 +118,8 @@ def build_parts(points: list, assessment=None, previous=None, today: Optional[st
             values[f.field_id] = (answers.get(f.field_id) or F.TO_COMPLETE).strip() or F.TO_COMPLETE
         else:
             values[f.field_id] = field_value(f, usable)[0]
+            if f.field_id == "website" and values[f.field_id] == F.TO_COMPLETE and website:
+                values[f.field_id] = website  # no page said it, but the user gave the address
     versions = list(_get(previous, "versions", []) or []) if previous is not None else []
     if not versions:
         versions = [{"version": "Original", "changes": "First draft from collected sources",
@@ -130,7 +133,8 @@ def build_parts(points: list, assessment=None, previous=None, today: Optional[st
 def build(job):
     """Engine step: the Report for the job."""
     from atlas.v2.models import Report
-    return Report(**build_parts(list(job.data_points), job.assessment, job.report))
+    return Report(**build_parts(list(job.data_points), job.assessment, job.report,
+                                website=getattr(job, "website", None)))
 
 
 # ---------- page model shared by the PPTX and PDF ----------

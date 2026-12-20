@@ -57,3 +57,11 @@ tried (no coverage found in the pages read), 0 errors. Reports: `reports/report_
   `docs/scraping_tools_evaluation.md`, `docs/research_blocked_sites_and_agents.md` (proposals, not built).
 - Optional discovery through the official Firecrawl search API: `FIRECRAWL_API_KEY` in `.env` and
   `search_api_enabled: true` in the settings.
+
+## Version 2 (scout one startup, four checkpoints)
+
+Type a startup name; the tool plans the research, reads public pages through the Compliance Gate, finds facts with a link and a word-for-word quote, scores technology readiness (TRL 1 to 9) and builds a one-page report (PDF, DOCX, PPTX). A person approves at four checkpoints (CP1 plan, CP2 data, CP3 citations, CP4 final). No AI model is used yet.
+- How to run: `docs/v2/how_to_run.md`
+- Data model and storage: `docs/v2/data_model.md`
+- Test plan: `docs/v2/test_plan.md`; team hand-off notes: `docs/v2/parth_handoff.md`
+

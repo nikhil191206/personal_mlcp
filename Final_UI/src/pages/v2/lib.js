@@ -29,3 +29,11 @@ export const label = (f) => f.replaceAll("_", " ").replace(/^./, (c) => c.toUppe
 /** The name saved in this browser, used as the person who decided. */
 export const getBy = () => { try { return localStorage.getItem("scout-by") || ""; } catch { return ""; } };
 export const setBy = (v) => { try { localStorage.setItem("scout-by", v); } catch { /* ignore */ } };
+
+/** Hours a job has been waiting since its last change (0 when unknown). */
+export const hoursWaiting = (job) => { const t = Date.parse(job.updated_at || ""); return Number.isNaN(t) ? 0 : Math.max(0, (Date.now() - t) / 3600000); };
+export const waitText = (h) => (h < 1 ? "waiting less than 1 h" : h < 48 ? `waiting ${Math.floor(h)} h` : `waiting ${Math.floor(h / 24)} days`);
+/** The website part of an address, for "this blocks every page on …". */
+export const siteName = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url || ""; } };
+export const FILTERS = [["all", "All"], ["waiting", "Waiting for me"], ["running", "Running"], ["done", "Done"], ["failed", "Stopped"]];
+export const matchFilter = (job, f) => f === "all" || (f === "waiting" && !!WAITING[job.status]) || (f === "running" && WORKING.includes(job.status)) || (f === "done" && job.status === "DONE") || (f === "failed" && job.status === "FAILED");

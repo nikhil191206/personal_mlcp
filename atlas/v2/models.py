@@ -115,3 +115,4 @@ class Job(BaseModel):
     error: Optional[str] = None
     step: Optional[PhaseName] = None
     feedback: Optional[str] = None
+    notices: list[str] = Field(default_factory=list)  # plain-words messages for the reviewer (blocked, slow, skipped)
