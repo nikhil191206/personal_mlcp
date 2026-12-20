@@ -2,9 +2,11 @@
 
 Two places, in this order:
 1. the logo copied from the company's own website when its profile was read (companies/<run>/index.json, stored_path);
-2. a logo file the team placed in config/company_logos/<company-id>.png (or .jpg, .jpeg, .gif).
-Only images both report builders can draw are returned (PNG, JPEG, GIF; usable_logo drops the rest). A company without
-a logo gets none: nothing is invented and no website is contacted here.
+2. the ONE logo folder of the project, Final_UI/src/logos/<company-id>.png (or .jpg, .jpeg, .gif). The website shows the
+   same files, so a logo added there appears on the site and in every report.
+Only images both report builders can draw are returned (PNG, JPEG, GIF; usable_logo drops the rest, SVG included).
+A company without a logo gets none here; the Version 2 report then prints the company name as a wordmark
+(atlas/v2/report.py). Nothing is invented and no website is contacted here.
 """
 from __future__ import annotations
 
@@ -12,7 +14,7 @@ import re
 from pathlib import Path
 from typing import Optional
 
-LOGO_DIR = Path(__file__).resolve().parents[2] / "config" / "company_logos"
+LOGO_DIR = Path(__file__).resolve().parents[2] / "Final_UI" / "src" / "logos"
 EXTENSIONS = ("png", "jpg", "jpeg", "gif")
 
 
@@ -26,7 +28,7 @@ def _usable(data: Optional[bytes]) -> Optional[bytes]:
 
 
 def file_logo(name: str) -> Optional[bytes]:
-    """A logo file the team placed in config/company_logos/, or None."""
+    """A logo file the team placed in the logo folder (Final_UI/src/logos/), or None."""
     cid = _company_id(name)
     for ext in EXTENSIONS:
         path = LOGO_DIR / f"{cid}.{ext}"

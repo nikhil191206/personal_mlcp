@@ -3,6 +3,8 @@ import { useScout } from "../App.jsx";
 import { api } from "../api.js";
 import { byNewest, isClientItem, nice, safeUrl, shortDate, useAsync } from "../lib.js";
 import { Async, Hero, Link, Section } from "../ui.jsx";
+import CompanyMark from "../CompanyMark.jsx";
+import { slugOf } from "../logos.js";
 
 const REASONS = {
   question: "a question", how_to_advice: "advice to the reader", advertising: "promotional language",
@@ -19,6 +21,7 @@ export default function Facts() {
   const saved = useAsync(() => api.facts(), []);
   const [changes, setChanges] = useState({});
   const [view, setView] = useState("all");
+  const [who, setWho] = useState("");
   const [showRejected, setShowRejected] = useState(false);
   const [msg, setMsg] = useState(null);
   useEffect(() => setChanges({}), [saved.data]);
@@ -42,7 +45,8 @@ export default function Facts() {
               {(env) => {
                 const decisions = { ...d.decisions, ...changes };
                 const items = (env?.items || []).filter((i) => !isClientItem(i) && i.key_facts?.length).sort(byNewest);
-                const shown = items.filter((i) => view === "all" || (decisions[i.id] || "") === view).slice(0, 60);
+                const names = [...new Set(items.map((i) => i.company).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+                const shown = items.filter((i) => (!who || i.company === who) && (view === "all" || (decisions[i.id] || "") === view)).slice(0, 60);
                 const n = Object.keys(changes).length;
                 return (
                   <>
@@ -57,6 +61,16 @@ export default function Facts() {
                       <span className="grow" />
                       <button className="btn" disabled={!n} onClick={save}>{n ? `Save ${n} change${n > 1 ? "s" : ""}` : "No changes"}</button>
                     </div>
+                    {names.length > 1 && (
+                      <div className="chips" aria-label="Filter by company">
+                        <button className={`chip ${who === "" ? "on" : ""}`} onClick={() => setWho("")}>All companies</button>
+                        {names.map((n) => (
+                          <button key={n} className={`chip ${who === n ? "on" : ""}`} onClick={() => setWho(who === n ? "" : n)}>
+                            <CompanyMark company={{ company_id: slugOf(n), name: n }} name={n} /> {n}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     {msg?.ok && <div className="banner ok">{msg.ok}</div>}
                     {msg?.error && <div className="banner error">{msg.error}</div>}
                     <div className="list">
@@ -66,7 +80,7 @@ export default function Facts() {
                         return (
                           <article key={i.id} className="row">
                             <div className="row-main">
-                              <div className="meta"><strong>{i.company || "Company not stated"}</strong><span>{nice(i.event_type) || "other"}</span><span>{shortDate(i.published_at)}</span></div>
+                              <div className="meta"><span className="who">{i.company && <CompanyMark company={{ company_id: slugOf(i.company), name: i.company }} name={i.company} />}<strong>{i.company || "Company not stated"}</strong></span><span>{nice(i.event_type) || "other"}</span><span>{shortDate(i.published_at)}</span></div>
                               <p>{i.key_facts[0]}</p>
                               <Link href={safeUrl(i.source_url)}>{i.source_name}</Link>
                               {i.fact_model && (() => {

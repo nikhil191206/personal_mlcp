@@ -192,6 +192,42 @@ def group_logo_png() -> Optional[bytes]:
     return out.getvalue()
 
 
+def wordmark_png(name: str) -> bytes:
+    """The company name as a logo-shaped picture (teal text on white), used when no logo file exists, so the logo place
+    is never empty and never says "Company Logo"."""
+    from PIL import Image, ImageDraw, ImageFont
+    scale, height = 3, 54
+    font = None
+    for face in ("seguisb.ttf", "segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"):
+        try:
+            font = ImageFont.truetype(face, 30 * scale)
+            break
+        except OSError:
+            continue
+    font = font or ImageFont.load_default()
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    left, top, right, bottom = probe.textbbox((0, 0), name, font=font)
+    img = Image.new("RGB", (right - left + 16 * scale, height * scale), "white")
+    ImageDraw.Draw(img).text((8 * scale - left, (height * scale - (bottom - top)) // 2 - top), name, font=font,
+                             fill=tuple(int(TEAL[i:i + 2], 16) for i in (0, 2, 4)))
+    out = BytesIO()
+    img.save(out, "PNG")
+    return out.getvalue()
+
+
+def company_logo(job, report=None) -> bytes:
+    """Always a picture: the report's own logo file, else the logo folder (Final_UI/src/logos), else the name as a wordmark."""
+    own = _image_bytes(_get(report, "logo_path")) if report is not None else None
+    if own:
+        return own
+    try:
+        from atlas.report.logos import file_logo
+        found = file_logo(job.company)
+    except Exception:
+        found = None
+    return found or wordmark_png(job.company)
+
+
 def _image_bytes(path: Optional[str]) -> Optional[bytes]:
     if not path:
         return None
@@ -236,11 +272,13 @@ def _pptx(job) -> bytes:
         return tf
 
     text(0.35, 0.08, 9.5, 0.6, job.company, 28, bold=True, color=title_teal)
-    logo = _image_bytes(_get(report, "logo_path"))
-    if logo:
-        s.shapes.add_picture(BytesIO(logo), Inches(10.9), Inches(0.12), height=Inches(0.55))
-    else:
-        text(10.5, 0.15, 2.5, 0.4, F.PAGE["logo"], 16, italic=True, align=PP_ALIGN.RIGHT)
+    logo = company_logo(job, report)
+    from PIL import Image as _PIL
+    lw, lh = _PIL.open(BytesIO(logo)).size
+    box_w, box_h = 2.4, 0.55   # fits inside the top right corner without touching the title
+    h = min(box_h, box_w * lh / max(lw, 1))
+    w = h * lw / max(lh, 1)
+    s.shapes.add_picture(BytesIO(logo), Inches(13.0 - w), Inches(0.12 + (box_h - h) / 2), width=Inches(w), height=Inches(h))
 
     outer = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.3), Inches(TOP - 0.04),
                                Inches(2 * (LABEL_W + BODY_W) + 0.12), Inches(sum(ROW_H) + 0.08))
@@ -414,13 +452,12 @@ def _pdf(job) -> bytes:
         t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
         return t
 
-    logo = _image_bytes(_get(report, "logo_path"))
-    logo_cell = Paragraph(f'<i>{escape(F.PAGE["logo"])}</i>', ParagraphStyle("LG", parent=base, fontSize=13, alignment=2))
-    if logo:
-        img = Image(BytesIO(logo))
-        ratio = img.imageHeight / float(img.imageWidth or 1)
-        img.drawHeight, img.drawWidth = 1.2 * cm, min(5 * cm, 1.2 * cm / ratio if ratio else 5 * cm)
-        logo_cell = img
+    img = Image(BytesIO(company_logo(job, report)))
+    ratio = img.imageHeight / float(img.imageWidth or 1)
+    img.drawHeight = min(1.2 * cm, 5 * cm * ratio) if ratio else 1.2 * cm
+    img.drawWidth = img.drawHeight / ratio if ratio else 5 * cm
+    img.hAlign = "RIGHT"
+    logo_cell = img
     head = Table([[Paragraph(escape(job.company), title), logo_cell]], colWidths=[frame_w - 6 * cm, 6 * cm])
     head.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ALIGN", (1, 0), (1, 0), "RIGHT")]))
 
@@ -486,6 +523,11 @@ def _docx(job) -> bytes:
     usable = _usable(points)
     doc = Document()
     doc.styles["Normal"].font.size = Pt(10)
+    try:
+        from docx.shared import Cm
+        doc.add_picture(BytesIO(company_logo(job, report)), height=Cm(1.2))
+    except Exception:  # a logo problem must never stop the brief
+        pass
     doc.add_heading(f"{job.company}: primary research brief", level=0)
     doc.add_paragraph(f"Prepared {date.today().isoformat()}. Draft for the Atlas Copco reviewer. "
                       f"Every value below comes from the listed source; \"{F.TO_COMPLETE}\" means no source yet.")

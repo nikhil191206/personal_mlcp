@@ -172,7 +172,7 @@ def write_company_report(run_id: str, company_id: str, fmt: Format, index: Optio
             logo = None
     if not logo:
         from atlas.report.logos import file_logo
-        logo = file_logo(profile.name)   # a logo file the team placed in config/company_logos/
+        logo = file_logo(profile.name)   # a logo file in the logo folder, Final_UI/src/logos/
     data = build_company_report(compute(run_id, profile, items, index.criteria, logo), fmt)
     relative = company_report_path(run_id, company_id, fmt)
     storage.write_bytes(relative, data)

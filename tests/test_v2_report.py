@@ -78,7 +78,9 @@ def test_pptx_one_slide_with_template_parts():
         assert F.BLOCK_LABELS[block] in texts
     for hint in F.BLOCK_ATTACHMENTS.values():
         assert hint in texts
-    assert "TRL scale" in texts and "Picture of the product" in texts and "Company Logo" in texts
+    assert "TRL scale" in texts and "Picture of the product" in texts
+    assert "Company Logo" not in texts  # the logo place always holds a picture (a logo file or the name as a wordmark)
+    assert [sh for sh in prs.slides[0].shapes if sh.shape_type == 13], "no picture for the company logo"
     tables = [sh.table for sh in prs.slides[0].shapes if sh.has_table]
     assert [c.text for c in tables[0].rows[0].cells] == list(F.PAGE["version_columns"])
     links = [r.hyperlink.address for sh in prs.slides[0].shapes if sh.has_text_frame
@@ -137,3 +139,15 @@ def test_group_logo_is_made_visible_on_white():
     from PIL import Image
     img = Image.open(BytesIO(png)).convert("RGBA")
     assert not any(a and r > 235 and g > 235 and b > 235 for r, g, b, a in img.get_flattened_data())
+
+
+def test_the_company_logo_is_a_picture_in_every_format_and_never_the_words_company_logo():
+    from atlas.v2.report import company_logo, wordmark_png
+    job = sample_job()
+    assert company_logo(job).startswith(b"\x89PNG")               # no logo file: the name as a wordmark
+    assert wordmark_png("A Very Long Startup Name Ltd").startswith(b"\x89PNG")
+    pdf = R.export(job, "pdf")
+    assert b"Company Logo" not in pdf and len(pdf) > 5000
+    from docx import Document
+    doc = Document(BytesIO(R.export(job, "docx")))
+    assert len(doc.inline_shapes) >= 1                                # the logo picture is in the brief

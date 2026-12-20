@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useScout } from "../App.jsx";
 import { api } from "../api.js";
@@ -78,7 +78,18 @@ function List({ d, runId }) {
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState(null);
-  const companies = useMemo(() => [...d.index.companies].sort((a, b) => b.item_ids.length - a.item_ids.length), [d]);
+  const [q, setQ] = useState("");
+  const [order, setOrder] = useState("az");          // az = A to Z, facts = most facts first
+  const [letter, setLetter] = useState("");          // "" = all letters
+  const firstLetter = (c) => { const l = c.name.trim().charAt(0).toUpperCase(); return /[A-Z]/.test(l) ? l : "#"; };
+  const all = useMemo(() => [...d.index.companies], [d]);
+  const present = useMemo(() => new Set(all.map(firstLetter)), [all]);
+  const companies = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const hit = (c) => !needle || c.name.toLowerCase().includes(needle) || Object.keys(c.technologies || {}).some((t) => t.toLowerCase().includes(needle));
+    const list = all.filter((c) => hit(c) && (!letter || firstLetter(c) === letter));
+    return list.sort(order === "az" ? (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) : (a, b) => b.item_ids.length - a.item_ids.length);
+  }, [all, q, order, letter]);
 
   const get = async (c, fmt) => {
     setBusy(`${c.company_id}${fmt}`); setError(null);
@@ -90,12 +101,29 @@ function List({ d, runId }) {
   return (
     <>
       {error && <div className="banner error">{error}</div>}
+      <div className="co-tools">
+        <label className="field co-search"><span className="sr-only">Search companies</span>
+          <input className="input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search companies or technology" aria-label="Search companies" /></label>
+        <div className="v2-buttons" role="group" aria-label="Sort">
+          <button className={`btn ${order === "az" ? "" : "btn-outline"}`} onClick={() => setOrder("az")}>A to Z</button>
+          <button className={`btn ${order === "facts" ? "" : "btn-outline"}`} onClick={() => setOrder("facts")}>Most facts</button>
+        </div>
+      </div>
+      <div className="co-letters" role="group" aria-label="Jump to letter">
+        <button className={`co-letter ${letter === "" ? "on" : ""}`} onClick={() => setLetter("")}>All</button>
+        {[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ#"].map((l) => (
+          <button key={l} className={`co-letter ${letter === l ? "on" : ""}`} disabled={!present.has(l)} onClick={() => setLetter(letter === l ? "" : l)}>{l}</button>
+        ))}
+      </div>
+      <p className="muted small">{companies.length} of {all.length} {all.length === 1 ? "company" : "companies"}{q ? ` match “${q}”` : ""}{letter ? ` starting with ${letter}` : ""}</p>
       <div className="list">
-        {companies.map((c) => {
+        {companies.map((c, idx) => {
           const items = c.item_ids.map((id) => d.items[id]).filter(Boolean);
           const isOpen = open === c.company_id;
           return (
-            <article key={c.company_id} id={`company-${c.company_id}`} className="row column">
+            <Fragment key={c.company_id}>
+            {order === "az" && !letter && (idx === 0 || firstLetter(companies[idx - 1]) !== firstLetter(c)) && <h3 className="co-heading">{firstLetter(c)}</h3>}
+            <article id={`company-${c.company_id}`} className="row column">
               <div className="row-top">
                 <Logo company={c} />
                 <div className="row-main">
@@ -124,9 +152,10 @@ function List({ d, runId }) {
                 </div>
               )}
             </article>
+            </Fragment>
           );
         })}
-        {companies.length === 0 && <p className="muted">No companies were found in this run.</p>}
+        {companies.length === 0 && <p className="muted">{all.length === 0 ? "No companies were found in this run." : "No company matches. Clear the search or pick All."}</p>}
       </div>
     </>
   );
