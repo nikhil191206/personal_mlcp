@@ -45,6 +45,12 @@ const post = (path, body) => { wipe(); return request(path, { method: "POST", bo
 
 export const clearCache = wipe;
 
+// Only the blocked-website copies are dropped after a review, so the other pages stay fast.
+const dropBlocked = () => {
+  for (const k of [...cache.keys()]) if (k.startsWith("/api/blocked")) cache.delete(k);
+  try { Object.keys(localStorage).filter((k) => k.startsWith(KEY + "/api/blocked")).forEach((k) => localStorage.removeItem(k)); } catch { /* ignore */ }
+};
+
 export const api = {
   runs: () => cached("/api/runs"),
   run: (id) => cached(`/api/runs/${id}`),
@@ -53,12 +59,13 @@ export const api = {
   sources: () => cached("/api/sources"),
   setSource: (id, value) => post("/api/sources", { id, value }),
   rerun: () => request("/api/rerun"),
-  // The scout's filters (regions, how recent, technologies, types of news, words). Always read fresh. Saving starts a new update.
-  settings: () => request("/api/settings"),
+  // The scout's filters (regions, how recent, technologies, types of news, words). Shown from the saved copy first, then
+  // refreshed in the background. Saving clears the copy and starts a new update.
+  settings: () => cached("/api/settings"),
   saveSettings: (body) => post("/api/settings", body),
   // Blocked websites (read from the saved copy first, like the other pages) and the reviewer's marks.
   blocked: (runId) => cached(runId ? `/api/blocked/${runId}` : "/api/blocked"),
-  reviewBlocked: (storyId, status, by) => post("/api/blocked/review", { story_id: storyId, status, by }),
+  reviewBlocked: async (storyId, status, by) => { const r = await request("/api/blocked/review", { method: "POST", body: JSON.stringify({ story_id: storyId, status, by }) }); dropBlocked(); return r; },
   // Find more sources: never kept in the saved copy, because credits and progress change while you watch.
   searchCredits: () => request("/api/search/credits"),
   shortlist: () => request("/api/sources/shortlist"),

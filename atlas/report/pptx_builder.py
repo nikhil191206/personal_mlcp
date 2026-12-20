@@ -211,8 +211,19 @@ def build_pptx(data: ReportData) -> bytes:
     _picture_or_sentence(s, charts.bar_chart(top, "Items per company (top 10)", "blue", 7.0, 4.6),
                          charts.fallback_sentence("company", top), MARGIN, BODY_TOP, Inches(7.0), Inches(4.6))
     lines = [f"{c}: {', '.join(data.company_events.get(c, []))}" for c, _ in top]
-    _paragraphs(s, Inches(7.8), BODY_TOP, Inches(5.0), BODY_H, ["Event types per company:"] + lines,
-                size=11, max_chars=110)
+    if any(c in data.logos for c, _ in top):   # a Logo column; the picture sits on the row of its company
+        from atlas.report.brief import _logo_size
+        row_h = 0.5
+        _table(s, Inches(7.8), BODY_TOP, [0.9, 4.1], ["Logo", "Company: event types"], [["", t] for t in lines],
+               [0, 100], size=10, row_h=row_h)
+        for r, (c, _n) in enumerate(top, start=1):
+            if c in data.logos:
+                w, h = _logo_size(data.logos[c], 0.8, 0.4)
+                s.shapes.add_picture(BytesIO(data.logos[c]), Inches(7.8 + (0.9 - w) / 2),
+                                     BODY_TOP + Inches(row_h * r + (row_h - h) / 2), Inches(w), Inches(h))
+    else:
+        _paragraphs(s, Inches(7.8), BODY_TOP, Inches(5.0), BODY_H, ["Event types per company:"] + lines,
+                    size=11, max_chars=110)
     _notes(s, data.notes["company"])
 
     # 6. by technology and event type

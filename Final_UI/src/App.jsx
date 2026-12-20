@@ -40,7 +40,7 @@ export default function App() {
   // Switch to another update of the results and remember the choice in this browser.
   const chooseRun = (id) => setRunId(id);
 
-  // Open the requested run, else the newest run with at least 20 items. Newest first, stopping at the first match,
+  // Open the requested run, else the newest run with at least 40 items. Newest first, stopping at the first match,
   // so the site does not download every old run before showing anything.
   useEffect(() => {
     if (!runs.data) return;
@@ -51,7 +51,7 @@ export default function App() {
       let pick = ids.includes(asked) ? asked : null;
       for (const id of pick ? [] : ids) {
         const n = await api.run(id).then((r) => (r.items || []).length).catch(() => 0);
-        if (n >= 20) { pick = id; break; }
+        if (n >= 40) { pick = id; break; }   // the full set; small updates have no company logos
       }
       if (alive) setRunId((cur) => cur || pick || ids[0] || null);
     })();
@@ -62,6 +62,10 @@ export default function App() {
   useEffect(() => {
     if (!runId) return;
     api.facts().catch(() => {}); api.sources().catch(() => {}); api.companies(runId).catch(() => {});
+    api.settings().catch(() => {});   // the Filters page
+    const latest = runs.data?.latest;  // the Filters page shows the newest update's results
+    if (latest && latest !== runId) { api.run(latest).catch(() => {}); api.companies(latest).catch(() => {}); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [runId]);
 
   const envelope = useAsync(() => (runId ? api.run(runId) : Promise.resolve(null)), [runId]);

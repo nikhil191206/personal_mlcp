@@ -7,6 +7,7 @@ const local = {};
 for (const [path, url] of Object.entries(files)) local[path.split("/").pop().replace(/\.[^.]+$/, "")] = url;
 
 export const ownLogo = (id) => local[id] || null;
+export const slugOf = (t) => (t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** One address for a company's logo: the bundled file if there is one, else the one read from its website. */
 export const logoSrc = (company) => (company ? ownLogo(company.company_id) || safeUrl(company.logo?.url) : null);

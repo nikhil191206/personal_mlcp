@@ -5,12 +5,14 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const repo = process.env.ATLAS_REPO ? resolve(process.env.ATLAS_REPO) : resolve(here, "..", "personal_mlcp");
+// The API is in the folder above (this repository), or in a personal_mlcp folder next to Final_UI.
+const found = [resolve(here, ".."), resolve(here, "..", "personal_mlcp")].find((d) => existsSync(join(d, "web", "api", "server.py")));
+const repo = process.env.ATLAS_REPO ? resolve(process.env.ATLAS_REPO) : found || resolve(here, "..");
 const python = [join(repo, ".venv", "Scripts", "python.exe"), join(repo, ".venv", "bin", "python")].find(existsSync);
 const server = join(repo, "web", "api", "server.py");
 
 if (!existsSync(server)) {
-  console.error(`The team's API was not found at ${server}. Set ATLAS_REPO to the personal_mlcp folder.`);
+  console.error(`The team's API was not found at ${server}. Set ATLAS_REPO to the folder that holds web/api/server.py.`);
   process.exit(1);
 }
 const port = process.env.SCOUT_API_PORT || "8790";

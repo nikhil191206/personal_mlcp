@@ -179,6 +179,7 @@ class ReportData:
     scope_lines: list[str]
     summary_sentences: list[str]
     notes: dict[str, str] = field(default_factory=dict)
+    logos: dict[str, bytes] = field(default_factory=dict)  # company name -> logo image (PNG/JPEG/GIF), when we have one
 
     @property
     def empty(self) -> bool:
@@ -477,12 +478,13 @@ def truncate(text: str, limit: int) -> str:
 
 # ---------- entry points (parent2.md section 10) ----------
 
-def build_report(envelope: OutputEnvelope, fmt: Literal["pptx", "pdf"]) -> bytes:
+def build_report(envelope: OutputEnvelope, fmt: Literal["pptx", "pdf"], logos: Optional[dict[str, bytes]] = None) -> bytes:
     """Build the report for one run as PPTX or PDF bytes. Raises PersonalDataError if an item looks
     like it holds personal data, ValueError for an unknown format."""
     if fmt not in ("pptx", "pdf"):
         raise ValueError(f"unknown report format: {fmt!r} (use 'pptx' or 'pdf')")
     data = compute(envelope)
+    data.logos = logos or {}
     if fmt == "pptx":
         from atlas.report.pptx_builder import build_pptx
         return build_pptx(data)
@@ -507,7 +509,9 @@ def write_report(run_id: str, fmt: Literal["pptx", "pdf"]) -> str:
 
     raw = storage.read_json(f"output/poc_{run_id}.json")
     envelope = OutputEnvelope.model_validate(raw)
-    data = build_report(envelope, fmt)
+    from atlas.report.logos import logos_for
+    logos = logos_for(run_id, [c for c, _ in compute(envelope).by_company[:TOP_COMPANIES]])  # logos of the companies shown
+    data = build_report(envelope, fmt, logos)
     relative = report_path(run_id, fmt)
     storage.write_bytes(relative, data)
     return _volume_path(relative)
