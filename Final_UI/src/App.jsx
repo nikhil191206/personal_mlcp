@@ -13,19 +13,23 @@ import Filters from "./pages/Filters.jsx";
 import Companies from "./pages/Companies.jsx";
 import Report from "./pages/Report.jsx";
 import HowItWorks from "./pages/HowItWorks.jsx";
+import Jobs from "./pages/v2/Jobs.jsx";
+import NewScout from "./pages/v2/NewScout.jsx";
+import JobDetail from "./pages/v2/JobDetail.jsx";
 
 const Ctx = createContext(null);
 export const useScout = () => useContext(Ctx);
 
 // The menu, in order. Find sources opens from the Sources page.
 const NAV = [
-  ["/", "Home"], ["/news", "News"], ["/facts", "Facts"], ["/sources", "Sources"], ["/find-sources", "Find sources"], ["/companies", "Companies"], ["/filters", "Filters"],
+  ["/", "Home"], ["/news", "News"], ["/facts", "Facts"], ["/sources", "Sources"], ["/find-sources", "Find sources"], ["/companies", "Companies"], ["/startups", "Startups"], ["/filters", "Filters"],
   ["/report", "Reports"], ["/blocked", "Blocked"], ["/how-it-works", "How it works"],
 ];
 const ROUTES = [
   ["/", Dashboard], ["/news", News], ["/companies", Companies], ["/report", Report], ["/blocked", Blocked],
   ["/facts", Facts], ["/sources", Sources], ["/filters", Filters], ["/find-sources", FindSources],
   ["/how-it-works", HowItWorks],
+  ["/startups", Jobs], ["/startups/new", NewScout], ["/startups/:id", JobDetail],
 ];
 
 export default function App() {

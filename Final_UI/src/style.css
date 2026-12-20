@@ -303,3 +303,23 @@ a.stat:hover { border-top-color: var(--sand); box-shadow: 0 4px 14px rgba(5,78,9
 .search-close { position: absolute; top: 14px; right: 20px; font-size: 15px; font-family: inherit; letter-spacing: .06em; font-weight: 700; text-transform: uppercase; }
 .search-panel > .chips { justify-content: center; }
 .search-panel > .search-filters { justify-content: center; }
+
+
+/* Version 2: scout one startup */
+.v2-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0 0 20px; }
+.v2-steps li { border: 1px solid var(--line); border-top: 4px solid var(--line); background: #fff; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.v2-steps li span { color: var(--muted); font-size: 14px; }
+.v2-steps li.done { border-top-color: var(--teal); }
+.v2-steps li.now, .v2-steps li.wait { border-top-color: var(--sand); }
+.v2-steps li.wait strong { color: var(--teal-dark); }
+.v2-buttons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.v2-decision { margin-top: 28px; }
+.v2-report { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 16px 0 24px; }
+.v2-field { display: block; margin: 8px 0; }
+.v2-field > span { display: block; font-size: 14px; color: var(--muted); }
+.v2-field em { font-style: normal; }
+.tag.red { background: #f7dcd9; color: #7a1a14; }
+.tag.sand { background: #f1e5cd; color: #5a4313; }
+textarea.input, input.input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; width: 100%; background: #fff; color: var(--text); }
+
+.v2-empty { color: #8a8a8a; font-style: italic; }

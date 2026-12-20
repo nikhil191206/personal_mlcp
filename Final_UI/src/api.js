@@ -67,4 +67,13 @@ export const api = {
   report: async (runId, fmt) => (await post(`/api/reports/${runId}/${fmt}`)).blob(),
   companies: (runId) => cached(`/api/companies/${runId}`),
   companyReport: async (runId, id, fmt) => (await post(`/api/companies/${runId}/${id}/report/${fmt}`)).blob(),
+  // Version 2: scout one startup. Never kept in the saved copy, because a job changes while you watch.
+  startups: () => request("/api/v2/jobs"),
+  startup: (id) => request(`/api/v2/jobs/${id}`),
+  newStartup: (body) => request("/api/v2/jobs", { method: "POST", body: JSON.stringify(body) }),
+  newStartups: (body) => request("/api/v2/jobs/batch", { method: "POST", body: JSON.stringify(body) }),
+  decide: (id, body) => request(`/api/v2/jobs/${id}/decision`, { method: "POST", body: JSON.stringify(body) }),
+  retryStartup: (id) => request(`/api/v2/jobs/${id}/retry`, { method: "POST", body: "{}" }),
+  startupFile: async (id, fmt) => (await request(`/api/v2/jobs/${id}/report/${fmt}`, { method: "POST", body: "{}" })).blob(),
+  sourceFamilies: () => request("/api/v2/registry"),
 };

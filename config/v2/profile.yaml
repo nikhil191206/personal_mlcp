@@ -86,7 +86,7 @@ reruns:
 # Reviewer waiting-state reminder schedule while a job sits at AWAITING_CP* / AWAITING_APPROVAL
 reminders:
   enabled: true
-  initial_after_hours: 24
+  initial_after_hours: 12
   repeat_every_hours: 24
   max_reminders: 3
   escalate_after_hours: 72
