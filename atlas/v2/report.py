@@ -29,7 +29,7 @@ from typing import Optional
 
 from atlas.report.build import truncate
 from atlas.v2 import fields as F
-from atlas.v2.review import _get, normalise_value
+from atlas.v2.review import _agree, _get, normalise_value, unused_reasons
 
 ROOT = Path(__file__).resolve().parents[2]
 GROUP_LOGO = ROOT / "Final_UI" / "public" / "atlas-copco-group-logo.png"
@@ -89,19 +89,37 @@ def _best(points: list) -> list:
                                           CONFIDENCE_RANK.get(_get(dp, "confidence"), 3)))
 
 
+MAX_SEVERAL = 3          # distinct values shown for a field that can hold several (investors, products ...)
+
+
+def _distinct_values(field_id: str, mine: list) -> list[str]:
+    """The different values of one field, best first. A value that agrees with an earlier one ("Espoo" and
+    "Espoo, Finland", "1,200" and "1200") is not listed twice; the fuller form of a place is kept."""
+    kept: list[str] = []
+    for dp in mine:
+        value = str(_get(dp, "value"))
+        for i, other in enumerate(kept):
+            if _agree(field_id, value, other):
+                if field_id == "location" and len(value) > len(other):
+                    kept[i] = value
+                break
+        else:
+            kept.append(value)
+    return kept
+
+
 def field_value(field: F.Field, points: list) -> tuple[str, Optional[str]]:
-    """(text, source_url) for one research or links field."""
+    """(text, source_url) for one research or links field.
+    One-value fields (F.SINGLE_VALUE_IDS) with two different values show both, marked "sources disagree".
+    Other fields list up to MAX_SEVERAL different values, best first."""
     mine = _best([dp for dp in points if _get(dp, "field_id") == field.field_id])
     if not mine:
         return F.TO_COMPLETE, None
-    distinct, seen = [], set()
-    for dp in mine:
-        key = normalise_value(_get(dp, "value"))
-        if key not in seen:
-            seen.add(key)
-            distinct.append(str(_get(dp, "value")))
-    conflict = any(_get(dp, "conflict") for dp in mine) or (len(distinct) > 1 and field.type != "list")
-    text = (" / ".join(distinct) + CONFLICT_MARK) if conflict else "; ".join(distinct)
+    distinct = _distinct_values(field.field_id, mine)
+    if F.is_single_value(field.field_id):
+        text = " / ".join(distinct) + (CONFLICT_MARK if len(distinct) > 1 else "")
+    else:
+        text = "; ".join(distinct[:MAX_SEVERAL])
     return text, _get(mine[0], "source_url")
 
 
@@ -134,6 +152,12 @@ def build(job):
 
 
 # ---------- page model shared by the PPTX and PDF ----------
+
+def _title_pt(company: str) -> int:
+    """Title size that keeps the company name on one line of the 9.5 inch title box: 28 pt up to 44 characters,
+    then smaller (never below 14 pt)."""
+    return 28 if len(company) <= 44 else max(14, int(28 * 44 / len(company)))
+
 
 def _lines_needed(text: str, width_in: float) -> int:
     return max(1, math.ceil(len(text) / max(1.0, width_in * CHARS_PER_INCH)))
@@ -231,7 +255,7 @@ def _pptx(job) -> bytes:
             r.font.color.rgb = color
         return tf
 
-    text(0.35, 0.08, 9.5, 0.6, job.company, 28, bold=True, color=title_teal)
+    text(0.35, 0.08, 9.5, 0.6, job.company, _title_pt(job.company), bold=True, color=title_teal)
     logo = _image_bytes(_get(report, "logo_path"))
     if logo:
         s.shapes.add_picture(BytesIO(logo), Inches(10.9), Inches(0.12), height=Inches(0.55))
@@ -512,6 +536,15 @@ def _docx(job) -> bytes:
                               f"({_get(dp, 'source_url')})", style="List Bullet")
     else:
         doc.add_paragraph("No conflicting values.")
+
+    doc.add_heading("Points not used", level=1)
+    skipped = unused_reasons(points)
+    if skipped:
+        for item in skipped:
+            doc.add_paragraph(f"{SHORT.get(item['field_id'], item['field_id'])}: {item['reason']} "
+                              f"({item['source_url']})", style="List Bullet")
+    else:
+        doc.add_paragraph("None. Every data point is used.")
 
     doc.add_heading("Sources", level=1)
     table = doc.add_table(rows=1, cols=5)

@@ -137,3 +137,100 @@ def test_group_logo_is_made_visible_on_white():
     from PIL import Image
     img = Image.open(BytesIO(png)).convert("RGBA")
     assert not any(a and r > 235 and g > 235 and b > 235 for r, g, b, a in img.get_flattened_data())
+
+
+# ---------- next stage: many filled fields, several values, long names ----------
+
+def _p(field_id, value, url="https://a.example.org/x", **kw):
+    return dp(field_id, value, url, f"{value} quote", confidence=kw.pop("confidence", "medium"),
+              domain_status="new", citation="pending", **kw)
+
+
+def test_a_field_that_can_hold_several_values_lists_them_without_a_conflict_mark():
+    points = [_p("investors", "Alpha Ventures"), _p("investors", "Beta Capital", "https://b.example.net/y"),
+              _p("operating_conditions", "700 bar"), _p("operating_conditions", "40 to 70 °C"),
+              _p("investment", "EUR 8.5 million"), _p("investment", "EUR 12 million", "https://b.example.net/y")]
+    values = R.build_parts(points, None)["values"]
+    assert values["investors"] == "Alpha Ventures; Beta Capital"
+    assert values["operating_conditions"] == "700 bar; 40 to 70 °C"
+    assert values["investment"] == "EUR 8.5 million; EUR 12 million"
+    assert R.CONFLICT_MARK not in "".join(values.values())
+
+
+def test_at_most_three_values_are_listed_for_a_multi_value_field():
+    points = [_p("materials", f"material {i}") for i in range(6)]
+    assert R.build_parts(points, None)["values"]["materials"] == "material 0; material 1; material 2"
+
+
+def test_a_place_and_its_fuller_form_are_listed_once_and_two_places_disagree():
+    same = [_p("location", "Cambridge, Massachusetts"), _p("location", "Cambridge, Massachusetts, USA", "https://b.example.net/y")]
+    assert R.build_parts(same, None)["values"]["location"] == "Cambridge, Massachusetts, USA"
+    other = [_p("location", "Cambridge, UK"), _p("location", "Cambridge, Massachusetts", "https://b.example.net/y")]
+    assert R.build_parts(other, None)["values"]["location"] == "Cambridge, UK / Cambridge, Massachusetts" + R.CONFLICT_MARK
+
+
+def test_docx_lists_points_not_used_with_the_reason_but_not_their_values():
+    docx = pytest.importorskip("docx")
+    doc = docx.Document(BytesIO(R.export(_job_with_report(), "docx")))
+    text = "\n".join(p.text for p in doc.paragraphs)
+    assert "Points not used" in text
+    assert "blocked site (https://blocked.example.net/x)" in text
+    assert "rejected citation (https://rumours.example.net/x)" in text
+
+
+def test_docx_keeps_the_full_value_that_the_page_cuts():
+    docx = pytest.importorskip("docx")
+    job = _job_with_report()
+    long_value = "a very long operating description " * 12
+    job.data_points = job.data_points + [dp("materials", long_value.strip(), f"{SITE}/m", "quote")]
+    job.report = types.SimpleNamespace(**R.build_parts(job.data_points, job.assessment, today="2026-12-21"))
+    cells = " ".join(c.text for t in docx.Document(BytesIO(R.export(job, "docx"))).tables for r in t.rows for c in r.cells)
+    assert long_value.strip() in cells
+    assert _pdf_pages(R.export(job, "pdf")) == 1
+
+
+def _extracted_job(startup_index, keep=None):
+    from atlas.v2 import assess as A
+    from atlas.v2 import extract as X
+    from atlas.v2 import review as V
+    from tests.fixtures.v2_pages import load_startups
+    s = load_startups()[startup_index]
+    points = X.extract_points(s["company"], s["documents"], s["website"], lambda q: False)
+    if keep is not None:
+        points = [p for p in points if p["field_id"] in keep]
+    points = V.review_points(points, s["website"], status=lambda url: "new")
+    job = types.SimpleNamespace(job_id="job_x", company=s["company"], website=s["website"], focus=None,
+                                data_points=points, documents=[], report=None)
+    job.assessment = types.SimpleNamespace(**A.assess_parts(points, s["website"]))
+    job.report = types.SimpleNamespace(**R.build_parts(points, job.assessment, today="2026-12-21"))
+    return job
+
+
+@pytest.mark.parametrize("index, keep", [(0, None), (3, None), (4, {"location", "founded", "employees"}), (4, set())])
+def test_reports_from_extracted_runs_fit_one_page_in_every_format(index, keep):
+    docx = pytest.importorskip("docx")
+    job = _extracted_job(index, keep)
+    assert _pdf_pages(R.export(job, "pdf")) == 1
+    from pptx import Presentation
+    prs = Presentation(BytesIO(R.export(job, "pptx")))
+    assert len(prs.slides) == 1
+    right, bottom = prs.slide_width, prs.slide_height
+    for shape in prs.slides[0].shapes:                     # nothing runs off the slide
+        assert shape.left >= 0 and shape.top >= 0 and shape.left + shape.width <= right + 10
+        assert shape.top + shape.height <= bottom + 10
+    assert docx.Document(BytesIO(R.export(job, "docx"))).tables
+
+
+def test_report_from_a_full_run_has_many_filled_fields_and_to_complete_for_the_rest():
+    values = _extracted_job(0).report.values
+    filled = [f for f, v in values.items() if v != F.TO_COMPLETE]
+    assert len(filled) >= 20
+    assert values["location"] == "Eindhoven, the Netherlands" and values["ceo"] == values["contact"] == F.TO_COMPLETE
+    assert values["production_capacity"] == F.TO_COMPLETE         # only a planned capacity in the text
+    assert values["competitors"] == F.TO_COMPLETE
+
+
+def test_a_long_company_name_gets_a_smaller_title_on_the_slide():
+    assert R._title_pt("Kelvora Compression B.V.") == 28
+    assert R._title_pt("Stress Test Company With A Very Long Name Holdings B.V.") < 28
+    assert R._title_pt("X" * 200) == 14

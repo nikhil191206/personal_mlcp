@@ -200,3 +200,13 @@ def template_lines(block: str) -> list[str]:
 def research_field_ids() -> list[str]:
     """Fields the planner should look for in sources: filled by research or links, and not personal data."""
     return [f.field_id for f in FIELDS if f.filled_by in ("research", "links") and not f.personal]
+
+
+# Fields with one true current value. Two different values in two sources is a conflict only for these.
+# Every other research field can hold several correct values (several investors, products, operating limits,
+# funding rounds over time), so different values there are listed together, not flagged.
+SINGLE_VALUE_IDS: frozenset[str] = frozenset({"location", "founded", "employees", "patent_count", "website"})
+
+
+def is_single_value(field_id: str) -> bool:
+    return field_id in SINGLE_VALUE_IDS
