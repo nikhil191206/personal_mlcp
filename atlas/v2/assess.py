@@ -107,34 +107,68 @@ def score_trl(points: list, website: Optional[str], rules: dict[int, dict]) -> t
                   f"TRL is {F.TO_COMPLETE} until sources show it.")
 
 
-def _values(points: list, field_id: str) -> list[str]:
+def _facts(points: list, field_id: str, limit: int = 3) -> list[tuple[str, str]]:
+    """(value, source link) pairs of one field, each value once, best sources first (the company's website last
+    is not assumed: the order of the points is kept)."""
     seen, out = set(), []
     for dp in points:
         if _get(dp, "field_id") == field_id and _get(dp, "value"):
             key = normalise_value(_get(dp, "value"))
             if key not in seen:
                 seen.add(key)
-                out.append(str(_get(dp, "value")))
-    return out
+                out.append((str(_get(dp, "value")), str(_get(dp, "source_url") or "")))
+    return out[:limit]
 
 
-def draft_answers(points: list, trl: Optional[int], trl_meaning: str = "") -> dict[str, str]:
+def _values(points: list, field_id: str) -> list[str]:
+    return [value for value, _ in _facts(points, field_id, limit=99)]
+
+
+def _with_links(facts: list[tuple[str, str]]) -> str:
+    return "; ".join(f"{value} ({url})" if url else value for value, url in facts)
+
+
+DRAFT = "Draft: "
+
+
+def trl_sources(points: list, level: Optional[int], rules: dict[int, dict]) -> list[str]:
+    """Addresses of the data points that match a TRL level's keywords, each once."""
+    if level is None:
+        return []
+    rule = rules[level]
+    urls: list[str] = []
+    for dp in points:
+        quote = _get(dp, "quote")
+        if _has_phrase(rule["keywords"], quote) and not _has_phrase(rule["negative"], quote):
+            url = _get(dp, "source_url")
+            if url and url not in urls:
+                urls.append(url)
+    return urls
+
+
+def draft_answers(points: list, trl: Optional[int], trl_meaning: str = "",
+                  trl_urls: Optional[list[str]] = None) -> dict[str, str]:
     """Draft text for every assessment and value field, from data points only; the rest is to complete.
-    Without an approved model only plain restatements of collected values are possible."""
+    Without an approved model only plain restatements of collected facts are possible. Every written answer starts
+    with "Draft:" and names the links its facts come from; Atlas Copco decides who writes the final answer."""
     answers = {f.field_id: F.TO_COMPLETE for f in F.FIELDS if f.filled_by == "assessment"}
-    advantages = []
-    for fid, label in (("efficiency", "Stated efficiency"), ("lifetime", "Stated lifetime"),
-                       ("operating_conditions", "Stated operating range")):
-        vals = _values(points, fid)
-        if vals:
-            advantages.append(f"{label}: {'; '.join(vals)}")
-    if advantages:
-        answers["advantages"] = ". ".join(advantages) + " (from sources; Atlas Copco to judge)."
+    parts = []
+    for fid, label in (("efficiency", "efficiency"), ("lifetime", "lifetime"),
+                       ("operating_conditions", "operating range"), ("maintenance", "maintenance")):
+        facts = _facts(points, fid)
+        if facts:
+            parts.append(f"{label} {_with_links(facts)}")
+    if parts:
+        answers["advantages"] = (DRAFT + "the sources state " + "; ".join(parts) +
+                                 ". These are the company's own figures. Atlas Copco has to judge if they are an advantage.")
     if trl is not None:
-        answers["maturity"] = f"TRL {trl}: {trl_meaning}. See the TRL reason for the evidence."
-    looking = _values(points, "looking_for")
+        where = f" Evidence: {', '.join(trl_urls[:3])}." if trl_urls else ""
+        answers["maturity"] = (DRAFT + f"TRL {trl} ({trl_meaning}).{where} The TRL reason has the quotes. "
+                               "Atlas Copco has to confirm the level.")
+    looking = _facts(points, "looking_for")
     if looking:
-        answers["collaboration_view"] = "The company states it is looking for: " + "; ".join(looking) + "."
+        answers["collaboration_view"] = (DRAFT + "the company says it is looking for " + _with_links(looking) +
+                                         ". Atlas Copco has to judge what this means for a collaboration.")
     return answers
 
 
@@ -144,7 +178,8 @@ def assess_parts(points: list, website: Optional[str] = None, feedback: Optional
     evidence = usable_evidence(points, feedback)
     trl, reason = score_trl(evidence, website, rules)
     meaning = rules[trl]["meaning"] if trl else ""
-    return {"answers": draft_answers(evidence, trl, meaning), "trl": trl, "trl_reason": reason, "is_draft": True}
+    answers = draft_answers(evidence, trl, meaning, trl_sources(evidence, trl, rules))
+    return {"answers": answers, "trl": trl, "trl_reason": reason, "is_draft": True}
 
 
 def assess(job, feedback: Optional[str] = None):

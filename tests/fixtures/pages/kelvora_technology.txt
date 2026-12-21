@@ -1,0 +1,3 @@
+URL: https://www.kelvora.example/technology
+SAMPLE TEXT: invented for tests. The company, numbers and names are made up and not copied from any website.
+HyPress works by compressing hydrogen electrochemically across a proton exchange membrane. It has no moving parts and is maintenance-free between scheduled stack replacements. Electrochemical efficiency of 90 to 95% is reached at full load. The stack uses a platinum catalyst on a carbon support. It operates at pressures up to 700 bar and temperatures of 40 to 70 °C. Design life of 60,000 hours is expected for the stack. The system price is €450,000 per unit. Operating costs of €12,000 per year are expected including electricity. A service interval of 8000 hours applies.
