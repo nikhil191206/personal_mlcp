@@ -56,7 +56,7 @@ def _search(job: Job, profile: Profile, refused: set[str]) -> list[Document]:
     docs = []
     for q in queries:
         try:
-            for r in search_provider.firecrawl_search(q, key, limit=5):
+            for r in search_provider.firecrawl_search(q, key, limit=profile.search_results_per_call):
                 if family(r["url"]) not in refused:
                     docs.append(_doc(r["url"], r.get("title") or "", "search"))
         except Exception:
@@ -126,5 +126,6 @@ def collect(job: Job, feedback: Optional[str] = None, *, scout: Optional[Callabl
     if reader is None and scout is None:  # real run: read the pages (tests pass their own reader or none)
         from atlas.v2.reader import read_pages
         job.notices = _empty_channels(job, ch, docs, found)
-        reader = lambda d: read_pages(d, registry, notices=job.notices)  # noqa: E731
+        reader = lambda d: read_pages(d, registry, notices=job.notices, max_docs=profile.max_documents,
+                                      own_pages=max(0, profile.max_pages_per_domain - 1))  # noqa: E731
     return reader(docs) if reader else docs

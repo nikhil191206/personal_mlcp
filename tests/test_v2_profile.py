@@ -23,3 +23,15 @@ def test_cp4_cannot_be_switched_off_and_bad_values_are_refused():
         Profile(checkpoints={"CP1": "maybe"})
     with pytest.raises(ValueError):
         Profile(auto_confidence="low")
+
+
+def test_the_profile_file_limits_and_trade_feed_switch_are_used(tmp_path):
+    """Parth's gaps: trade_rss_feeds switches the stored items, and the search / page limits come from the file."""
+    f = tmp_path / "p.yaml"
+    f.write_text("schema_version: '1.0'\nchannels:\n  trade_rss_feeds: {enabled: false}\n  company_website: {enabled: true}\n"
+                 "search:\n  max_results_per_search_call: 7\n  max_documents_per_job: 12\n  max_pages_per_domain: 3\n", encoding="utf-8")
+    p = load_profile(str(f))
+    assert p.channels["stored_items"] is False and p.channels["own_site"] is True
+    assert (p.search_results_per_call, p.max_documents, p.max_pages_per_domain) == (7, 12, 3)
+    shipped = load_profile()
+    assert shipped.max_documents == 25 and shipped.max_pages_per_domain == 4 and shipped.search_results_per_call == 10

@@ -19,6 +19,9 @@ class Profile(BaseModel):
     max_reruns: int = 3
     reminder_hours: float = 12
     search_calls_per_job: int = 2
+    search_results_per_call: int = 5
+    max_documents: int = 10
+    max_pages_per_domain: int = 4     # one listed page plus up to three more from the same site
     channels: dict[str, bool] = Field(default_factory=lambda: {
         "stored_items": True, "sec_edgar": True, "news_mentions": True, "own_site": True, "search": False})
     reviewers: list[str] = Field(default_factory=list)
@@ -86,7 +89,14 @@ def _flatten(d: dict) -> dict:
     se = d.get("search") or {}
     if "max_search_calls_per_job" in se:
         out["search_calls_per_job"] = se["max_search_calls_per_job"]
-    names = {"company_website": "own_site", "sec_edgar": "sec_edgar", "gdelt": "news_mentions", "web_search": "search"}
+    if "max_results_per_search_call" in se:
+        out["search_results_per_call"] = se["max_results_per_search_call"]
+    if "max_documents_per_job" in se:
+        out["max_documents"] = se["max_documents_per_job"]
+    if "max_pages_per_domain" in se:
+        out["max_pages_per_domain"] = se["max_pages_per_domain"]
+    names = {"company_website": "own_site", "sec_edgar": "sec_edgar", "gdelt": "news_mentions", "web_search": "search",
+             "trade_rss_feeds": "stored_items"}
     chans = {"stored_items": True}
     for k, v in (d.get("channels") or {}).items():
         if k in names and isinstance(v, dict) and not v.get("prohibited"):

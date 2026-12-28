@@ -113,7 +113,8 @@ def _read_site(host: str, docs: list[Document], registry: Registry, gate, own_pa
 
 
 def read_pages(docs: list[Document], registry: Optional[Registry] = None, *, gate=None, max_docs: int = MAX_DOCS,
-               notices: Optional[list[str]] = None, workers: int = WORKERS) -> list[Document]:
+               notices: Optional[list[str]] = None, workers: int = WORKERS,
+               own_pages: int = OWN_SITE_PAGES) -> list[Document]:
     """Read the text of up to max_docs documents (in place) and return the list, own-site extras included.
     Different sites are read at the same time; one site is read one page after the other, with the polite wait.
     A page that cannot be read keeps text "" and a plain-words line is added to `notices`."""
@@ -129,7 +130,7 @@ def read_pages(docs: list[Document], registry: Optional[Registry] = None, *, gat
     if not groups:
         return docs
     with ThreadPoolExecutor(max_workers=max(1, min(workers, len(groups)))) as pool:
-        results = list(pool.map(lambda kv: _read_site(kv[0], kv[1], registry, gate, OWN_SITE_PAGES), groups.items()))
+        results = list(pool.map(lambda kv: _read_site(kv[0], kv[1], registry, gate, own_pages), groups.items()))
     extra = [d for ex, _ in results for d in ex]
     if notices is not None:
         notices.extend(n for _, ns in results for n in ns)
