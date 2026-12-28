@@ -272,7 +272,9 @@ def test_02c_reject_cp3_reruns_only_assess_and_review():
     assert calls["assess"] == [None, "drop tradejournal.invalid"]
     assert calls["review"] == [None, "drop tradejournal.invalid"]
     assert calls["build"] == []
-    assert all("tradejournal.invalid" not in p.source_url for p in persisted.data_points)
+    # next stage review rule (Sachi): nothing is dropped; points from the rejected site stay visible, marked low
+    dropped = [p for p in persisted.data_points if "tradejournal.invalid" in p.source_url]
+    assert all(p.confidence == "low" and not p.conflict for p in dropped)
     assert persisted.iterations == {"assess": 1}
 
 
@@ -576,7 +578,9 @@ def test_12_blocked_and_refused_sites_never_enter_documents_or_points():
          "citation": "pending", "domain_status": "new"},
     ]
     reviewed = review.review_points(pts, OWN_SITE, status=reg.status)
-    assert [p["value"] for p in reviewed] == ["38"]
+    # next stage review rule (Sachi): the blocked point is kept visible but marked blocked, low, and never used
+    assert {p["value"]: p["domain_status"] for p in reviewed} == {"999": "blocked", "38": "new"}
+    assert [p["confidence"] for p in reviewed if p["value"] == "999"] == ["low"]
     built = report.build_parts(reviewed)
     assert built["values"]["employees"] == "38"
     assert built["values"]["ceo"] == F.TO_COMPLETE and built["values"]["contact"] == F.TO_COMPLETE
