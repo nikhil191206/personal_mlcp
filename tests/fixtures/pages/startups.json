@@ -1,0 +1,15 @@
+{
+  "note": "Sample startups are invented (see the first lines of each .txt). Replace or add real startups with tools/v2_extract_run.py --save-fixtures, then write the correct values by hand in 'expected'.",
+  "startups": [
+    {"company": "Kelvora Compression B.V.", "website": "https://www.kelvora.example",
+     "files": ["kelvora_about.txt", "kelvora_technology.txt"]},
+    {"company": "Brinecell Energy Ltd", "website": "https://www.brinecell.example",
+     "files": ["brinecell_home.txt", "brinecell_news.txt"]},
+    {"company": "Vaporsorb Systems K.K.", "website": "https://www.vaporsorb.example",
+     "files": ["vaporsorb_company.txt"]},
+    {"company": "Hydrion Separations Inc.", "website": "https://www.hydrion.example",
+     "files": ["hydrion_about.txt", "hydrion_news.txt"]},
+    {"company": "Metahyd GmbH", "website": "https://www.metahyd.example",
+     "files": ["metahyd_en.txt"]}
+  ]
+}

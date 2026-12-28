@@ -1,0 +1,66 @@
+{
+  "note": "Correct values checked by hand against each startup's page texts. A value found by the rules that is not listed here counts as wrong in docs/v2/extraction_results.md.",
+  "Kelvora Compression B.V.": {
+    "location": ["Eindhoven, the Netherlands"], "founded": ["2017"], "company_type": ["spin-off"], "employees": ["64"],
+    "patent_count": ["11"], "investment": ["€8.5 million", "€12 million"], "investment_phase": ["Series A"],
+    "investors": ["Northwind Ventures, Delta Climate Fund and Hexa Capital"],
+    "main_product": ["the HyPress 700, a solid-state electrochemical hydrogen compressor"],
+    "other_products": ["purification modules, hydrogen dryers and service contracts"],
+    "target_market": ["industrial gas, refuelling station and steel industries"],
+    "customers": ["Lindgren Gases, Portside Hydrogen and Nordic Steelworks"],
+    "products_in_operation": ["Eleven units"],
+    "looking_for": ["looking for pilot partners in the chemical industry and for strategic investors"],
+    "website": ["https://www.kelvora.example"],
+    "operating_principle": ["compressing hydrogen electrochemically across a proton exchange membrane"],
+    "maintenance": ["no moving parts", "maintenance-free", "service interval of 8000 hours"],
+    "efficiency": ["90 to 95%"], "materials": ["platinum catalyst on a carbon support"],
+    "operating_conditions": ["700 bar", "40 to 70 °C"], "lifetime": ["60,000 hours"],
+    "product_cost": ["€450,000 per unit"], "running_cost": ["€12,000 per year"]
+  },
+  "Brinecell Energy Ltd": {
+    "location": ["Leamington Spa, Warwickshire, UK"], "founded": ["2014"], "company_type": ["privately held"],
+    "employees": ["38", "40"], "investment": ["£2.5 million"],
+    "main_product": ["the BrineCAES 50, a 50 MW salt-cavern compressed air energy storage plant"],
+    "target_market": ["electricity grid operators and utilities in Great Britain and Germany"],
+    "products_in_operation": ["Two demonstration units"],
+    "looking_for": ["seeking investment for the first plant and offtake partners"],
+    "efficiency": ["65%"], "lifetime": ["40 years"], "website": ["https://www.brinecell.example"]
+  },
+  "Vaporsorb Systems K.K.": {
+    "location": ["Osaka, Japan"], "founded": ["2009"], "company_type": ["listed on the Tokyo Stock Exchange"],
+    "employees": ["47"], "revenue": ["¥1.2 billion"], "patent_count": ["23"],
+    "main_product": ["adsorption chillers and heat pumps",
+                     "the VS-30, an adsorption chiller with a cooling capacity of 30 kW"],
+    "other_products": ["the VS-100 and VS-250 chillers and control software"],
+    "target_market": ["data centres, chemical plants and district heating operators"],
+    "customers": ["Kansai Energy Services and Harbor District Heating"],
+    "production_capacity": ["120 units per year"], "materials": ["water as refrigerant and zeolite as adsorbent"],
+    "operating_conditions": ["60 to 90 °C"], "efficiency": ["COP of 0.6"], "lifetime": ["20 years"],
+    "website": ["https://www.vaporsorb.example"]
+  },
+  "Hydrion Separations Inc.": {
+    "location": ["Cambridge, Massachusetts, USA", "Cambridge, Massachusetts"], "founded": ["2019"],
+    "employees": ["52"], "investment": ["$14 million"], "investment_phase": ["Series A"],
+    "investors": ["Breakthrough Capital and Greenline Partners"], "patent_count": ["9"],
+    "main_product": ["the Gemini-1, a solid-state hydrogen separation and compression module"],
+    "target_market": ["refineries, ammonia plants and hydrogen producers"], "products_in_operation": ["4 pilot units"],
+    "looking_for": ["Looking for refinery partners and strategic investors"], "efficiency": ["85%"],
+    "operating_conditions": ["5 to 30 bar", "80 to 120 °C"], "product_cost": ["$180,000 per unit"],
+    "maintenance": ["serviced every 12 months"], "materials": ["palladium alloy on a ceramic support"],
+    "lifetime": ["10 years"], "website": ["https://www.hydrion.example"]
+  },
+  "Metahyd GmbH": {
+    "location": ["Basel, Switzerland"], "founded": ["2016"], "company_type": ["spin-off"], "employees": ["29"],
+    "patent_count": ["6"], "main_product": ["the HydroPack, a metal hydride hydrogen compressor"],
+    "operating_principle": ["absorbing hydrogen at low pressure and releasing it at high pressure when heated"],
+    "materials": ["titanium and iron"], "maintenance": ["no moving parts"], "operating_conditions": ["1 to 200 bar"],
+    "lifetime": ["20,000 cycles"],
+    "looking_for": ["looking for strategic partners among compressor manufacturers"],
+    "website": ["https://www.metahyd.example"]
+  },
+  "traps": {
+    "note": "Values that must never be extracted from these pages (a sector figure, a rival, a list of countries, a planned capacity, pending patents).",
+    "never": {"employees": ["5000", "300"], "founded": ["1999"], "location": ["UK, Germany", "Warwickshire", "UK, Germany an"],
+              "patent_count": ["7"], "production_capacity": ["300 units per year"], "investment": ["$40 million"]}
+  }
+}

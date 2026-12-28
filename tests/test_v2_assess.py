@@ -36,7 +36,8 @@ def test_highest_supported_level_wins(rules):
     out = A.assess_parts(pts, SITE, rules_path=rules)
     assert out["trl"] == 7 and out["is_draft"] is True
     assert "TRL 7 (Meaning 7)" in out["trl_reason"] and "news.example.org" in out["trl_reason"]
-    assert out["answers"]["maturity"].startswith("TRL 7: Meaning 7")
+    maturity = out["answers"]["maturity"]
+    assert maturity.startswith("Draft: TRL 7 (Meaning 7)") and "https://news.example.org/a" in maturity
 
 
 def test_level_7_needs_two_sites_and_one_independent(rules):
@@ -93,3 +94,54 @@ def test_parths_draft_file_loads_when_present():
         pytest.skip("config/v2/trl.yaml not merged yet")
     rules = A.load_trl_rules()
     assert sorted(rules) == list(range(1, 10))
+
+
+def test_every_written_answer_is_marked_draft_and_carries_its_links(rules):
+    pts = [dp("efficiency", "90 to 95%", f"{SITE}/t", "Efficiency is 90 to 95%."),
+           dp("lifetime", "25 years", "https://news.example.org/l", "A design life of 25 years."),
+           dp("looking_for", "pilot partners", f"{SITE}/t", "We are looking for pilot partners.")]
+    answers = A.assess_parts(pts, SITE, rules_path=rules)["answers"]
+    written = {k: v for k, v in answers.items() if v != F.TO_COMPLETE}
+    assert set(written) == {"advantages", "collaboration_view"}
+    assert all(v.startswith("Draft: ") for v in written.values())
+    assert f"90 to 95% ({SITE}/t)" in answers["advantages"] and "25 years (https://news.example.org/l)" in answers["advantages"]
+    assert f"pilot partners ({SITE}/t)" in answers["collaboration_view"]
+    assert "Atlas Copco has to" in answers["advantages"]          # the judgement is not made here
+
+
+def test_a_value_without_a_link_is_still_written_but_a_rejected_one_is_not(rules):
+    pts = [dp("efficiency", "70%", "", "Efficiency is 70%."),
+           dp("lifetime", "25 years", "https://x.example.org/l", "Life of 25 years.", citation="rejected")]
+    answers = A.assess_parts(pts, SITE, rules_path=rules)["answers"]
+    assert "efficiency 70%." in answers["advantages"] and "25 years" not in answers["advantages"]
+
+
+# ---------- Parth's three manual examples (config/v2/trl.yaml) ----------
+
+def _manual_examples():
+    import json
+    import yaml
+    if not A.TRL_RULES.exists():
+        return []
+    data = yaml.safe_load(A.TRL_RULES.read_text(encoding="utf-8")) or {}
+    out = []
+    for ex in data.get("manual_validation_examples") or []:
+        evidence = ex["observed_evidence"]
+        evidence = json.loads(evidence) if isinstance(evidence, str) else evidence
+        out.append((ex["company"], ex["official_website"], ex["assessed_trl"], evidence))
+    return out
+
+
+@pytest.mark.parametrize("company, website, manual, evidence", _manual_examples() or [("none", "", 0, [])])
+def test_rules_never_rate_above_the_manual_example_and_carnot_matches(company, website, manual, evidence):
+    """Scored on the manual claims as if they were quotes. The rules must not over-rate any example. Carnot has
+    one agreeing level; REJOOL and Hydrostor give None because their evidence is from their own site only (levels
+    7 to 9 need an independent source) and Hydrostor's wording hits no keyword: see docs/v2/extraction_results.md."""
+    if not manual:
+        pytest.skip("config/v2/trl.yaml has no manual_validation_examples")
+    points = [{"field_id": "maturity", "value": "x", "source_url": e["source_url"], "quote": e["claim"],
+               "citation": "pending", "domain_status": "new"} for e in evidence]
+    trl, _ = A.score_trl(points, website, A.load_trl_rules())
+    assert trl is None or trl <= manual
+    if company.startswith("Carnot"):
+        assert trl == manual == 6

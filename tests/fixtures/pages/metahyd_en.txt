@@ -1,0 +1,3 @@
+URL: https://www.metahyd.example/en
+SAMPLE TEXT: invented for tests. The company, numbers and names are made up and not copied from any website.
+Metahyd GmbH is headquartered in Basel, Switzerland. Metahyd was founded in 2016 as a spin-off. The company employs 29 people. We hold 6 patents. Our main product is the HydroPack, a metal hydride hydrogen compressor. It works by absorbing hydrogen at low pressure and releasing it at high pressure when heated. The alloy is made of titanium and iron. It has no moving parts. Operating pressure is 1 to 200 bar. A lifetime of over 20,000 cycles is expected. We are looking for strategic partners among compressor manufacturers.
