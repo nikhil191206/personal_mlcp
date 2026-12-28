@@ -1,19 +1,21 @@
 # Version 2 Scouting Profile (Checkpoints, Reruns, Channels, Search & Compliance Guards)
 # Owner: Parth (`config/v2/profile.yaml`)
-# Reviewers: Ragini (`atlas/v2/engine.py`, `research.py`), Nikhil (contract owner)
+# Reviewers: Ragini (`atlas/v2/profile.py`, `engine.py`, `research.py`), Nikhil (contract owner)
 #
 # STATUS & COMPATIBILITY NOTICE:
-# - `atlas/v2/engine.py` and `atlas/v2/research.py` do not yet exist in `personal_mlcp` (checked at upstream/main df1ce52).
-# - Therefore, this YAML defines a clear, deterministic PROVISIONAL schema covering every requirement in `parth.md`
-#   and `00_PARENT.md`. Do NOT treat exact key names as an agreed runtime contract until Ragini reviews them.
+# - Verified against `atlas/v2/profile.py` (`load_profile`, `_flatten`), `atlas/v2/engine.py`, and
+#   `atlas/v2/research.py` on `v2/integration` (`ec3800c`).
+# - Keep `schema_version` present: `atlas/v2/profile.py` checks `"schema_version" in data` to invoke `_flatten()`.
+# - See `docs/v2/profile_notes.md` for exact mapped keys vs keys enforced elsewhere or ignored by `_flatten()`.
 
-schema_version: "0.1-provisional"
-status: "provisional"
+schema_version: "1.0"
+status: "verified_with_profile_loader"
 owner: "parth"
 consumer_modules:
+  - "atlas/v2/profile.py"
   - "atlas/v2/engine.py"
   - "atlas/v2/research.py"
-engine_inspected: false
+engine_inspected: true
 
 validation:
   allowed_checkpoint_modes: ["on", "auto", "off"]
@@ -59,12 +61,13 @@ checkpoints:
     allow_off: false
     description: "Mandatory final approval before Report export (00_PARENT.md & parth.md: CP4 cannot be switched off)."
 
-# Conditions when a checkpoint configured with mode: "auto" may self-advance (never applies to CP4)
+# Conditions when a checkpoint configured with mode: "auto" may self-advance (never applies to CP4).
+# While `enabled: false`, `profile.py` maps any "auto" mode on CP1-CP3 to "on".
 auto_approve:
   enabled: false               # Safe default: all checkpoints start as "on"
-  confidence_threshold: 0.85   # Valid range: 0.0 to 1.0 (provisional numeric threshold)
-  min_independent_sources: 2   # Mirrors V1 `atlas/validate.py` C1 corroboration rule
-  require_zero_conflicts: true
+  confidence_threshold: 0.85   # Mapped by profile.py (`>= 0.8` -> "high", else "medium")
+  min_independent_sources: 2   # Documented target; NOT read by profile.py / engine.py yet
+  require_zero_conflicts: true # Enforced in engine.py `_auto_passes` (`not p.conflict`), not via YAML
   require_no_blocked_domains: true
   require_all_personal_fields_omitted: true
   applies_to: ["CP1", "CP2", "CP3"]
@@ -153,19 +156,19 @@ search:
   respect_site_priority_drop_list: true
   allow_search_when_channel_disabled: false
 
-# Non-negotiable Atlas Copco rules (00_PARENT.md Section 5)
+# Non-negotiable Atlas Copco rules (00_PARENT.md Section 5 & Section 7)
 compliance_and_privacy:
   require_compliance_gate: true
   save_raw_page_text: false    # Document.text must stay excluded from Databricks/store saves
-  save_quotes: false           # Provisional safe default: 00_PARENT.md Rule 5 (short quotes still pending Atlas Copco confirmation)
+  save_quotes: true            # Safe default settled in 00_PARENT2.md §7: word-for-word quotes <= 200 chars only
+  max_quote_chars: 200
   allow_personal_data: false   # `ceo` and `contact` must stay "to complete" until Atlas Copco confirms
   allow_external_llm: false    # No company data sent to any AI model until Atlas Copco approves (`llm.py` uses placeholder)
   missing_field_placeholder: "to complete"
 
-# Exact schema questions requiring Ragini's review once `atlas/v2/engine.py` and `research.py` are authored
-provisional_questions_for_ragini:
-  - "Should `engine.py` load `config/v2/profile.yaml` at startup/job creation or store per-job overrides on `Job`?"
-  - "Do your planned `engine.py` keys expect flat fields (e.g. `max_reruns: 3`) or grouped keys as above (`reruns.max_reruns_per_checkpoint`)?"
-  - "Is `auto_approve.confidence_threshold` numeric (0.0-1.0) or tied to `DataPoint.confidence` (`high`/`medium`/`low`)?"
-  - "What channel names will `ResearchPlan.channels[]` and `research.py` expect (`company_website`, `sec_edgar`, `gdelt`, `trade_rss_feeds`, `web_search`)?"
-  - "Does `max_reruns` enforce per-checkpoint limits, total-job limits, or both?"
+# Remaining unmapped/unconfirmed items for Ragini (see `docs/v2/profile_notes.md` for answered questions)
+open_questions_for_ragini:
+  - "Should `_flatten()` also map `channels.trade_rss_feeds.enabled` to `Profile.channels['stored_items']` (currently hardcoded True in `profile.py`)?"
+  - "Should `reruns.max_total_reruns_per_job` (6) be enforced in `engine.py`, or is per-phase `max_reruns` (3) sufficient?"
+  - "Should `search.max_search_calls_per_job` default to 5 (YAML) or 2 (`Profile` model default), and should `research._search` read `limit` from YAML instead of hardcoding 5?"
+  - "Should `Profile.reviewers` be configurable under `config/v2/profile.yaml` when Atlas Copco names the CP4 Reviewer role?"

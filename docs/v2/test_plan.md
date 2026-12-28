@@ -249,91 +249,94 @@ Field blocks and exact `field_id`s follow `00_PARENT.md` §4.5:
 ## 3. Verification Checklists (CP1–CP4, Report, Compliance, Missing Data & Accuracy)
 
 ### 3.1 Checkpoint 1 (`AWAITING_CP1` — Plan)
-- [ ] `Job.status == "AWAITING_CP1"` after `planner.plan(job)`.
-- [ ] `ResearchPlan.field_ids` uses only the 41 canonical `field_id`s from `00_PARENT.md` §4.5.
-- [ ] `ResearchPlan.channels` contains zero prohibited channels (`linkedin`, `blocked_domains`, `login_or_paywall`, `paid_databases`).
-- [ ] Queries stay scoped to the target startup, its website, or focus prompt without leaking personal info.
-- [ ] Approving CP1 transitions `Job` to `RUNNING` (`research.collect` + `extract.extract`); rejecting CP1 reruns **only `planner.plan`** with `feedback` and increments `iterations["CP1"]`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `tests/test_v2_flow.py::test_01_four_approvals_move_job_to_done`)*: `Job.status == "AWAITING_CP1"` after `planner.plan(job)`. Live web UI run blocked by missing `DATABRICKS_TOKEN`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01` / `tests/test_v2_planner.py`)*: `ResearchPlan.field_ids` uses only the 41 canonical `field_id`s from `00_PARENT.md` §4.5.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_04` / `atlas/v2/planner.py:29`)*: `ResearchPlan.channels` contains zero prohibited channels (`linkedin`, `blocked_domains`, `login_or_paywall`, `paid_databases`).
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`)*: Queries stay scoped to the target startup, its website, or focus prompt without leaking personal info.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`, `test_02a_reject_cp1_reruns_only_planner`)*: Approving CP1 transitions `Job` to `RUNNING`; rejecting CP1 reruns **only `planner.plan`** with `feedback` and increments `iterations["plan"]`.
 
 ### 3.2 Checkpoint 2 (`AWAITING_CP2` — Research & Extract)
-- [ ] Every `Document` passed through `atlas.compliance.ComplianceGate`; zero documents come from `robots` disallowed domains, terms-forbidding domains, or LinkedIn.
-- [ ] `Document.text` is **excluded** whenever a `Job` is serialized/saved (`00_PARENT.md` §4.2 & §5 Rule 5).
-- [ ] Every `DataPoint` cites a non-empty `source_url`; `quote` respects Atlas Copco's current quote policy (`max 200 chars`, disabled/omitted until Atlas Copco approves).
-- [ ] No external AI API was called during `extract.extract` if Atlas Copco AI approval is still pending (`llm.py` placeholder rule).
-- [ ] Rejecting CP2 reruns **only `research` + `extract`** (not `planner`), respecting `max_reruns`.
+- [ ] **PENDING LIVE RUN** *(Offline stubbed in `test_12`; live `ComplianceGate` fetches blocked by missing `DATABRICKS_TOKEN`)*: Every `Document` passed through `atlas.compliance.ComplianceGate`; zero documents come from `robots` disallowed domains, terms-forbidding domains, or LinkedIn.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01` on `MemoryBackend`)*: `Document.text` is **excluded** whenever a `Job` is serialized/saved (`00_PARENT.md` §4.2 & §5 Rule 5). Databricks Volume saved JSON check awaits `DATABRICKS_TOKEN`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`)*: Every `DataPoint` cites a non-empty `source_url`; `quote` respects `max 200 chars` (`00_PARENT2.md` §7).
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`, `tests/test_v2_llm.py`)*: No external AI API was called during `extract.extract` (`llm.is_placeholder() is True`).
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_02b_reject_cp2_reruns_only_research_and_extract`)*: Rejecting CP2 reruns **only `research` + `extract`** (not `planner`), respecting `max_reruns`.
 
 ### 3.3 Checkpoint 3 (`AWAITING_CP3` — Assess & Review)
-- [ ] `Assessment.trl` is either `None` (with gap explained in `trl_reason`) or an integer `1..9` justified strictly by observable evidence in `config/v2/trl.yaml` (not marketing slogans or company age).
-- [ ] `review.review` populates `DataPoint.confidence`, `DataPoint.conflict`, and `DataPoint.domain_status` (`trusted`/`new`/`blocked`).
-- [ ] Contradictory claims across sources are flagged (`conflict=True`) rather than silently picked.
-- [ ] Rejecting CP3 reruns **only `assess` + `review`** with reviewer `feedback`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01` and `docs/v2/trl_check.md`)*: `Assessment.trl` is either `None` (with gap explained in `trl_reason`) or an integer `1..9` justified strictly by observable evidence in `config/v2/trl.yaml`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`, `test_06`, `test_07`)*: `review.review` populates `DataPoint.confidence`, `DataPoint.conflict`, and `DataPoint.domain_status` (`trusted`/`new`/`blocked`).
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_06`, `test_08`)*: Contradictory claims across sources are flagged (`conflict=True`) rather than silently picked.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_02c_reject_cp3_reruns_only_assess_and_review`)*: Rejecting CP3 reruns **only `assess` + `review`** with reviewer `feedback`.
 
 ### 3.4 Checkpoint 4 (`AWAITING_APPROVAL` — Format & Export Approval)
-- [ ] **Mandatory gate:** `CP4` mode in `config/v2/profile.yaml` cannot be set to `off` or `auto` and cannot be bypassed in `engine.decide`.
-- [ ] Final `Report.values` maps all requested fields; `ceo` and `contact` read `"to complete"`.
-- [ ] Unsourced fields read `"to complete"` (zero fabricated defaults, zero LLM hallucinations).
-- [ ] Rejecting CP4 returns job to re-formatting (`report.build`) with feedback without discarding vetted data points.
-- [ ] Approving CP4 transitions job to `DONE` and enables `report.export(job, fmt)` (`pptx`, `pdf`, `docx`).
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_09_cp4_cannot_be_disabled_by_profile_or_yaml`)*: **Mandatory gate:** `CP4` mode in `config/v2/profile.yaml` cannot be set to `off` or `auto` and cannot be bypassed in `engine.decide`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`)*: Final `Report.values` maps all requested fields; `ceo` and `contact` read `"to complete"`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`)*: Unsourced fields read `"to complete"` (zero fabricated defaults, zero LLM hallucinations).
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_02d_reject_cp4_reruns_only_report_by_default`)*: Rejecting CP4 returns job to re-formatting (`report.build`) with feedback without discarding vetted data points.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`)*: Approving CP4 transitions job to `DONE` and enables `report.export(job, fmt)` (`pptx`, `pdf`, `docx`).
 
 ### 3.5 Final Report Checklist
-- [ ] Export succeeds cleanly for requested format(s) (`pptx`, `pdf`, `docx` once `python-docx` is installed).
-- [ ] Every non-`"to complete"` business, product, and technical claim carries a verifiable `source_url` (or `attachments` entry).
-- [ ] TRL score + `trl_reason` appear with explicit evidence and missing-evidence caveats.
-- [ ] `Report.versions` logs `{version, changes, name_role, date}`.
-- [ ] Stored artifacts live under `v2/reports/<job_id>/` in Databricks Volume via `atlas.storage` (never dumped onto local workspace disk by runtime).
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01` and `tests/test_v2_report.py` with `python-docx==1.2.0`)*: Export succeeds cleanly for `pptx`, `pdf`, and `docx`.
+- [ ] **PENDING LIVE RUN**: Every non-`"to complete"` business, product, and technical claim carries a verifiable `source_url` (or `attachments` entry) in a real 5-startup output.
+- [ ] **PENDING LIVE RUN**: TRL score + `trl_reason` appear with explicit evidence and missing-evidence caveats on real startups.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `tests/test_v2_report.py::test_versions_kept_or_started`)*: `Report.versions` logs `{version, changes, name_role, date}`.
+- [ ] **BLOCKED (`DATABRICKS_TOKEN` missing)**: Stored artifacts live under `v2/reports/<job_id>/` in Databricks Volume via `atlas.storage`.
 
 ### 3.6 Source Compliance Checklist
-- [ ] All URLs checked with `atlas.compliance.ComplianceGate` (`AtlasCopcoStudentPoC` User-Agent + `CONTACT_EMAIL` + polite delay >= 3s).
-- [ ] Zero LinkedIn URLs, social scraping, cache/archive workarounds, or `config/site_priority.yaml` drop-list sites in `documents` or `data_points`.
-- [ ] Blocked candidate sites stay marked `domain_status == "blocked"` and are never opened.
+- [ ] **PENDING LIVE RUN** *(Offline `robots.txt` check ran HTTP 200 `allowed: True` on the 5 startup domains on `2026-12-17`)*: All URLs checked with `atlas.compliance.ComplianceGate` (`AtlasCopcoStudentPoC` User-Agent + `CONTACT_EMAIL` + polite delay >= 3s) during live collection.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_12_blocked_and_refused_sites_never_enter_documents_or_points`)*: Zero LinkedIn URLs, social scraping, cache/archive workarounds, or `config/site_priority.yaml` drop-list sites in `documents` or `data_points`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_06`, `test_12`)*: Blocked candidate sites stay marked `domain_status == "blocked"` and are never opened.
 
 ### 3.7 Missing-Data Checklist
-- [ ] Every field without a compliant source equals literal `"to complete"`.
-- [ ] `ceo` and `contact` always equal `"to complete"` until Atlas Copco confirms PII handling.
-- [ ] Numeric gaps (unverified `revenue`, `employees`, `product_cost`, `running_cost`, `efficiency`, `lifetime`) are never interpolated or copied from unverified aggregators.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`)*: Every field without a compliant source equals literal `"to complete"`.
+- [ ] **PENDING LIVE RUN** *(Offline verified in `test_01`, `test_12`)*: `ceo` and `contact` always equal `"to complete"` until Atlas Copco confirms PII handling.
+- [ ] **PENDING LIVE RUN**: Numeric gaps on live startups (unverified `revenue`, `employees`, `product_cost`, `running_cost`, `efficiency`, `lifetime`) are never interpolated or copied from unverified aggregators.
 
 ### 3.8 Accuracy Comparison Checklist (Weekly QA — Task 5 & Final Run — Task 6)
-- [ ] Compare V2 exported report against Section 2 ground-truth answers per company: classify each of the 41 fields as `right`, `wrong`, `missing_falsely` (marked `to complete` when compliant source existed), or `hallucinated` (filled despite no valid source — **critical failure**).
-- [ ] Track `field_accuracy = right / (right + wrong + hallucinated)` and `zero_hallucination_rate` separately.
-- [ ] Log any regression or contract break by module owner (`Nikhil`, `Ragini`, `Sachi`, `Parth`) without silently editing another owner's code.
+- [ ] **BLOCKED (`DATABRICKS_TOKEN` missing & `001184a` 25-field extractor not on `ec3800c`)**: Compare live V2 exported reports for the 5 startups in Section 2 against ground-truth answers (`right`, `wrong`, `missing_falsely`, `hallucinated`).
+- [ ] **BLOCKED**: Track `field_accuracy = right / (right + wrong + hallucinated)` and `zero_hallucination_rate` across the 5 live runs.
+- [x] Log observed bugs/gaps by module owner (`Nikhil`, `Ragini`, `Sachi`, `Parth`) without editing another owner's code — *Evidence: [docs/v2/test_results.md](./test_results.md) §4 (`B-01`..`B-05`) and [docs/v2/profile_notes.md](./profile_notes.md) §4.*
 
 ---
 
 ## 4. Known Unresolved Gaps & Assumptions in Test Plan
 
-1. **Quoted text vs Rule 5:** `00_PARENT.md` §4.2 includes `DataPoint.quote (max 200 chars)`, while §5 Rule 5 states saving short quotes is still pending Atlas Copco approval. This plan uses concise factual summaries rather than saved quotes.
-2. **Export dependency gap:** `00_PARENT.md` §4.3 specifies `"pptx"`, `"pdf"`, and `"docx"` export formats, whereas `requirements.txt` in `personal_mlcp` (`upstream/main df1ce52`) currently omits `python-docx`. Confirm with Sachi/Nikhil before testing `"docx"` export.
+1. **Quoted text vs Rule 5 (Resolved in `00_PARENT2.md` §7):** `DataPoint.quote` (word-for-word, max 200 chars, no raw page text saved) is the active safe default; Section 2 summaries above remain concise so no unapproved page text is stored.
+2. **Export dependency gap (Resolved on `ec3800c`):** `python-docx` was added to `requirements.txt` on `v2/integration` (`ec3800c`) and `python-docx==1.2.0` is installed in `.venv`.
 3. **Personal email & founder visibility:** Several startup websites publish founder names and generic `info@` emails; per Rule 3, both `ceo` and `contact` are intentionally kept as `"to complete"`.
 
 ---
 
-## 5. Task 4 Whole-Flow Test Preparation (`tests/test_v2_flow.py`)
+## 5. Task 4 Whole-Flow Test Specification & Implementation (`tests/test_v2_flow.py`)
 
-### 5.1 Current Blocking Dependencies (Checked at `upstream/main` `df1ce52`)
-`atlas/v2/` does **not** exist yet in `personal_mlcp`. Therefore `tests/test_v2_flow.py` **cannot yet be written as executable Python tests without fabricating imports or signatures**. Waiting on:
-1. **Nikhil (`19 Dec` target in `00_PARENT.md`):** `atlas/v2/__init__.py`, `atlas/v2/models.py` (`Job`, `ResearchPlan`, `Document`, `DataPoint`, `Assessment`, `Decision`, `Report`, statuses `QUEUED`..`DONE`/`FAILED`), `atlas/v2/store.py` (including an **in-memory store** interface for offline tests).
-2. **Ragini (`21 Dec` target):** `atlas/v2/engine.py` (`create_job`, `get_job`, `list_jobs`, `decide`), `atlas/v2/research.py`, `atlas/v2/registry.py`, and profile config loader wiring for `config/v2/profile.yaml`.
-3. **Sachi (`21 Dec` placeholders -> `15 Jan` full):** `atlas/v2/fields.py`, `planner.py`, `llm.py` (placeholder), `extract.py`, `assess.py` (loading `config/v2/trl.yaml`), `review.py`, `report.py`.
+### 5.1 Integration Status (`v2/integration` `ec3800c`)
+- **Executable tests implemented in `tests/test_v2_flow.py`:** Uses the real integrated `Engine`, `JobStore(MemoryBackend())`, `Registry(MemoryBackend())`, `planner`, `extract`, `review`, `assess`, and `report`, with only research faked via realistic deterministic documents (no network calls, no Databricks storage).
+- **Important finding observed on `ec3800c` during test authoring:**
+  1. `atlas/v2/extract.py:50` on `ec3800c` uses `am|an|de|...` without word boundaries in `LOCATION`, which truncates `"Gothenburg, Sweden and ..."` to `"Gothenburg, Sweden an"` (already identified and fixed in Sachi's newer `upstream/main` `001184a` `extract_rules.py`, not yet merged into `v2/integration` `ec3800c`).
+  2. `atlas/v2/extract.py` on `ec3800c` only extracts `location`, `founded`, `company_type`, `employees`, `patent_count`, and `website`, so TRL quotes tested with real `extract` on `ec3800c` must co-occur in a sentence matching one of those fields.
 
-### 5.2 Required Fixtures & Mock Interfaces (Once Step A Lands)
-- **`mem_store` fixture:** An instance of Nikhil's in-memory V2 store (monkeypatched onto `engine` / `store`) ensuring zero Databricks SDK calls and zero local disk writes.
-- **`no_network` guard fixture:** Blocks live `httpx` / `urllib` / Firecrawl requests so any unmocked network attempt immediately fails the test suite.
-- **`fake_gate` fixture:** Deterministic `ComplianceGate` double marking configured domains (`linkedin.com`, `cagi.org`, etc.) as disallowed/blocked (`Refusal` emitted; URL never opened).
-- **`step_call_counter` / spy wrappers:** Wraps `planner.plan`, `research.collect`, `extract.extract`, `assess.assess`, `review.review`, and `report.build` to count exact invocations per step when rejections occur.
-- **Valid & invalid profile config fixtures:** Loads `config/v2/profile.yaml` and mutated copies (attempting `CP4.mode = "off"`, `CP4.mode = "auto"`, invalid `"skip"` mode) to verify strict validation errors.
+### 5.2 Implemented Fixtures & Guards (`tests/test_v2_flow.py`)
+- **`no_network` autouse fixture:** Monkeypatches `socket.socket` to fail immediately on any network attempt.
+- **`MemoryBackend()` for `JobStore` & `Registry`:** Zero Databricks SDK calls and zero disk persistence; checks saved JSON directly (`"text"` excluded from `documents`).
+- **`make_fake_docs` + `make_engine` step wrappers:** Wraps real `planner.plan`, `extract.extract`, `assess.assess`, `review.review`, and `report.build` with call counters proving only the rejected step reruns.
+- **Distinct RFC 2606 `.invalid` site families:** `www.nordicair.invalid`, `tradejournal.invalid`, `rumorblog.invalid`, `blockedsite.invalid`, `refused-source.invalid`.
 
-### 5.3 Eleven Required Executable Scenarios for `tests/test_v2_flow.py`
+### 5.3 Implemented Scenarios (`tests/test_v2_flow.py`)
 
-| Scenario ID | Scenario Name | Setup / Action | Expected Assertions |
-|---|---|---|---|
-| `T4-01` | Happy path `name -> DONE` | Create job for startup `"TestAir Corp"`, approve `CP1`, `CP2`, `CP3`, `CP4` in sequence | Status progresses `AWAITING_CP1 -> AWAITING_CP2 -> AWAITING_CP3 -> AWAITING_APPROVAL -> DONE`; 4 `Decision` records persisted; each step runs once; `Document.text` omitted in saved JSON. |
-| `T4-02` | Reject at `CP1` | Reach `AWAITING_CP1`, submit `Decision(checkpoint="CP1", action="reject", feedback="Focus on oil-free rotary")` | **Only** `planner.plan` runs a second time (receiving `feedback`); `research`, `extract`, `assess`, `review`, `report` run count stays `0`; status returns to `AWAITING_CP1`. |
-| `T4-03` | Reject at `CP2` | Approve `CP1`, reach `AWAITING_CP2`, reject with feedback `"Drop unverified blog"` | **Only** `research.collect` + `extract.extract` rerun with `feedback`; `planner.plan` call count remains `1`; `assess`/`report` still `0`. |
-| `T4-04` | Reject at `CP3` | Approve `CP1`–`CP2`, reach `AWAITING_CP3`, reject with feedback `"Re-check TRL evidence"` | **Only** `assess.assess` + `review.review` rerun with `feedback`; `planner`, `research`, `extract` call counts remain `1`. |
-| `T4-05` | Reject at `CP4` | Approve `CP1`–`CP3`, reach `AWAITING_APPROVAL`, reject with feedback `"Fix missing citation"` | **Only** formatting/report stage (`report.build`) reruns with `feedback`; status returns to `AWAITING_APPROVAL`; earlier vetted collections do not re-execute. |
-| `T4-06` | Rerun limit enforcement | Repeatedly reject the same checkpoint past `max_reruns` configured in `config/v2/profile.yaml` | Further rejection raises explicit rerun-limit error or stops cleanly without silent infinite loop or auto-approval. |
-| `T4-07` | `CP4` cannot be skipped or turned off | Attempt config with `CP4: off` / `CP4: auto`, OR attempt `export` while status != `DONE` / before CP4 approval | Config validation rejects disabling `CP4`; `report.export` refuses unapproved jobs; invalid checkpoint mode rejected. |
-| `T4-08` | Blocked sites & LinkedIn exclusion | Feed search/discovery mocks returning a LinkedIn profile host, a known blocked domain (`blocked-site.example`), and a working compliant URL | Blocked/LinkedIn URLs never appear in `job.documents` or `job.data_points` (only safe refusal/blocked status recorded if applicable). |
-| `T4-09` | Unsourced fields stay `"to complete"` | Run pipeline where e.g. `revenue`, `employees`, `efficiency` return zero evidence | Final `Report.values[field_id] == "to complete"` for every unsourced field across the 41 V2 fields. |
-| `T4-10` | No personal data in report | Mock extracted page mentioning individual names/emails alongside public corporate data | `Report.values["ceo"] == "to complete"` and `Report.values["contact"] == "to complete"`; zero PII leaked into exported `Report`. |
-| `T4-11` | Version 1 regression guard | Verify V1 `atlas.models`, V1 pipeline tests, and V1 outputs remain unaffected | All existing V1 tests continue passing cleanly alongside `tests/test_v2_flow.py`. |
+| Scenario ID | Implemented Test Function(s) | Coverage & Real vs Mocked Scope |
+|---|---|---|
+| `T4-01` | `test_01_four_approvals_move_job_to_done` | Real `Engine`, `planner`, `extract`, `assess` (`TRL=6`), `review`, `report` (`build` + `pdf`/`pptx`/`docx` `export`); fake research only. Verifies 4 approvals, `DONE`, `"to complete"` on unsourced/personal fields, `quote <= 200`, and no `Document.text` saved. |
+| `T4-02` | `test_02a_reject_cp1_reruns_only_planner` | Real `Engine` + `planner`; counters prove only `plan` reruns with feedback (`research..build` = 0). |
+| `T4-03` | `test_02b_reject_cp2_reruns_only_research_and_extract` | Real `Engine` + `extract`; counters prove only `research` + `extract` rerun (`plan` = 1, `assess..build` = 0). |
+| `T4-04` | `test_02c_reject_cp3_reruns_only_assess_and_review` | Real `Engine` + `assess` + `review`; counters prove only `assess` + `review` rerun and `"drop tradejournal.invalid"` removes those points. |
+| `T4-05` | `test_02d_reject_cp4_reruns_only_report_by_default` | Real `Engine` + `report.build`; counters prove default CP4 rejection reruns only `report.build`. |
+| `T4-06` | `test_03_rejection_limit_enforced_from_profile` | Uses shipped `load_profile()` (`max_reruns=3`); verifies empty feedback refusal and 4th rejection `EngineError` at limit. |
+| `T4-07` | `test_04_cp1_edits_are_preserved` | Verifies CP1 `field_ids`, `queries`, and `channels` edits persist in `JobStore`. |
+| `T4-08` | `test_05_cp2_edits_and_removals_preserved_through_done` | Verifies CP2 document/point removals stay excluded through CP3, CP4, and `DONE`. |
+| `T4-09` | `test_06_cp3_rejection_blocks_site_family_and_removes_points` | Verifies `Registry` persists `"blocked"` family and real `review` drops conflicting blocked points. |
+| `T4-10` | `test_07_cp3_confirmation_trusts_site_family` | Verifies `Registry` persists `"trusted"` family and real `review` promotes citation confidence to `"high"`. |
+| `T4-11` | `test_08_auto_and_off_modes_behave_correctly` | Tests shipped `auto_approve.enabled: false` (`auto -> on`), `off/off/auto` advancing cleanly without conflicts, `CP3="auto"` pausing on real conflict, and `CP2="auto"` pausing on `"low"` pre-review confidence. |
+| `T4-12` | `test_09_cp4_cannot_be_disabled_by_profile_or_yaml` | Verifies `CP4: off` in `Profile` and YAML still halts at `AWAITING_APPROVAL`. |
+| `T4-13` | `test_10_reviewer_verification_at_cp4` | Verifies `Profile(reviewers=...)` blocks non-reviewers and accepts authorized Reviewer to `DONE`. |
+| `T4-14` | `test_11_timeout_never_results_in_automatic_approval` | Verifies 48h waiting jobs trigger `engine.overdue()` (>12h) while staying at `AWAITING_CP1` / `AWAITING_APPROVAL`. |
+| `T4-15` | `test_12_blocked_and_refused_sites_never_enter_documents_or_points` | Tests real `research.collect` (`stub_scout`/`stub_reader`), real `review.review_points`, and real `report.build_parts` keeping blocked/refused sites out and `ceo`/`contact` at `"to complete"`. |
