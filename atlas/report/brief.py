@@ -54,6 +54,16 @@ class Brief:
     rows: list[Row] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
     note: str = ""
+    logos: dict[str, bytes] = field(default_factory=dict)  # company name -> logo image (PNG/JPEG/GIF), when we have one
+
+
+def _logo_size(data: bytes, max_w: float, max_h: float) -> tuple[float, float]:
+    """The size that fits the box and keeps the logo's shape."""
+    from PIL import Image as PILImage
+    with PILImage.open(BytesIO(data)) as img:
+        w, h = img.size
+    scale = min(max_w / w, max_h / h)
+    return w * scale, h * scale
 
 
 def _why(item: Item) -> str:
@@ -124,9 +134,13 @@ def _pptx(b: Brief) -> bytes:
     text(0.5, 0.85, 12.3, 0.4, 12, color=grey, value=f"Run {b.run_id} · {b.run_date}")
 
     rows = max(1, len(b.rows)) + 1
-    table = slide.shapes.add_table(rows, 3, Inches(0.5), Inches(1.35), Inches(12.3), Inches(0.4 * rows)).table
-    for col, width in enumerate((5.4, 4.8, 2.1)):
+    row_h = 0.66
+    table = slide.shapes.add_table(rows, 4, Inches(0.5), Inches(1.35), Inches(12.3), Inches(0.4 + row_h * (rows - 1))).table
+    for col, width in enumerate((1.0, 4.5, 4.8, 2.0)):
         table.columns[col].width = Inches(width)
+    table.rows[0].height = Inches(0.4)
+    for r_ in range(1, rows):
+        table.rows[r_].height = Inches(row_h)
 
     def cell(r, c, value, bold=False, size=10, color=dark, link=None):
         tf = table.cell(r, c).text_frame
@@ -137,25 +151,30 @@ def _pptx(b: Brief) -> bytes:
             run.hyperlink.address = link
             run.font.underline = True
 
-    for c, head in enumerate(("1  The facts", "3  Why it matters for Atlas Copco", "2  Source")):
+    for c, head in enumerate(("Logo", "1  The facts", "3  Why it matters for Atlas Copco", "2  Source")):
         cell(0, c, head, True, 11, accent)
     if not b.rows:
-        cell(1, 0, "No facts passed the filter in this run.")
+        cell(1, 1, "No facts passed the filter in this run.")
     for r, row in enumerate(b.rows, 1):
-        cell(r, 0, f"{row.company} · {row.label} · {row.date}{' · approved' if row.approved else ''}", True)
-        table.cell(r, 0).text_frame.add_paragraph().add_run().text = row.fact
-        table.cell(r, 0).text_frame.paragraphs[1].runs[0].font.size = Pt(10)
-        cell(r, 1, row.why)
-        cell(r, 2, row.source, size=10, color=accent, link=row.url)
+        cell(r, 1, f"{row.company} · {row.label} · {row.date}{' · approved' if row.approved else ''}", True)
+        table.cell(r, 1).text_frame.add_paragraph().add_run().text = row.fact
+        table.cell(r, 1).text_frame.paragraphs[1].runs[0].font.size = Pt(10)
+        cell(r, 2, row.why)
+        cell(r, 3, row.source, size=10, color=accent, link=row.url)
+        logo = b.logos.get(row.company)
+        if logo:   # the logo sits in the first column of its row, centred, in its own shape
+            w, h = _logo_size(logo, 0.8, 0.5)
+            top = 1.35 + 0.4 + row_h * (r - 1) + (row_h - h) / 2
+            slide.shapes.add_picture(BytesIO(logo), Inches(0.5 + (1.0 - w) / 2), Inches(top), Inches(w), Inches(h))
 
-    tf = text(0.5, 5.55, 12.3, 1.4, 11, value="")
+    tf = text(0.5, 5.85, 12.3, 1.2, 11, value="")
     tf.paragraphs[0].runs[0].text = "2  Sources"
     tf.paragraphs[0].runs[0].font.bold = True
     tf.paragraphs[0].runs[0].font.color.rgb = accent
     for line in b.sources[:6]:
         run = tf.add_paragraph().add_run()
         run.text, run.font.size, run.font.color.rgb = "• " + truncate(line, 150), Pt(10), dark
-    text(0.5, 7.05, 12.3, 0.3, 9, color=grey, value=b.note)
+    text(0.5, 7.12, 12.3, 0.3, 9, color=grey, value=b.note)
     out = BytesIO()
     prs.save(out)
     return out.getvalue()
@@ -168,7 +187,7 @@ def _pdf(b: Brief) -> bytes:
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import cm
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     accent = colors.HexColor("#0072B2")
     base = ParagraphStyle("b", fontName="Helvetica", fontSize=9, leading=11.5)
@@ -177,20 +196,26 @@ def _pdf(b: Brief) -> bytes:
     title = ParagraphStyle("t", parent=base, fontName="Helvetica-Bold", fontSize=20, leading=24)
     small = ParagraphStyle("s", parent=base, fontSize=8, textColor=colors.HexColor("#666666"))
 
-    data = [[Paragraph("1  The facts", head), Paragraph("3  Why it matters for Atlas Copco", head),
+    data = [[Paragraph("Logo", head), Paragraph("1  The facts", head), Paragraph("3  Why it matters for Atlas Copco", head),
              Paragraph("2  Source", head)]]
     if not b.rows:
-        data.append([Paragraph("No facts passed the filter in this run.", base), "", ""])
+        data.append(["", Paragraph("No facts passed the filter in this run.", base), "", ""])
     for row in b.rows:
+        logo = b.logos.get(row.company)
+        picture = ""
+        if logo:
+            w, h = _logo_size(logo, 2.0 * cm, 1.3 * cm)
+            picture = Image(BytesIO(logo), width=w, height=h)
         data.append([
+            picture,
             [Paragraph(escape(f"{row.company} · {row.label} · {row.date}{' · approved' if row.approved else ''}"), bold),
              Paragraph(escape(row.fact), base)],
             Paragraph(escape(row.why), base),
             Paragraph(f"<link href={quoteattr(row.url)} color=\"#0072B2\"><u>{escape(row.source)}</u></link>", base),
         ])
-    table = Table(data, colWidths=[12.6 * cm, 9.6 * cm, 4.6 * cm])
+    table = Table(data, colWidths=[2.4 * cm, 10.8 * cm, 8.8 * cm, 4.8 * cm])
     table.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "TOP"), ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CCCCCC")),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (0, 0), (0, -1), "CENTER"), ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CCCCCC")),
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F0F0F0")), ("TOPPADDING", (0, 0), (-1, -1), 4),
     ]))
     story = [Paragraph("Compressor market brief", title), Paragraph(escape(f"Run {b.run_id} · {b.run_date}"), small),
@@ -206,10 +231,11 @@ def _pdf(b: Brief) -> bytes:
 # ---------- entry points ----------
 
 def build_brief(envelope: OutputEnvelope, fmt: Literal["pptx", "pdf"], decisions: Optional[dict[str, str]] = None,
-                confirmations: Optional[dict[str, str]] = None) -> bytes:
+                confirmations: Optional[dict[str, str]] = None, logos: Optional[dict[str, bytes]] = None) -> bytes:
     if fmt not in ("pptx", "pdf"):
         raise ValueError(f"unknown format: {fmt!r} (use 'pptx' or 'pdf')")
     brief = compute(envelope, decisions, confirmations)
+    brief.logos = logos or {}
     return _pptx(brief) if fmt == "pptx" else _pdf(brief)
 
 
@@ -225,6 +251,8 @@ def write_brief(run_id: str, fmt: Literal["pptx", "pdf"]) -> str:
 
     envelope = OutputEnvelope.model_validate(storage.read_json(f"output/poc_{run_id}.json"))
     relative = brief_path(run_id, fmt)
+    from atlas.report.logos import logos_for
+    logos = logos_for(run_id, [r.company for r in compute(envelope).rows])   # the logos of the companies on the brief
     storage.write_bytes(relative, build_brief(envelope, fmt, review.load_fact_decisions(),
-                                              review.load_source_confirmations()))
+                                              review.load_source_confirmations(), logos))
     return f"{get_settings().volume_root}/{relative}"

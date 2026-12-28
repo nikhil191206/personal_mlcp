@@ -3,6 +3,8 @@ import { useScout } from "../App.jsx";
 import { api } from "../api.js";
 import { byNewest, isClientItem, nice, safeUrl, shortDate, useAsync } from "../lib.js";
 import { Async, Hero, Link, Section } from "../ui.jsx";
+import CompanyMark from "../CompanyMark.jsx";
+import { slugOf } from "../logos.js";
 
 const REASONS = {
   question: "a question", how_to_advice: "advice to the reader", advertising: "promotional language",
@@ -42,7 +44,7 @@ export default function Facts() {
               {(env) => {
                 const decisions = { ...d.decisions, ...changes };
                 const items = (env?.items || []).filter((i) => !isClientItem(i) && i.key_facts?.length).sort(byNewest);
-                const shown = items.filter((i) => view === "all" || (decisions[i.id] || "") === view).slice(0, 60);
+                const shown = items.filter((i) => (view === "all" || (decisions[i.id] || "") === view)).slice(0, 60);
                 const n = Object.keys(changes).length;
                 return (
                   <>
@@ -66,7 +68,7 @@ export default function Facts() {
                         return (
                           <article key={i.id} className="row">
                             <div className="row-main">
-                              <div className="meta"><strong>{i.company || "Company not stated"}</strong><span>{nice(i.event_type) || "other"}</span><span>{shortDate(i.published_at)}</span></div>
+                              <div className="meta"><span className="who">{i.company && <CompanyMark company={{ company_id: slugOf(i.company), name: i.company }} name={i.company} />}<strong>{i.company || "Company not stated"}</strong></span><span>{nice(i.event_type) || "other"}</span><span>{shortDate(i.published_at)}</span></div>
                               <p>{i.key_facts[0]}</p>
                               <Link href={safeUrl(i.source_url)}>{i.source_name}</Link>
                               {i.fact_model && (() => {

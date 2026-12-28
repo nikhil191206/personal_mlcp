@@ -56,7 +56,7 @@ def _search(job: Job, profile: Profile, refused: set[str]) -> list[Document]:
     docs = []
     for q in queries:
         try:
-            for r in search_provider.firecrawl_search(q, key, limit=5):
+            for r in search_provider.firecrawl_search(q, key, limit=profile.search_results_per_call):
                 if family(r["url"]) not in refused:
                     docs.append(_doc(r["url"], r.get("title") or "", "search"))
         except Exception:
@@ -77,6 +77,25 @@ def _channels_for(job: Job, profile: Profile) -> dict[str, bool]:
         for k in wanted:
             ch.setdefault(k, False)
     return ch
+
+
+CHANNEL_NAMES = {"stored_items": "stored items", "sec_edgar": "SEC filings", "news_mentions": "news mentions",
+                 "own_site": "the company website", "search": "web search"}
+
+
+def _empty_channels(job: Job, ch: dict, docs: list[Document], found: dict) -> list[str]:
+    """A plain sentence for every channel that was switched on and gave nothing, so an empty list is explained."""
+    got = {d.channel for d in docs}
+    out = []
+    for key, name in CHANNEL_NAMES.items():
+        if not ch.get(key, False) or key in got:
+            continue
+        if key == "own_site":
+            out.append("The company website was not listed: " + ("no website address was given and none was found."
+                       if not (job.website or found.get("website")) else "the source register does not allow this website."))
+        else:
+            out.append(f"No pages came from {name}.")
+    return out
 
 
 def collect(job: Job, feedback: Optional[str] = None, *, scout: Optional[Callable] = None,
@@ -106,6 +125,7 @@ def collect(job: Job, feedback: Optional[str] = None, *, scout: Optional[Callabl
     docs = list(unique.values())
     if reader is None and scout is None:  # real run: read the pages (tests pass their own reader or none)
         from atlas.v2.reader import read_pages
-        job.notices = []
-        reader = lambda d: read_pages(d, registry, notices=job.notices)  # noqa: E731
+        job.notices = _empty_channels(job, ch, docs, found)
+        reader = lambda d: read_pages(d, registry, notices=job.notices, max_docs=profile.max_documents,
+                                      own_pages=max(0, profile.max_pages_per_domain - 1))  # noqa: E731
     return reader(docs) if reader else docs

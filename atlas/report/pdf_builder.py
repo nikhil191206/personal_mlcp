@@ -61,7 +61,7 @@ def _bullets(lines: Sequence[str]) -> list:
 def _table(header: Sequence[str], rows: Sequence[Sequence], widths_cm: Sequence[float]) -> Table:
     data = [[_p(h, CELL_HEAD) for h in header]]
     for row in rows:
-        data.append([c if isinstance(c, Paragraph) else _p(str(c), CELL) for c in row])
+        data.append([_p(c, CELL) if isinstance(c, str) else c for c in row])
     total = sum(widths_cm)
     widths = [FRAME_W * w / total for w in widths_cm]
     t = Table(data, colWidths=widths, repeatRows=1, splitByRow=1)
@@ -144,7 +144,17 @@ def build_pdf(data: ReportData) -> bytes:
               _chart(charts.bar_chart(top, "Items per company (top 10)", "blue"),
                      charts.fallback_sentence("company", top), FRAME_W),
               Spacer(1, 8), _p("Event types per company:")]
-    story += _bullets([f"{c}: {', '.join(data.company_events.get(c, []))}" for c, _ in top])
+    if any(c in data.logos for c, _ in top):   # a Logo column, blank for a company with no logo
+        from atlas.report.brief import _logo_size
+        rows = []
+        for c, n in top:
+            logo = data.logos.get(c)
+            w, h = _logo_size(logo, 2.0 * cm, 1.2 * cm) if logo else (0, 0)
+            rows.append([Image(BytesIO(logo), width=w, height=h) if logo else "", c,
+                         ", ".join(data.company_events.get(c, [])) or "-"])
+        story.append(_table(["Logo", "Company", "Event types"], rows, [2.4, 4.6, 10.0]))
+    else:
+        story += _bullets([f"{c}: {', '.join(data.company_events.get(c, []))}" for c, _ in top])
     story.append(PageBreak())
 
     # 6. by technology and event type

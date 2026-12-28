@@ -17,7 +17,7 @@ export default function JobDetail() {
   return (
     <>
       <Hero kicker="Version 2" title={job?.company || "Startup"}>{job ? statusText(job) : "Loading…"}</Hero>
-      <Section aside={<Go className="arrow-link" to="/startups">← All startups</Go>}>
+      <Section aside={<Go className="arrow-link" to="/startups">All startups</Go>}>
         <Async state={state}>{(j) => <Body job={j} reload={state.reload} />}</Async>
       </Section>
     </>
@@ -25,7 +25,7 @@ export default function JobDetail() {
 }
 
 function Tracker({ job }) {
-  const done = new Set(job.decisions.map((d) => d.checkpoint));
+  const done = new Set(job.decisions.filter((d) => d.action !== "reject").map((d) => d.checkpoint)); // a reject is not an approval
   return (
     <ol className="v2-steps">
       {STEPS.map(([key, name, cp]) => {
@@ -43,7 +43,7 @@ function Body({ job, reload }) {
     <>
       <Tracker job={job} />
       <p className="muted">{job.website && <>Website: <Link href={safeUrl(job.website)}>{job.website}</Link> · </>}{job.focus ? `Focus: ${job.focus}` : "No focus given"}</p>
-      {WAITING[job.status] && <p className="muted">{waitText(hoursWaiting(job))}{hoursWaiting(job) >= 12 ? " · a reminder is due. Nothing is approved by waiting." : ""}</p>}
+      {WAITING[job.status] && <p className="muted" style={{ marginBottom: 16 }}>{waitText(hoursWaiting(job))}{hoursWaiting(job) >= 12 ? " · a reminder is due. Nothing is approved by waiting." : ""}</p>}
       {job.notices?.length > 0 && <div className="banner info"><strong>Please note:</strong><ul>{job.notices.map((n, i) => <li key={i}>{n}</li>)}</ul></div>}
       {WORKING.includes(job.status) && <div className="banner info">{STEP_NAME[job.step] || "Starting"}… This page updates by itself.</div>}
       {job.status === "FAILED" && <Failed job={job} reload={reload} />}
@@ -113,7 +113,7 @@ function Cp1({ job, reload }) {
       <p className="help">This is what the scout plans to look for. Change the searches or the channels if you want, then approve.</p>
       <div className="form-card">
         <label className="field"><span>Searches (one per line)</span><textarea className="input" rows={5} value={queries} onChange={(e) => setQueries(e.target.value)} /></label>
-        <label className="field"><span>Channels (one per line)</span><textarea className="input" rows={4} value={channels} onChange={(e) => setChannels(e.target.value)} /><small className="muted">stored_items, sec_edgar, news_mentions, own_site, search</small></label>
+        <label className="field"><span>Channels (one per line)</span><textarea className="input" rows={4} value={channels} onChange={(e) => setChannels(e.target.value)} /><small className="muted">company_website, gdelt, sec_edgar, trade_rss_feeds, web_search. Remove a line to leave that channel out.</small></label>
         <details><summary>{job.plan.field_ids.length} facts will be looked for</summary><p className="muted">{job.plan.field_ids.map(label).join(", ")}</p></details>
       </div>
       <Decision job={job} cp="CP1" edits={edits} reload={reload} />

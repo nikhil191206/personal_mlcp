@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Final UI for the Market & Technology Scout, styled like atlascopcogroup.com. `npm run dev` starts the local API and the site. Not part of the git repository.",
+  "description": "Final UI for the Market & Technology Scout, styled like atlascopcogroup.com. `npm run dev` starts the local API and the site.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "vite build"

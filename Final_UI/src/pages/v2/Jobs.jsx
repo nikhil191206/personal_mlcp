@@ -4,6 +4,8 @@ import { api } from "../../api.js";
 import { runLabel, useAsync } from "../../lib.js";
 import { Async, Hero, Section, Tag } from "../../ui.jsx";
 import { FILTERS, WAITING, WORKING, hoursWaiting, matchFilter, statusText, statusTone, waitText } from "./lib.js";
+import CompanyMark from "../../CompanyMark.jsx";
+import { slugOf } from "../../logos.js";
 
 export default function Jobs() {
   const state = useAsync(() => api.startups(), []);
@@ -29,7 +31,7 @@ export default function Jobs() {
                 {jobs.filter((j) => matchFilter(j, filter)).map((j) => (
                   <article key={j.job_id} className="row">
                     <div className="row-main">
-                      <div className="meta"><strong><Go to={`/startups/${j.job_id}`}>{j.company}</Go></strong><Tag tone={statusTone(j)}>{statusText(j)}</Tag>{reminders.includes(j.job_id) && <Tag tone="red">reminder</Tag>}</div>
+                      <div className="meta"><span className="who"><CompanyMark company={{ company_id: slugOf(j.company), name: j.company }} name={j.company} /><strong><Go to={`/startups/${j.job_id}`}>{j.company}</Go></strong></span><Tag tone={statusTone(j)}>{statusText(j)}</Tag>{reminders.includes(j.job_id) && <Tag tone="red">reminder</Tag>}</div>
                       <p className="muted">Started {runLabel(j.created_at.replace(/[-:]/g, "").replace(/Z$/, "Z"))}{j.focus ? ` · focus: ${j.focus}` : ""}{WAITING[j.status] ? ` · ${WAITING[j.status]} · ${waitText(hoursWaiting(j))}` : ""}{j.notices?.length ? ` · ${j.notices.length} notice(s)` : ""}</p>
                       {j.status === "FAILED" && j.error && <p className="muted">{j.error}</p>}
                     </div>

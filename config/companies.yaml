@@ -8,4 +8,17 @@
 # Format:
 #   - name: Kaeser Compressors        # the canonical name used in config/aliases.yaml
 #     website: https://...            # the company's own homepage
-[]
+- name: Kaeser Compressors
+  website: https://www.kaeser.com/
+- name: BAUER Compressors
+  website: https://www.bauercomp.com/
+- name: ELGi Equipments
+  website: https://www.elgi.com/
+- name: Fluke
+  website: https://www.fluke.com/
+- name: Hertz Kompressoren
+  website: https://www.hertz-kompressoren.com/
+- name: ZEKS Compressed Air Solutions
+  website: https://www.zeks.com/
+- name: Liberty Systems
+  website: https://lsn2.com/

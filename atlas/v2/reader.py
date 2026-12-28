@@ -23,8 +23,13 @@ MAX_CHARS = 120_000    # text kept per page
 _SKIP = {"script", "style", "noscript", "nav", "footer", "header", "form", "svg"}
 
 
+BLOCKS = {"p", "div", "li", "ul", "ol", "tr", "table", "section", "article", "main", "aside", "h1", "h2", "h3", "h4", "h5",
+          "h6", "blockquote", "pre", "br", "dd", "dt", "figcaption"}
+
+
 def page_text(body: bytes) -> str:
-    """Visible text of an HTML page; empty when it is not HTML."""
+    """Visible text of an HTML page; empty when it is not HTML. Each block of the page (paragraph, heading, list item)
+    starts on its own line, so the extract step can tell where one sentence ends and the next block begins."""
     from atlas import htmlmeta
     doc = htmlmeta.parse(body)
     if doc is None:
@@ -32,7 +37,13 @@ def page_text(body: bytes) -> str:
     for el in list(doc.iter()):
         if isinstance(el.tag, str) and el.tag in _SKIP and el.getparent() is not None:
             el.getparent().remove(el)
-    return re.sub(r"\s+", " ", " ".join(doc.itertext())).strip()[:MAX_CHARS]
+    for el in doc.iter():
+        if isinstance(el.tag, str) and el.tag in BLOCKS:
+            el.text = "\n" + (el.text or "")
+            el.tail = "\n" + (el.tail or "")
+    lines = (re.sub(r"[ \t\r\f\v\xa0]+", " ", ln).strip() for ln in "".join(doc.itertext()).split("\n"))
+    return "\n".join(ln for ln in lines if ln)[:MAX_CHARS]
+
 
 
 WHY = {
@@ -102,7 +113,8 @@ def _read_site(host: str, docs: list[Document], registry: Registry, gate, own_pa
 
 
 def read_pages(docs: list[Document], registry: Optional[Registry] = None, *, gate=None, max_docs: int = MAX_DOCS,
-               notices: Optional[list[str]] = None, workers: int = WORKERS) -> list[Document]:
+               notices: Optional[list[str]] = None, workers: int = WORKERS,
+               own_pages: int = OWN_SITE_PAGES) -> list[Document]:
     """Read the text of up to max_docs documents (in place) and return the list, own-site extras included.
     Different sites are read at the same time; one site is read one page after the other, with the polite wait.
     A page that cannot be read keeps text "" and a plain-words line is added to `notices`."""
@@ -118,7 +130,7 @@ def read_pages(docs: list[Document], registry: Optional[Registry] = None, *, gat
     if not groups:
         return docs
     with ThreadPoolExecutor(max_workers=max(1, min(workers, len(groups)))) as pool:
-        results = list(pool.map(lambda kv: _read_site(kv[0], kv[1], registry, gate, OWN_SITE_PAGES), groups.items()))
+        results = list(pool.map(lambda kv: _read_site(kv[0], kv[1], registry, gate, own_pages), groups.items()))
     extra = [d for ex, _ in results for d in ex]
     if notices is not None:
         notices.extend(n for _, ns in results for n in ns)

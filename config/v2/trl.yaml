@@ -3,15 +3,15 @@
 # Reviewers: Sachi (consumer in `atlas/v2/assess.py`), Nikhil (contract owner)
 #
 # STATUS & SCHEMA NOTICE:
-# - `atlas/v2/assess.py` does not yet exist in `personal_mlcp` (checked at upstream/main df1ce52).
-# - Therefore, key names below are a clean, self-documenting PROVISIONAL schema. Do not treat key names as
-#   a frozen runtime contract until Sachi reviews and confirms how `assess.py` will load this file.
+# - Verified against `atlas/v2/assess.py` (`load_trl_rules`, `score_trl`) on `v2/integration` (`ec3800c`).
+# - Every level (1-9) provides `official_meaning`, `suggestive_keywords`, `negative_keywords`, `min_sources`,
+#   and `needs_independent_source`, matching `load_trl_rules` directly.
 
-schema_version: "0.1-provisional"
-status: "provisional"
+schema_version: "1.0"
+status: "verified_with_assess"
 owner: "parth"
 consumer_module: "atlas/v2/assess.py"
-consumer_inspected: false
+consumer_inspected: true
 
 public_reference:
   primary_framework: "European Commission — Horizon Europe Work Programme General Annexes (Technology Readiness Levels, Annex B / historical Annex G)"
@@ -55,6 +55,11 @@ levels:
       - "first-principles"
       - "academic paper"
       - "peer-reviewed research"
+    negative_keywords:
+      - "no scientific basis"
+      - "marketing only"
+    min_sources: 1
+    needs_independent_source: false
     insufficient_evidence:
       - "Press release mentioning 'inspired by physics' without published scientific basis"
       - "Vision statement or pitch deck tagline alone"
@@ -79,6 +84,11 @@ levels:
       - "paper study"
       - "numerical modeling"
       - "simulation only"
+    negative_keywords:
+      - "no technical detail"
+      - "marketing slogan"
+    min_sources: 1
+    needs_independent_source: false
     insufficient_evidence:
       - "Hardware deployment claims or performance guarantees not yet backed by physical bench testing"
       - "Marketing renders shown as if they were running industrial machines"
@@ -103,6 +113,15 @@ levels:
       - "single cell"
       - "experimental validation"
       - "breadboard"
+    negative_keywords:
+      - "planned"
+      - "proposed"
+      - "conceptual only"
+      - "simulation only"
+      - "not yet tested"
+      - "desk study"
+    min_sources: 1
+    needs_independent_source: false
     insufficient_evidence:
       - "Purely software/CFD simulation without physical hardware measurement"
       - "Claiming full-system readiness from a single small component coupon test"
@@ -126,6 +145,15 @@ levels:
       - "lab-scale system"
       - "laboratory prototype"
       - "controlled lab conditions"
+    negative_keywords:
+      - "planned"
+      - "proposed"
+      - "simulation only"
+      - "paper study"
+      - "concept only"
+      - "not yet built"
+    min_sources: 1
+    needs_independent_source: false
     insufficient_evidence:
       - "Claiming field or industrial readiness when testing has only occurred inside an internal clean lab using pure bottled gas"
       - "Funding announcement alone without hardware test-stand status"
@@ -150,6 +178,15 @@ levels:
       - "phase ii sbir"
       - "pre-commercial testing"
       - "test facility validation"
+    negative_keywords:
+      - "planned"
+      - "proposed"
+      - "lab only"
+      - "laboratory only"
+      - "paper study"
+      - "not yet tested"
+    min_sources: 1
+    needs_independent_source: false
     insufficient_evidence:
       - "Lab-only validation on pure synthetic gas cited as relevant industrial validation"
       - "MOU or letter of intent without physical test execution"
@@ -174,6 +211,15 @@ levels:
       - "demonstration unit"
       - "trade fair debut"
       - "field test prototype"
+    negative_keywords:
+      - "planned"
+      - "proposed"
+      - "lab only"
+      - "feasibility study"
+      - "not yet built"
+      - "to be demonstrated"
+    min_sources: 1
+    needs_independent_source: false
     insufficient_evidence:
       - "Beta status or trade-show unveiling treated as proven commercial operation (TRL 9)"
       - "Unverified claims of 'industry-ready' when the vendor site itself states beta testing"
@@ -192,12 +238,28 @@ levels:
     suggestive_keywords:
       - "operational environment"
       - "pilot customer"
+      - "pilot customers"
+      - "pilot site"
+      - "pilot sites"
+      - "pilot project"
       - "field pilot"
       - "commissioned at site"
       - "live industrial site"
       - "pilot deployment"
       - "demonstration plant"
       - "first customer installation"
+    negative_keywords:
+      - "planned"
+      - "proposed"
+      - "memorandum of understanding"
+      - "mou"
+      - "feasibility study"
+      - "subject to funding"
+      - "expected to start"
+      - "target commissioning"
+      - "lab only"
+    min_sources: 2
+    needs_independent_source: true
     insufficient_evidence:
       - "Internal company test stand described as 'field deployment'"
       - "Grant award to build a future pilot that has not yet been installed or operated"
@@ -223,6 +285,18 @@ levels:
       - "commercial release"
       - "serial production readiness"
       - "production contracts"
+    negative_keywords:
+      - "planned"
+      - "proposed"
+      - "beta testing"
+      - "early prototype"
+      - "lab scale"
+      - "pending certification"
+      - "seeking certification"
+      - "ramping up small-scale production"
+      - "instrumentation"
+    min_sources: 2
+    needs_independent_source: true
     insufficient_evidence:
       - "Marketing spec sheet lacking compliance certifications, manufacturing evidence, or independent qualification"
       - "Single one-off hand-built prototype treated as qualified serial system"
@@ -240,13 +314,31 @@ levels:
       - "Serial production line delivering commercial units into routine industrial service"
     suggestive_keywords:
       - "commercially operational"
+      - "commercially contracted"
+      - "commercial reference facility"
       - "commercial fleet"
       - "serial production"
       - "multi-year operation"
       - "installed base"
       - "routine operation"
       - "in commercial service"
+      - "operating since"
       - "bankable track record"
+    negative_keywords:
+      - "planned"
+      - "proposed"
+      - "under development"
+      - "development pipeline"
+      - "permitting"
+      - "pilot only"
+      - "beta testing"
+      - "pre-commercial"
+      - "memorandum of understanding"
+      - "mou"
+      - "expected by"
+      - "scheduled for"
+    min_sources: 2
+    needs_independent_source: true
     insufficient_evidence:
       - "Development pipeline announcements (MOUs, site leases, feasibility projects) where plants are not yet built"
       - "General slogan like 'proven technology' without named operational facilities or commercial fleet history"

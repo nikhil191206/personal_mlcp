@@ -255,7 +255,7 @@ def test_write_report_uses_storage(env, monkeypatch):
     monkeypatch.setattr(build_mod, "_volume_path", lambda rel: f"/Volumes/atlas_poc/default/data/dev/sachi/{rel}")
 
     path = write_report(env.run_id, "pdf")
-    assert reads == [f"output/poc_{env.run_id}.json"]
+    assert [r for r in reads if r.startswith("output/")] == [f"output/poc_{env.run_id}.json"]  # (logo lookup reads companies/ too)
     assert list(uploads) == [f"reports/report_{env.run_id}.pdf"]
     assert uploads[f"reports/report_{env.run_id}.pdf"].startswith(b"%PDF")
     assert path == f"/Volumes/atlas_poc/default/data/dev/sachi/reports/report_{env.run_id}.pdf"
@@ -297,3 +297,33 @@ def test_real_run_wording(env):
     slides = "\n".join(pptx_text(build_report(env.model_copy(update={"sources": sources, "items": items}), "pptx")))
     assert "Switching was tried for Delta Compressors Newsroom: no items about it were found" in slides
     assert "No switching was needed in this run." not in slides
+
+
+# ---------- logos in the full report ----------
+
+def _logo_png() -> bytes:
+    from io import BytesIO
+    from PIL import Image as PILImage
+    out = BytesIO()
+    PILImage.new("RGB", (120, 40), (0, 114, 178)).save(out, "PNG")
+    return out.getvalue()
+
+
+def test_report_with_logo_has_logo_column_in_both_formats(env):
+    from pptx import Presentation
+    from io import BytesIO
+    top = compute(env).by_company[0][0]
+    logos = {top: _logo_png()}
+    pdf = build_report(env, "pdf", logos)
+    assert pdf.startswith(b"%PDF") and len(pdf) > len(build_report(env, "pdf"))
+    prs = Presentation(BytesIO(build_report(env, "pptx", logos)))
+    pictures = [sh for sl in prs.slides for sh in sl.shapes if sh.shape_type == 13]
+    assert len(pictures) >= 1                      # the logo sits on the by-company slide
+    assert len(prs.slides) == len(Presentation(BytesIO(build_report(env, "pptx"))).slides)  # no slide added
+
+
+def test_report_without_logos_is_unchanged(env):
+    from pptx import Presentation
+    from io import BytesIO
+    prs = Presentation(BytesIO(build_report(env, "pptx", {})))
+    assert not [sh for sl in prs.slides for sh in sl.shapes if sh.shape_type == 13 and sh.width < 914400 * 1.5]

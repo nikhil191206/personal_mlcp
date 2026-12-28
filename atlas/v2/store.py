@@ -82,10 +82,11 @@ class JobStore:
         return Job.model_validate(data)
 
     def list_all(self) -> list[Job]:
-        jobs = []
-        for name in self.backend.names(JOBS_DIR):
-            if name.endswith(".json"):
-                data = self.backend.read(f"{JOBS_DIR}/{name}")
-                if data is not None:
-                    jobs.append(Job.model_validate(data))
+        from concurrent.futures import ThreadPoolExecutor
+        names = [n for n in self.backend.names(JOBS_DIR) if n.endswith(".json")]
+        if not names:
+            return []
+        with ThreadPoolExecutor(max_workers=min(8, len(names))) as pool:  # the Volume answers slowly: ask in parallel
+            rows = list(pool.map(lambda n: self.backend.read(f"{JOBS_DIR}/{n}"), names))
+        jobs = [Job.model_validate(d) for d in rows if d is not None]
         return sorted(jobs, key=lambda j: j.created_at, reverse=True)

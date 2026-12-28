@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { isWide, logoSrc, rememberShape } from "./logos.js";
+import { isWide, logoSrc, ownLogo, rememberShape, slugOf } from "./logos.js";
 
 /** The small company mark next to a name. Round for a square-ish logo, a small rectangle for a wide one, and a
  *  teal circle with the first letter when there is no logo. A file in src/logos/<company-id>.* is used first. */
 export default function CompanyMark({ company, name }) {
-  const src = logoSrc(company);
+  // the company's own record first; if it is missing (or has no logo), a bundled file named after the company
+  const src = logoSrc(company) || ownLogo(slugOf(name || company?.name));
   const [failed, setFailed] = useState(false);
   const [wide, setWide] = useState(src ? isWide(src) : undefined);
   const label = name || company?.name || "";

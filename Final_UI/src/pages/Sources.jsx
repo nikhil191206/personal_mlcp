@@ -4,6 +4,8 @@ import { api } from "../api.js";
 import { nice, safeUrl, useAsync } from "../lib.js";
 import { Link as Go } from "react-router-dom";
 import { Async, Hero, Link, Section, Tag } from "../ui.jsx";
+import CompanyMark from "../CompanyMark.jsx";
+import { slugOf } from "../logos.js";
 
 const TABS = [["confirmed", "Confirmed", "Undo", "pending"], ["to_confirm", "To confirm", "Confirm", "confirmed"], ["blocked", "Cannot be used", null, null]];
 
@@ -40,7 +42,7 @@ export function SourcesPanel() {
                   {rows.map((r) => (
                     <article key={r.id} className="row">
                       <div className="row-main">
-                        <div className="meta"><strong>{r.name}</strong><Tag>{nice(r.type)}</Tag><Tag>{r.kind === "registered" ? "registered" : "found by the scout"}</Tag></div>
+                        <div className="meta"><span className="who"><CompanyMark company={{ company_id: slugOf(r.name), name: r.name }} name={r.name} /><strong>{r.name}</strong></span><Tag>{nice(r.type)}</Tag><Tag>{r.kind === "registered" ? "registered" : "found by the scout"}</Tag></div>
                         <Link href={safeUrl(r.url)}>{r.url}</Link>
                         {r.detail && <p>{r.detail}</p>}
                         {typeof r.score === "number" && (

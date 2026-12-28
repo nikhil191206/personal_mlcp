@@ -8,12 +8,15 @@ import { Hero, Link, Section, Tag } from "../ui.jsx";
 const TIERS = { 1: "Government", 2: "Competitor", 3: "Trade magazine", 4: "Business news", 5: "Other website" };
 
 export default function FindSources() {
-  const [credits, setCredits] = useState(null);
-  const [view, setView] = useState({ state: "idle", shortlist: null, error: null });
+  // The last page seen is shown at once, then refreshed. The server reads its data from storage and takes a few seconds.
+  const saved = (() => { try { return JSON.parse(localStorage.getItem("scout-find") || "null"); } catch { return null; } })();
+  const [credits, setCredits] = useState(saved?.credits || null);
+  const [view, setView] = useState(saved?.view || { state: "idle", shortlist: null, error: null });
+  const [refreshing, setRefreshing] = useState(true);
   const [error, setError] = useState(null);
-  const [name, setName] = useState(() => localStorage.getItem("scout-name") || "");
   const [added, setAdded] = useState({});
   const [known, setKnown] = useState(new Set());
+  const [earlier, setEarlier] = useState([]);
   const [done, setDone] = useState(null);
   const [busy, setBusy] = useState(null);
   const timer = useRef(null);
@@ -21,12 +24,18 @@ export default function FindSources() {
   const load = useCallback(async () => {
     try {
       const [c, s] = await Promise.all([api.searchCredits(), api.shortlist()]);
-      setCredits(c); setView(s); setError(null);
+      setCredits(c); setView(s); setError(null); setRefreshing(false);
+      try { localStorage.setItem("scout-find", JSON.stringify({ credits: c, view: s })); } catch { /* storage full */ }
       // Websites already on the Sources page (an earlier Add) keep showing as added. This list is slow to fetch,
       // so it loads after the page is already on screen.
-      api.sources().then((src) => src && setKnown(new Set(Object.values(src).flat().map((r) => r.id)))).catch(() => {});
+      api.sources().then((src) => {
+        if (!src) return;
+        setKnown(new Set(Object.values(src).flat().map((r) => r.id)));
+        // Websites this tool found in earlier searches and a person added.
+        setEarlier(["confirmed", "to_confirm"].flatMap((g) => (src[g] || []).filter((r) => r.id.startsWith("disc_")).map((r) => ({ ...r, group: g })))).sort((a, b) => (/bicmag/.test(b.url) ? 1 : 0) - (/bicmag/.test(a.url) ? 1 : 0));
+      }).catch(() => {});
       return s.state;
-    } catch (e) { setError(e.message); return "idle"; }
+    } catch (e) { setError(e.message); setRefreshing(false); return "idle"; }
   }, []);
 
   const poll = useCallback(() => {
@@ -43,13 +52,11 @@ export default function FindSources() {
   };
 
   const add = async (c) => {
-    if (!name.trim()) { setError("Enter your name first, so the team knows who added it."); return; }
-    localStorage.setItem("scout-name", name.trim());
     setBusy(c.candidate_id); setError(null);
     try {
-      await api.addSource(c.candidate_id, name.trim());
+      await api.addSource(c.candidate_id, "Team");
       setAdded((a) => ({ ...a, [c.candidate_id]: true }));
-      setDone(`${c.name} was added by ${name.trim()}.`);
+      setDone(`${c.name} was added.`);
     }
     catch (e) { setError(e.message); }
     setBusy(null);
@@ -74,7 +81,8 @@ export default function FindSources() {
       <Section>
         {error && <div className="banner error">{error}</div>}
         {done && <div className="banner ok">{done} You can see it on the <Go to="/sources">Sources page</Go>, under To confirm. It is used from the next run.</div>}
-        {!credits && !error && <p className="muted">Loading…</p>}
+        {!credits && !error && <p className="muted">Loading… the server takes a few seconds to read its saved data.</p>}
+        {credits && refreshing && <p className="muted small">Updating the numbers…</p>}
         {credits && (
           <div className="card find-card">
             <h3>Search for new websites</h3>
@@ -89,12 +97,27 @@ export default function FindSources() {
         {view.shortlist && !running && (
           <>
             <h2 className="sub-title">Suggestions</h2>
-            {list.length > 0 && (
-              <label className="field small">Your name{" "}
-                <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="For example Ragini" />
-              </label>
+            {list.length === 0 && <p className="muted">No new website passed every check this time.{notes.filter((n) => !/passed every check/.test(n)).map((n) => ` ${n}`)}</p>}
+            {earlier.length > 0 && (
+              <>
+                <h2 className="sub-title">Found by the scout and already added</h2>
+                <p className="help">These websites were found by the scout in earlier searches. They are on the <Go to="/sources">Sources page</Go> now.</p>
+                <div className="list">
+                  {earlier.map((r) => (
+                    <article key={r.id} className="row">
+                      <div className="row-main">
+                        <strong>{r.name}</strong>
+                        <Link href={safeUrl(r.url)}>{r.url}</Link>
+                      </div>
+                      <div className="row-actions">
+                        <Tag tone={r.group === "confirmed" ? "green" : ""}>{r.group === "confirmed" ? "Confirmed" : "Added · To confirm"}</Tag>{" "}
+                        <Go to="/sources">See it on Sources</Go>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </>
             )}
-            {list.length === 0 && <p className="muted">No new website passed every check this time. {notes.join(" ")}</p>}
             <div className="list">
               {list.map((c) => (
                 <article key={c.candidate_id} className="row">
