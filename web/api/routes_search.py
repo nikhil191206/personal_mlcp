@@ -64,7 +64,7 @@ def _run_find(settings, client) -> dict:
 
 # ----- handlers -----
 
-async def credits(_: Request) -> JSONResponse:
+def credits(_: Request) -> JSONResponse:
     try:
         settings = _settings()
         client = _client(settings)
@@ -116,7 +116,7 @@ async def find(request: Request) -> JSONResponse:
     return JSONResponse({"started": True, "state": "running", "estimate": cost}, status_code=202)
 
 
-async def shortlist(_: Request) -> JSONResponse:
+def shortlist(_: Request) -> JSONResponse:
     try:
         from atlas.scout import find_sources
         saved = _store().read_json_or_none(find_sources.SHORTLIST_PATH)

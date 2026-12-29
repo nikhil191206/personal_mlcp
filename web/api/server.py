@@ -240,12 +240,12 @@ def rerun(reason: str) -> dict:
 
 # ---------- routes ----------
 
-async def health(_: Request) -> JSONResponse:
+def health(_: Request) -> JSONResponse:
     p = prefix()
     return JSONResponse({"prefix": p, "demo_folders": p == ""})
 
 
-async def runs(_: Request) -> JSONResponse:
+def runs(_: Request) -> JSONResponse:
     try:
         ids = run_ids()
     except Exception as exc:
@@ -253,7 +253,7 @@ async def runs(_: Request) -> JSONResponse:
     return JSONResponse({"runs": ids, "latest": ids[0] if ids else None})
 
 
-async def run_detail(request: Request) -> JSONResponse:
+def run_detail(request: Request) -> JSONResponse:
     run_id = request.path_params["run_id"]
     if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", run_id):
         return error("Not a run id.", status=400)
@@ -266,7 +266,7 @@ async def run_detail(request: Request) -> JSONResponse:
     return JSONResponse(env.model_dump(mode="json"))
 
 
-async def settings_get(_: Request) -> JSONResponse:
+def settings_get(_: Request) -> JSONResponse:
     try:
         current = settings_store.load_settings()
     except Exception as exc:
@@ -292,7 +292,7 @@ async def settings_post(request: Request) -> JSONResponse:
     return JSONResponse({"saved": True, **rerun("new filters")})
 
 
-async def facts_get(_: Request) -> JSONResponse:
+def facts_get(_: Request) -> JSONResponse:
     try:
         return JSONResponse({"decisions": review.load_fact_decisions(), "brain": _brain_provenance()})
     except Exception as exc:
@@ -309,12 +309,13 @@ async def facts_post(request: Request) -> JSONResponse:
             else:
                 decisions.pop(item_id, None)
         review.save_fact_decisions(decisions)
+        _company_cache.clear()
     except Exception as exc:
         return error("Not saved.", exc)
     return JSONResponse({"saved": True, **rerun("your fact decisions")})
 
 
-async def sources_get(_: Request) -> JSONResponse:
+def sources_get(_: Request) -> JSONResponse:
     try:
         confirmations = review.load_source_confirmations()
         rejected = {d.candidate_id for d in settings_store.load_decisions() if d.decision == "rejected"}
@@ -338,7 +339,7 @@ async def sources_post(request: Request) -> JSONResponse:
     return JSONResponse({"saved": True, **rerun("a source decision")})
 
 
-async def rerun_status(_: Request) -> JSONResponse:
+def rerun_status(_: Request) -> JSONResponse:
     with _lock:
         watcher = _state["watcher"]
         if watcher is None:
@@ -355,7 +356,7 @@ async def rerun_status(_: Request) -> JSONResponse:
         return JSONResponse({"state": "failed", "exit_code": watcher.exit_code, "tail": watcher.lines[-8:]})
 
 
-async def report(request: Request) -> Response:
+def report(request: Request) -> Response:
     run_id, fmt = request.path_params["run_id"], request.path_params["fmt"]
     if fmt not in MIME or not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", run_id):
         return error("Unknown run or format.", status=400)
@@ -368,7 +369,20 @@ async def report(request: Request) -> Response:
                     headers={"Content-Disposition": f'attachment; filename="brief_{run_id}.{fmt}"'})
 
 
+_company_cache: dict[str, tuple[float, tuple]] = {}
+COMPANY_CACHE_S = 60  # building the index reads several files from Databricks (about 2 s), so keep it for a minute
+
+
 def company_index(run_id: str) -> tuple[CompanyIndex, list]:
+    hit = _company_cache.get(run_id)
+    if hit and time.time() - hit[0] < COMPANY_CACHE_S:
+        return hit[1]
+    result = _company_index(run_id)
+    _company_cache[run_id] = (time.time(), result)
+    return result
+
+
+def _company_index(run_id: str) -> tuple[CompanyIndex, list]:
     """The stored company index of a run (it has the website profiles if `atlas.companies --fetch-profiles`
     was run), else one built now from the run's output. Items always come back validated."""
     from atlas.companies import build_index
@@ -391,7 +405,7 @@ def company_index(run_id: str) -> tuple[CompanyIndex, list]:
     return built, items
 
 
-async def companies(request: Request) -> JSONResponse:
+def companies(request: Request) -> JSONResponse:
     run_id = request.path_params["run_id"]
     if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", run_id):
         return error("Not a run id.", status=400)
@@ -403,7 +417,7 @@ async def companies(request: Request) -> JSONResponse:
                          "items": {i.id: i.model_dump(mode="json") for i in items}})
 
 
-async def company_report(request: Request) -> Response:
+def company_report(request: Request) -> Response:
     run_id, cid, fmt = request.path_params["run_id"], request.path_params["company_id"], request.path_params["fmt"]
     if fmt not in MIME or not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", run_id) or not re.fullmatch(r"[a-z0-9-]{1,80}", cid):
         return error("Unknown run, company or format.", status=400)
