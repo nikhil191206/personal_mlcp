@@ -16,6 +16,20 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
+try:
+    from web.api import ttl
+except ImportError:  # loaded on its own in a test
+    ttl = None
+
+
+def _keep(key: str, seconds: float, fn):
+    return ttl.cached(key, seconds, fn) if ttl else fn()
+
+
+def _forget() -> None:
+    if ttl:
+        ttl.clear("search:")
+
 _lock = threading.Lock()
 _job: dict[str, Any] = {"state": "idle", "error": None}
 
@@ -65,6 +79,10 @@ def _run_find(settings, client) -> dict:
 # ----- handlers -----
 
 def credits(_: Request) -> JSONResponse:
+    return _keep("search:credits", 60, _credits)
+
+
+def _credits() -> JSONResponse:
     try:
         settings = _settings()
         client = _client(settings)
@@ -82,6 +100,7 @@ def credits(_: Request) -> JSONResponse:
 def _work(settings, client) -> None:
     try:
         _run_find(settings, client)
+        _forget()
         with _lock:
             _job.update(state="idle", error=None)
     except Exception as exc:  # shown on the screen as a plain message
@@ -116,10 +135,15 @@ async def find(request: Request) -> JSONResponse:
     return JSONResponse({"started": True, "state": "running", "estimate": cost}, status_code=202)
 
 
+def read_saved_shortlist():
+    from atlas.scout import find_sources
+    return _store().read_json_or_none(find_sources.SHORTLIST_PATH)
+
+
 def shortlist(_: Request) -> JSONResponse:
     try:
         from atlas.scout import find_sources
-        saved = _store().read_json_or_none(find_sources.SHORTLIST_PATH)
+        saved = _keep("search:shortlist", 30, read_saved_shortlist)
     except Exception as exc:
         return _error("The saved suggestions could not be read.", exc)
     with _lock:
@@ -138,6 +162,9 @@ async def add(request: Request) -> JSONResponse:
     try:
         from atlas.scout import find_sources
         find_sources.add_to_sources(cid, by)
+        _forget()
+        if ttl:
+            ttl.clear("sources")
     except KeyError:
         return _error("That website is no longer on the suggestions list.", status=404)
     except Exception as exc:

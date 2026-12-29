@@ -43,6 +43,7 @@ from atlas.models import EventType, OutputEnvelope, ScoutSettings  # noqa: E402
 from atlas.report.brief import brief_path, write_brief  # noqa: E402
 from atlas.scout import settings_store  # noqa: E402
 from atlas.models import CompanyIndex  # noqa: E402
+from web.api import ttl  # noqa: E402
 from web.api.routes_blocked import routes as blocked_routes  # noqa: E402
 from web.api.routes_search import routes as search_routes  # noqa: E402
 from web.api.routes_v2 import routes as v2_routes  # noqa: E402
@@ -315,11 +316,15 @@ async def facts_post(request: Request) -> JSONResponse:
     return JSONResponse({"saved": True, **rerun("your fact decisions")})
 
 
+def _sources_groups():
+    confirmations = review.load_source_confirmations()
+    rejected = {d.candidate_id for d in settings_store.load_decisions() if d.decision == "rejected"}
+    return classify_sources(load_register(), settings_store.load_candidates(), confirmations, rejected)
+
+
 def sources_get(_: Request) -> JSONResponse:
     try:
-        confirmations = review.load_source_confirmations()
-        rejected = {d.candidate_id for d in settings_store.load_decisions() if d.decision == "rejected"}
-        groups = classify_sources(load_register(), settings_store.load_candidates(), confirmations, rejected)
+        groups = ttl.cached("sources:groups", 60, _sources_groups)   # the Volume answers in about 4 s; a write clears this
     except Exception as exc:
         return error("The sources could not be read.", exc)
     return JSONResponse(groups)
@@ -334,6 +339,7 @@ async def sources_post(request: Request) -> JSONResponse:
         confirmations = review.load_source_confirmations()
         confirmations[source_id] = value
         review.save_source_confirmations(confirmations)
+        ttl.clear("sources")
     except Exception as exc:
         return error("Not saved.", exc)
     return JSONResponse({"saved": True, **rerun("a source decision")})
@@ -544,8 +550,27 @@ if SERVE:
 middleware = [Middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS), Middleware(Guard)]
 app = Starlette(routes=routes, middleware=middleware)
 
+def _keep_pages_warm() -> None:
+    """The Volume answers in 2 to 15 s, so the pages that read it are prepared in the background, each on its own
+    thread, and refreshed all the time. A person opening Startups, Sources or Find sources gets the answer at once."""
+    from web.api import routes_search, routes_v2
+
+    def loop(key, fn, every):
+        while True:
+            try:
+                ttl.put(key, fn())
+            except Exception:
+                pass          # a failed refresh keeps the older answer; the page itself shows real errors
+            time.sleep(every)
+
+    for key, fn, every in (("v2:list", routes_v2.build_list, 8), ("sources:groups", _sources_groups, 25),
+                           ("search:credits", routes_search._credits, 25), ("search:shortlist", routes_search.read_saved_shortlist, 15)):
+        threading.Thread(target=loop, args=(key, fn, every), daemon=True).start()
+
+
 if __name__ == "__main__":
     import uvicorn
+    _keep_pages_warm()
     for stream in (sys.stdout, sys.stderr):  # a folder name with non-Latin letters must not crash the start-up message
         try:
             stream.reconfigure(errors="replace")

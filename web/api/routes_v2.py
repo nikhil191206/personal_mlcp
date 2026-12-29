@@ -17,6 +17,11 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
+try:
+    from web.api import ttl
+except ImportError:  # loaded on its own in a test
+    ttl = None
+
 MIME = {"pdf": "application/pdf", "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         "pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation"}
 
@@ -47,7 +52,10 @@ async def _json(request: Request) -> dict:
 async def _guarded(fn, request: Request):
     from atlas.v2.engine import EngineError
     try:
-        return await fn(request)
+        out = await fn(request)
+        if ttl and request.method == "POST":
+            ttl.clear("v2:")           # a new job or a decision changes the list at once
+        return out
     except (EngineError, ValueError) as exc:
         return _error(str(exc), status=400)
     except Exception as exc:
@@ -72,10 +80,15 @@ async def create_batch(request: Request) -> JSONResponse:
     return await _guarded(go, request)
 
 
+def build_list() -> dict:
+    eng = _engine()
+    return {"jobs": [_dump(j) for j in eng.list_jobs()], "reminders": [j.job_id for j in eng.overdue()]}
+
+
 async def list_jobs(request: Request) -> JSONResponse:
     async def go(r):
-        eng = _engine()
-        return JSONResponse({"jobs": [_dump(j) for j in eng.list_jobs()], "reminders": [j.job_id for j in eng.overdue()]})
+        # reading every job from the Volume takes seconds; keep the list for 8 s (it also refreshes after any POST)
+        return JSONResponse(ttl.cached("v2:list", 30, build_list) if ttl else build_list())
     return await _guarded(go, request)
 
 
