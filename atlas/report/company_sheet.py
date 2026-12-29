@@ -39,7 +39,7 @@ TECH_EVENTS = ("product_launch", "regulation_standard", "award", "event", "other
 
 # Space in each box on the slide, in text lines of the content font (checked by the tests).
 CAPACITY = {"business": 10, "products": 10, "technology": 12, "assessment": 12, "value": 6, "links": 6}
-CHARS_PER_LINE = 92
+CHARS_PER_LINE = 68
 
 
 @dataclass
@@ -246,12 +246,25 @@ def add_sheet_slide(prs, sheet: Sheet) -> None:
     r.font.size, r.font.color.rgb = Pt(10), RGBColor(0x33, 0x33, 0x33)
 
     # logo top right, or a dashed "LOGO" box to fill in
-    if sheet.logo_bytes:
+    logo_data = sheet.logo_bytes
+    if not logo_data:   # no logo file: the company name as a wordmark instead of an empty box
         try:
-            s.shapes.add_picture(BytesIO(sheet.logo_bytes), Inches(11.35), Inches(0.15), height=Inches(0.6))
+            from atlas.v2.report import wordmark_png
+            logo_data = wordmark_png(sheet.title)
         except Exception:
-            sheet.logo_bytes = None
-    if not sheet.logo_bytes:
+            logo_data = None
+    placed = False
+    if logo_data:
+        try:
+            pic = s.shapes.add_picture(BytesIO(logo_data), Inches(11.35), Inches(0.15), height=Inches(0.6))
+            if pic.width > Inches(1.9):   # a wide wordmark: keep it inside the slide
+                ratio = Inches(1.9) / pic.width
+                pic.width, pic.height = Inches(1.9), int(pic.height * ratio)
+            pic.left = Inches(13.0) - pic.width
+            placed = True
+        except Exception:
+            placed = False
+    if not placed:
         box = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(11.35), Inches(0.22), Inches(1.4), Inches(0.42))
         box.fill.background()
         box.line.color.rgb, box.line.dash_style = teal, MSO_LINE_DASH_STYLE.DASH
@@ -288,7 +301,7 @@ def add_sheet_slide(prs, sheet: Sheet) -> None:
             for n, line in enumerate(sheet.sections[key]):
                 p = tf.paragraphs[0] if n == 0 else tf.add_paragraph()
                 p.level = line.level
-                size = Pt(10 if line.level == 0 else 9)
+                size = Pt(11 if line.level == 0 else 10)
                 r = p.add_run()
                 r.text = ("▪ " if line.level == 0 else "– ") + line.text
                 r.font.size = size
@@ -299,7 +312,7 @@ def add_sheet_slide(prs, sheet: Sheet) -> None:
                 elif line.url:
                     src = p.add_run()
                     src.text = "  source"
-                    src.font.size = Pt(8)
+                    src.font.size = Pt(9)
                     src.hyperlink.address = line.url
             divider = s.shapes.add_connector(1, Inches(x), Inches(y + h - 0.03), Inches(x + label_w + content_w), Inches(y + h - 0.03))
             divider.line.color.rgb = teal
@@ -324,14 +337,14 @@ def sheet_flowables(sheet: Sheet, frame_w: float) -> list:
 
     teal = colors.HexColor("#" + TEAL)
     base = getSampleStyleSheet()["BodyText"]
-    title = ParagraphStyle("SheetTitle", parent=base, fontName="Helvetica-Bold", fontSize=24, leading=28,
+    title = ParagraphStyle("SheetTitle", parent=base, fontName="Helvetica-Bold", fontSize=26, leading=30,
                            textColor=colors.HexColor("#" + TITLE_TEAL))
-    label = ParagraphStyle("SheetLabel", parent=base, fontName="Helvetica-Bold", fontSize=9.5, leading=11.5,
+    label = ParagraphStyle("SheetLabel", parent=base, fontName="Helvetica-Bold", fontSize=10.5, leading=13,
                            textColor=colors.white)
-    body = ParagraphStyle("SheetBody", parent=base, fontSize=7.8, leading=9.6, spaceAfter=1)
-    sub = ParagraphStyle("SheetSub", parent=body, leftIndent=10, fontSize=7.3, leading=9)
-    foot = ParagraphStyle("SheetFoot", parent=base, fontSize=6.8, leading=8, textColor=colors.HexColor("#" + NOTE_GREY))
-    info = ParagraphStyle("SheetInfo", parent=base, fontSize=8.5, leading=10.5, textColor=colors.HexColor("#333333"))
+    body = ParagraphStyle("SheetBody", parent=base, fontSize=8.7, leading=10.6, spaceAfter=1)
+    sub = ParagraphStyle("SheetSub", parent=body, leftIndent=10, fontSize=8.1, leading=9.9)
+    foot = ParagraphStyle("SheetFoot", parent=base, fontSize=7.6, leading=9.2, textColor=colors.HexColor("#" + NOTE_GREY))
+    info = ParagraphStyle("SheetInfo", parent=base, fontSize=9.5, leading=11.5, textColor=colors.HexColor("#333333"))
 
     def para(line: Line) -> Paragraph:
         text = escape(line.text)
@@ -340,31 +353,38 @@ def sheet_flowables(sheet: Sheet, frame_w: float) -> list:
         if line.url and line.whole_link:
             text = f'<a href={quoteattr(line.url)} color="#0072B2">{text}</a>'
         elif line.url:
-            text += f' <a href={quoteattr(line.url)} color="#0072B2"><font size="6.5">source</font></a>'
+            text += f' <a href={quoteattr(line.url)} color="#0072B2"><font size="7.5">source</font></a>'
         return Paragraph(text, sub if line.level else body, bulletText="\u2022" if line.level == 0 else "\u2013")
 
     head_cells: list = [[Paragraph(escape(sheet.title), title), Paragraph(escape(sheet.info_line), info)]]
     logo = None
-    if sheet.logo_bytes:
+    logo_data = sheet.logo_bytes
+    if not logo_data:   # no logo file: the company name as a wordmark, never an empty "LOGO" box
         try:
-            logo = Image(BytesIO(sheet.logo_bytes))
+            from atlas.v2.report import wordmark_png
+            logo_data = wordmark_png(sheet.title)
+        except Exception:
+            logo_data = None
+    if logo_data:
+        try:
+            logo = Image(BytesIO(logo_data))
             ratio = logo.imageHeight / float(logo.imageWidth or 1)
             logo.drawHeight = 1.2 * cm
-            logo.drawWidth = min(4.5 * cm, logo.drawHeight / ratio if ratio else 4.5 * cm)
+            logo.drawWidth = min(6.5 * cm, logo.drawHeight / ratio if ratio else 6.5 * cm)
         except Exception:
             logo = None
     head = Table([[head_cells[0], logo or Paragraph("LOGO", ParagraphStyle("L", parent=base, textColor=teal, alignment=1))]],
-                 colWidths=[frame_w - 5 * cm, 5 * cm])
+                 colWidths=[frame_w - 7 * cm, 7 * cm])
     head.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ALIGN", (1, 0), (1, 0), "RIGHT")]
                              + ([] if logo else [("BOX", (1, 0), (1, 0), 0.8, teal)])))
 
-    label_w = 3.1 * cm
+    label_w = 3.3 * cm
     content_w = (frame_w - 2 * label_w) / 2
     rows = []
     for left, right in zip(LEFT, RIGHT):
         rows.append([Paragraph(escape(SECTION_LABELS[left]), label), [para(l) for l in sheet.sections[left]],
                      Paragraph(escape(SECTION_LABELS[right]), label), [para(l) for l in sheet.sections[right]]])
-    grid = Table(rows, colWidths=[label_w, content_w, label_w, content_w], rowHeights=[5.5 * cm, 5.7 * cm, 4.1 * cm])
+    grid = Table(rows, colWidths=[label_w, content_w, label_w, content_w], rowHeights=[5.4 * cm, 5.6 * cm, 3.9 * cm])
     grid.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (0, -1), teal), ("BACKGROUND", (2, 0), (2, -1), teal),
         ("VALIGN", (0, 0), (0, -1), "MIDDLE"), ("VALIGN", (2, 0), (2, -1), "MIDDLE"),

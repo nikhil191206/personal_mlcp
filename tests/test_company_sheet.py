@@ -76,7 +76,8 @@ def test_sheet_is_the_only_page_in_both_formats():
     d = compute("20261119T000000Z", index.companies[0], items, index.criteria)
     prs = Presentation(io.BytesIO(build_company_report(d, "pptx")))
     texts = [sh.text_frame.text for sh in prs.slides[0].shapes if sh.has_text_frame]
-    assert "Borealis Vacuum" in texts and "LOGO" in texts
+    assert "Borealis Vacuum" in texts and "LOGO" not in texts   # no logo file: the name is drawn as a wordmark picture
+    assert any(sh.shape_type == 13 for sh in prs.slides[0].shapes)
     assert all(label in texts for label in SECTION_LABELS.values())
     pdf = build_company_report(d, "pdf")
     assert pdf.startswith(b"%PDF") and b"(Technology)" in pdf and b"(Links and)" in pdf
